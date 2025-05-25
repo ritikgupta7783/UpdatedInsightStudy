@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+body{
+    background-color: #f0f8ff;
+    width:100vw;
+    overflow-x: hidden;
+    font-family:'montserrat', sans-serif;
+  }
+  .nav{
+    background-color:  #4CAF50;
+  }
