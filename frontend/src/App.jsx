@@ -158,16 +158,18 @@ function App() {
 
   if (isCheckingAuth && !authUser) {
     return (
-      <div className="flex justify-center items-center h-screen">
-        <Loader className="size-10 animate-spin" />
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-bg text-text" role="status" aria-live="polite">
+        <Loader className="size-10 animate-spin text-primary" aria-hidden="true" />
+        <span className="text-sm text-muted">Checking your session…</span>
       </div>
     )
   }
 
   if (isSendotp) {
     return (
-      <div className="flex justify-center items-center h-screen">
-        <Loader2 className="size-10 animate-spin" />
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-bg text-text" role="status" aria-live="polite">
+        <Loader2 className="size-10 animate-spin text-primary" aria-hidden="true" />
+        <span className="text-sm text-muted">Sending verification code…</span>
       </div>
     )
   }
@@ -175,12 +177,14 @@ const inactivePaths = ["/notes/class9/burmese-invasion-of-assam", "/notes/class9
 
 
   return (
-    <div className="relative" >
+    <div className="relative min-h-screen">
+      <a href="#main-content" className="sr-only z-[100] rounded-md bg-surface px-4 py-3 text-primary focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to main content</a>
       <div className="sticky top-0 z-50">
         <Navbar />
       </div>
       <ScrollToTop>
-        <div id="main-content" tabIndex="-1">\n        <Routes>
+        <main id="main-content" tabIndex="-1">
+        <Routes>
           <Route path="/" element={<Homepage />} />
           <Route path="/leetcode" element={<LeetCodeHome />} />
           <Route path="/leetcode/top-interview-150" element={<TopInterview150 />} />
@@ -341,6 +345,7 @@ const inactivePaths = ["/notes/class9/burmese-invasion-of-assam", "/notes/class9
        
         <Route path="*" element={<NotFound />} />
         </Routes>
+        </main>
       </ScrollToTop>
       <Footer />
       <Toaster position="top-right" toastOptions={{ duration: 3500, style: { background: "var(--color-surface)", color: "var(--color-text)", border: "1px solid var(--color-border)", boxShadow: "var(--shadow-overlay)" }, success: { iconTheme: { primary: "var(--color-success)", secondary: "var(--color-surface)" } }, error: { iconTheme: { primary: "var(--color-danger)", secondary: "var(--color-surface)" } } }} />
