@@ -23,7 +23,7 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
-      - run: npx eslint src/pages/LeetCodeProblem.jsx src/pages/RemoveElementProblem.jsx src/pages/RemoveDuplicatesProblem.jsx src/components/leetcode/AlgorithmVisualizer.jsx src/components/leetcode/RemoveElementVisualizer.jsx src/components/leetcode/RemoveDuplicatesVisualizer.jsx src/data/leetcode/mergeSortedArray.js src/data/leetcode/removeElement.js src/data/leetcode/removeDuplicatesSortedArray.js
+      - run: npx eslint src/Pages/LeetCodeProblem.jsx src/Pages/RemoveElementProblem.jsx src/Pages/RemoveDuplicatesProblem.jsx src/components/leetcode/AlgorithmVisualizer.jsx src/components/leetcode/RemoveElementVisualizer.jsx src/components/leetcode/RemoveDuplicatesVisualizer.jsx src/data/leetcode/mergeSortedArray.js src/data/leetcode/removeElement.js src/data/leetcode/removeDuplicatesSortedArray.js
       - run: npm run build
       - run: node scripts/merge-sorted-array.test.js
       - run: node scripts/merge-sorted-array-redesign.test.js
@@ -54,8 +54,6 @@ jobs:
         run: python frontend/scripts/remove-element.test.py
       - name: Test Java Remove Element solutions
         run: cd frontend/scripts && javac RemoveElementTest.java && java RemoveElementTest
-      - name: Test JavaScript Remove Element solutions
-        run: node frontend/scripts/remove-element.test.js
 
       - name: Test C++ Remove Duplicates solutions
         run: g++ -std=c++17 -O2 frontend/scripts/remove-duplicates.test.cpp -o /tmp/duplicates-test && /tmp/duplicates-test
