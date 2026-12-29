@@ -1,3 +1,4 @@
+import PageSEO from "../components/leetcode/PageSEO.jsx";
 import {useMemo,useState,useEffect} from "react";import {Link} from "react-router-dom";import {Search,ChevronDown,ChevronRight,LockKeyhole,ArrowLeft} from "lucide-react";import {topics,allProblems} from "../data/leetcode/topInterview150.js";
 function Meta(){useEffect(()=>{document.title="Top Interview 150 | Insight Study";let m=document.querySelector("meta[name=description]");if(!m){m=document.createElement("meta");m.name="description";document.head.appendChild(m)}m.content="Browse all 150 official LeetCode Top Interview 150 problems grouped by topic and difficulty."},[]);return null}
 const tone={Easy:"text-emerald-700 bg-emerald-50",Medium:"text-amber-700 bg-amber-50",Hard:"text-rose-700 bg-rose-50"};
