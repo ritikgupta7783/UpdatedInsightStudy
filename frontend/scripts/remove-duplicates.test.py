@@ -36,4 +36,6 @@ for fn in (brute, optimized):
         values = sorted(rng.randrange(-100, 101) for _ in range(rng.randrange(1, 201)))
         check(fn, values)
     check(fn, [])
+    if fn is optimized:
+        check(fn, [i // 300 for i in range(30000)])
 print("Python Remove Duplicates tests passed: fixed + 500 randomized sorted arrays per approach.")
