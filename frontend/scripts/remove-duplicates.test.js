@@ -33,6 +33,7 @@ for (const fn of [brute, optimized]) {
     check(fn, values);
   }
   check(fn, []);
+  if (fn === optimized) check(fn, Array.from({length:30000}, (_, i) => Math.floor(i / 300)));
 }
 console.log("Remove Duplicates JavaScript tests passed: fixed cases + 500 randomized sorted arrays per approach.");
 for (const mode of ["brute", "optimized"]) {
