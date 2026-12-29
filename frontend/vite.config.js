@@ -2,8 +2,9 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-// https://vite.dev/config/
+// Use root-relative asset URLs so nested React Router routes load correctly
+// when opened directly or refreshed on the production host.
 export default defineConfig({
-  base: './',
-  plugins: [react(),tailwindcss()],
+  base: '/',
+  plugins: [react(), tailwindcss()],
 })
