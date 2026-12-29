@@ -14,3 +14,17 @@ edges:["m=0: copy all of nums2 into nums1.","n=0: nums1 is already the answer.",
 mistakes:["Using k=m+n instead of m+n-1 (off-by-one).","Starting from the front and overwriting unread nums1 values.","Looping only while i>=0; nums2 may still contain values.","Copying leftover nums1 values unnecessarily; they are already in place."],
 takeaway:"When merging into a destination array with free space at the end, fill from the back. The largest remaining value belongs in the last open slot."
 };
+export const snippets = {
+brute:{
+cpp:"class Solution {\npublic:\n void merge(vector<int>& nums1,int m,vector<int>& nums2,int n){\n  for(int j=0;j<n;++j) nums1[m+j]=nums2[j];\n  sort(nums1.begin(),nums1.end());\n }\n};",
+python:"class Solution:\n    def merge(self, nums1: List[int], m: int, nums2: List[int], n: int) -> None:\n        nums1[m:m+n] = nums2\n        nums1.sort()",
+java:"class Solution {\n public void merge(int[] nums1,int m,int[] nums2,int n){\n  for(int j=0;j<n;j++) nums1[m+j]=nums2[j];\n  Arrays.sort(nums1);\n }\n}",
+javascript:"var merge = function(nums1,m,nums2,n){\n for(let j=0;j<n;j++) nums1[m+j]=nums2[j];\n nums1.sort((a,b)=>a-b);\n};"
+},
+fast:{
+cpp:"class Solution {\npublic:\n void merge(vector<int>& nums1,int m,vector<int>& nums2,int n){\n  int i=m-1,j=n-1,k=m+n-1;\n  while(j>=0){\n   if(i>=0&&nums1[i]>nums2[j]) nums1[k--]=nums1[i--];\n   else nums1[k--]=nums2[j--];\n  }\n }\n};",
+python:"class Solution:\n    def merge(self, nums1: List[int], m: int, nums2: List[int], n: int) -> None:\n        i,j,k=m-1,n-1,m+n-1\n        while j>=0:\n            if i>=0 and nums1[i]>nums2[j]:\n                nums1[k]=nums1[i]; i-=1\n            else:\n                nums1[k]=nums2[j]; j-=1\n            k-=1",
+java:"class Solution {\n public void merge(int[] nums1,int m,int[] nums2,int n){\n  int i=m-1,j=n-1,k=m+n-1;\n  while(j>=0){\n   if(i>=0&&nums1[i]>nums2[j]) nums1[k--]=nums1[i--];\n   else nums1[k--]=nums2[j--];\n  }\n }\n}",
+javascript:"var merge = function(nums1,m,nums2,n){\n let i=m-1,j=n-1,k=m+n-1;\n while(j>=0){\n  if(i>=0&&nums1[i]>nums2[j]) nums1[k--]=nums1[i--];\n  else nums1[k--]=nums2[j--];\n }\n};"
+}
+};
