@@ -26,6 +26,7 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: node scripts/merge-sorted-array.test.js
+      - run: node scripts/merge-sorted-array-redesign.test.js
   language-solutions:
     runs-on: ubuntu-latest
     steps:
