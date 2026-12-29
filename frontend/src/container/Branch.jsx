@@ -8,7 +8,7 @@ const Branch = () => {
         { head: "Assam Board", desc: "Comprehensive solutions for Assam Board previous years questions to help you excel in exams.", to: "/" },
         { head: "Other Boards (Coming Soon)", desc: "Detailed solutions for CBSE, ICSE, and various state boards to strengthen your exam preparation.", to: "/" },
         { head: "UPSC Notes (Coming Soon)", desc: "Topic-wise explanations and solutions for popular coding interview problems.", to: "/" },
-        { head: "LeetCode Solutions", desc: "Year-wise solutions for previous years' questions to boost your preparation.", to: "/leetcode" },
+        { head: "LeetCode Solutions", desc: "Topic-wise explanations and solutions for popular coding interview problems.", to: "/leetcode" },
         { head: "Government Exam (Coming Soon)", desc: "Year-wise solutions for previous years' questions to boost your preparation.", to: "/" },
     ];
 
