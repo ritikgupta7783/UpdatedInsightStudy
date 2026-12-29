@@ -100,7 +100,7 @@ const Section = ({ title, items, activeHover, setActiveHover }) => {
                   'bg-green-100 text-green-800 hover:bg-green-200'}`}
             >
               {item.name}
-            </Link>
+            </Link>}
           </motion.li>
         ))}
       </ul>
