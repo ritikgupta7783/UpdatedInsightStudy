@@ -31,7 +31,7 @@ const Navbar = () => {
   const isMobile = window.innerWidth < 768;
 
   return (
-    <div className="flex items-center nav justify-between w-full h-16 px-11 text-neutral-100">
+    <div className="flex items-center justify-between w-full h-16 px-4 md:px-11 bg-surface text-text border-b border-border">
       <Link to="/" className='font-bold text-xl md:text-2xl'>Insight Study</Link>
 
       {/* Desktop Menu */}
