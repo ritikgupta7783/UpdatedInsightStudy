@@ -65,17 +65,15 @@ export default function AlgorithmVisualizer({ mode, title }) {
 
   useEffect(() => {
     if (!playing) return undefined;
-    const timer = window.setInterval(() => {
-      setStep(current => {
-        if (current >= frames.length - 1) {
-          setPlaying(false);
-          return current;
-        }
-        return current + 1;
-      });
+    if (step >= frames.length - 1) {
+      setPlaying(false);
+      return undefined;
+    }
+    const timer = window.setTimeout(() => {
+      setStep(current => Math.min(frames.length - 1, current + 1));
     }, Number(speed) * (reducedMotion ? 1.5 : 1));
-    return () => window.clearInterval(timer);
-  }, [playing, speed, frames.length, reducedMotion]);
+    return () => window.clearTimeout(timer);
+  }, [playing, speed, frames.length, reducedMotion, step]);
 
   useEffect(() => {
     setStep(0);
