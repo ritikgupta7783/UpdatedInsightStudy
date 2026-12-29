@@ -131,12 +131,12 @@ import ExamSolutions1912Chem from "./Pages/Class12/pyqsolution/2019/chemistry.js
 import SourcesOfEnergy from "./Pages/class10/Sebasolution/science/Ch14.jsx"
 import LightReflectionRefraction from "./Pages/class10/Sebasolution/science/Ch10.jsx"
 import NeettestModel from "./neettestmodel/NeetTestmodel.jsx"
-import LeetCodeHome from "./pages/LeetCodeHome.jsx";
-import TopInterview150 from "./pages/TopInterview150.jsx";
-import LeetCodeProblem from "./pages/LeetCodeProblem.jsx";
-import RemoveElementProblem from "./pages/RemoveElementProblem.jsx";
-import RemoveDuplicatesProblem from "./pages/RemoveDuplicatesProblem.jsx";
-import RemoveDuplicatesIIProblem from "./pages/RemoveDuplicatesIIProblem.jsx";
+import LeetCodeHome from "./Pages/LeetCodeHome.jsx";
+import TopInterview150 from "./Pages/TopInterview150.jsx";
+import LeetCodeProblem from "./Pages/LeetCodeProblem.jsx";
+import RemoveElementProblem from "./Pages/RemoveElementProblem.jsx";
+import RemoveDuplicatesProblem from "./Pages/RemoveDuplicatesProblem.jsx";
+import RemoveDuplicatesIIProblem from "./Pages/RemoveDuplicatesIIProblem.jsx";
 import NotFound from "./Pages/NotFound.jsx";
 
 
