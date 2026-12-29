@@ -1,0 +1,36 @@
+function brute(nums) {
+  let i = 0;
+  while (i + 1 < nums.length) {
+    if (nums[i] === nums[i + 1]) nums.splice(i + 1, 1);
+    else i++;
+  }
+  return nums.length;
+}
+function optimized(nums) {
+  if (!nums.length) return 0;
+  let write = 1;
+  for (let read = 1; read < nums.length; read++) {
+    if (nums[read] !== nums[write - 1]) nums[write++] = nums[read];
+  }
+  return write;
+}
+function check(fn, input) {
+  const expected = [...new Set(input)];
+  const nums = [...input];
+  const k = fn(nums);
+  if (k !== expected.length || nums.slice(0, k).join(",") !== expected.join(",")) {
+    throw new Error(JSON.stringify({ input, nums, k, expected }));
+  }
+}
+for (const fn of [brute, optimized]) {
+  for (const values of [[1], [1,1], [1,2,3], [1,1,2], [0,0,1,1,1,2,2,3,3,4], [-100,-100,-1,0,0,100], Array(50).fill(7)]) check(fn, values);
+  let seed = 26;
+  const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed; };
+  for (let t = 0; t < 500; t++) {
+    const n = 1 + rand() % 30000;
+    const values = Array.from({length:n}, () => (rand() % 201) - 100).sort((a,b) => a-b);
+    check(fn, values);
+  }
+  check(fn, []);
+}
+console.log("Remove Duplicates JavaScript tests passed: fixed cases + 500 randomized sorted arrays per approach.");
