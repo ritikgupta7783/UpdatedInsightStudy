@@ -136,6 +136,7 @@ import TopInterview150 from "./pages/TopInterview150.jsx";
 import LeetCodeProblem from "./pages/LeetCodeProblem.jsx";
 import RemoveElementProblem from "./pages/RemoveElementProblem.jsx";
 import RemoveDuplicatesProblem from "./pages/RemoveDuplicatesProblem.jsx";
+import RemoveDuplicatesIIProblem from "./pages/RemoveDuplicatesIIProblem.jsx";
 
 
 function App() {
@@ -189,6 +190,7 @@ const inactivePaths = ["/notes/class9/burmese-invasion-of-assam", "/notes/class9
           <Route path="/leetcode/top-interview-150" element={<TopInterview150 />} />
           <Route path="/leetcode/top-interview-150/remove-element" element={<RemoveElementProblem />} />
           <Route path="/leetcode/top-interview-150/remove-duplicates-from-sorted-array" element={<RemoveDuplicatesProblem />} />
+          <Route path="/leetcode/top-interview-150/remove-duplicates-from-sorted-array-ii" element={<RemoveDuplicatesIIProblem />} />
           <Route path="/leetcode/top-interview-150/:slug" element={<LeetCodeProblem />} />
           <Route path="/about" element={<About/>} />
           <Route path="/contact" element={<ContactUs />} />
