@@ -34,8 +34,9 @@ public class RemoveDuplicatesTest {
                 for(int i=0;i<n;i++) a[i]=rng.nextInt(201)-100;
                 Arrays.sort(a); check(fn,a);
             }
-            check(fn,new int[]{}); if(fn==RemoveDuplicatesTest::optimized){int[] large=new int[30000];for(int i=0;i<large.length;i++)large[i]=i/300;check(fn,large);}
+            check(fn,new int[]{});
         }
+        int[] large=new int[30000]; for(int i=0;i<large.length;i++) large[i]=i/300; check(RemoveDuplicatesTest::optimized,large);
         System.out.println("Java Remove Duplicates tests passed: fixed + 500 randomized sorted arrays per approach.");
     }
 }
