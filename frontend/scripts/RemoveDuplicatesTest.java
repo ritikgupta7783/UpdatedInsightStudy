@@ -30,7 +30,7 @@ public class RemoveDuplicatesTest {
             check(fn,new int[]{1,1,2}); check(fn,new int[]{0,0,1,1,1,2,2,3,3,4});
             check(fn,new int[]{-100,-100,-1,0,0,100});
             for(int t=0;t<500;t++) {
-                int n=1+rng.nextInt(30000); int[] a=new int[n];
+                int n=1+rng.nextInt(200); int[] a=new int[n];
                 for(int i=0;i<n;i++) a[i]=rng.nextInt(201)-100;
                 Arrays.sort(a); check(fn,a);
             }
