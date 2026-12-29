@@ -76,7 +76,7 @@ export default function Navbar() {
             <button type="button" className={`${navLinkClass({isActive: sebaOpen})} gap-1`} aria-expanded={sebaOpen} aria-haspopup="true" onClick={() => setSebaOpen(value => !value)}>
               SEBA Solution <ChevronDown size={16} aria-hidden="true" />
             </button>
-            <AnimatePresence>{sebaOpen && <Openhoversebasolition />}</AnimatePresence>
+            <AnimatePresence>{sebaOpen && <Openhoversebasolition className="absolute left-0 top-full mt-2 w-40" />}</AnimatePresence>
           </div>
           <NavLink to="/about" className={navLinkClass}>About us</NavLink>
           <NavLink to="/contact" className={navLinkClass}>Contact us</NavLink>
@@ -99,7 +99,7 @@ export default function Navbar() {
                   <button type="button" className="flex min-h-11 w-full items-center justify-between text-left" aria-expanded={mobileSebaOpen} onClick={() => setMobileSebaOpen(value => !value)}>
                     SEBA Solution <ChevronDown size={18} className={mobileSebaOpen ? "rotate-180" : ""} />
                   </button>
-                  {mobileSebaOpen && <div className="pl-4"><Openhoversebasolition /></div>}
+                  {mobileSebaOpen && <div className="pl-4"><Openhoversebasolition className="mt-1 w-full" /></div>}
                 </div>
                 <NavLink to="/about" className={navLinkClass}>About us</NavLink>
                 <NavLink to="/contact" className={navLinkClass}>Contact us</NavLink>
