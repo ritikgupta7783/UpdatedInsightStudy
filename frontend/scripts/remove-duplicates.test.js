@@ -1,3 +1,4 @@
+import { buildFrames } from "../src/data/leetcode/removeDuplicatesFrames.js";
 function brute(nums) {
   let i = 0;
   while (i + 1 < nums.length) {
@@ -34,3 +35,14 @@ for (const fn of [brute, optimized]) {
   check(fn, []);
 }
 console.log("Remove Duplicates JavaScript tests passed: fixed cases + 500 randomized sorted arrays per approach.");
+for (const mode of ["brute", "optimized"]) {
+  const frames = buildFrames(mode);
+  const last = frames[frames.length - 1];
+  if (last.length !== 3 || last.nums.slice(0, last.length).join(",") !== "1,2,3") {
+    throw new Error(`The ${mode} animation does not finish with the expected unique prefix.`);
+  }
+  if (frames.some(frame => !frame.note || !Array.isArray(frame.compared) || !frame.pointers)) {
+    throw new Error(`The ${mode} animation contains an incomplete frame.`);
+  }
+}
+console.log("Animation frame checks passed for both approaches.");
