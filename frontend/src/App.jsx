@@ -131,6 +131,9 @@ import ExamSolutions1912Chem from "./Pages/Class12/pyqsolution/2019/chemistry.js
 import SourcesOfEnergy from "./Pages/class10/Sebasolution/science/Ch14.jsx"
 import LightReflectionRefraction from "./Pages/class10/Sebasolution/science/Ch10.jsx"
 import NeettestModel from "./neettestmodel/NeetTestmodel.jsx"
+import LeetCodeHome from "./pages/LeetCodeHome.jsx";
+import TopInterview150 from "./pages/TopInterview150.jsx";
+import LeetCodeProblem from "./pages/LeetCodeProblem.jsx";
 
 
 function App() {
@@ -180,6 +183,9 @@ const inactivePaths = ["/notes/class9/burmese-invasion-of-assam", "/notes/class9
       <ScrollToTop>
         <Routes>
           <Route path="/" element={<Homepage />} />
+          <Route path="/leetcode" element={<LeetCodeHome />} />
+          <Route path="/leetcode/top-interview-150" element={<TopInterview150 />} />
+          <Route path="/leetcode/top-interview-150/:slug" element={<LeetCodeProblem />} />
           <Route path="/about" element={<About/>} />
           <Route path="/contact" element={<ContactUs />} />
           {/* todo */}
