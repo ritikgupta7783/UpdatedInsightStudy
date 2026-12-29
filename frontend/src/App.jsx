@@ -137,6 +137,7 @@ import LeetCodeProblem from "./pages/LeetCodeProblem.jsx";
 import RemoveElementProblem from "./pages/RemoveElementProblem.jsx";
 import RemoveDuplicatesProblem from "./pages/RemoveDuplicatesProblem.jsx";
 import RemoveDuplicatesIIProblem from "./pages/RemoveDuplicatesIIProblem.jsx";
+import NotFound from "./Pages/NotFound.jsx";
 
 
 function App() {
@@ -343,6 +344,7 @@ const inactivePaths = ["/notes/class9/burmese-invasion-of-assam", "/notes/class9
            {/* Inactive Routes */}
    {inactivePaths.map((path) => (<Route key={path} path={path} element={< ComingSoonPage/>} />))}
        
+        <Route path="*" element={<NotFound />} />
         </Routes>
       </ScrollToTop>
       <Footer />
