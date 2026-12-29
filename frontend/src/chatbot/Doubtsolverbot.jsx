@@ -83,16 +83,16 @@ const DoubtSolverChatbot = () => {
   }, [messages, isresponseload]);
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-4 right-4 z-50 sm:bottom-6 sm:right-6">
       {isOpen ? (
-        <div className="w-80 h-[500px] bg-white shadow-xl rounded-lg flex flex-col border border-gray-200">
+        <div className="flex h-[min(500px,calc(100dvh-2rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-lg border border-border bg-surface text-text shadow-overlay">
           {/* Header */}
-          <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-3 rounded-t-lg flex justify-between items-center">
+          <div className="flex items-center justify-between border-b border-border bg-primary p-3 text-white">
             <div className="flex items-center gap-2">
               <MessageCircle className="w-5 h-5" />
               <h3 className="font-semibold">Academic Doubt Solver</h3>
             </div>
-            <button onClick={() => setIsOpen(false)} className="hover:bg-white/10 p-1 rounded">
+            <button type="button" aria-label="Close academic doubt solver" onClick={() => setIsOpen(false)} className="min-h-11 min-w-11 rounded p-2 hover:bg-white/10">
               <X className="w-5 h-5" />
             </button>
           </div>
@@ -284,7 +284,7 @@ const DoubtSolverChatbot = () => {
       ) : (
         <button
           onClick={() => setIsOpen(true)}
-          className="bg-gradient-to-br cursor-pointer from-blue-600 to-purple-600 text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all animate-bounce"
+          className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-full bg-primary p-3 text-white shadow-overlay transition hover:bg-primary-hover" aria-label="Open academic doubt solver"
         >
           <MessageCircle className="w-6 h-6" />
         </button>

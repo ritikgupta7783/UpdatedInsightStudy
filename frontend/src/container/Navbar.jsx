@@ -1,131 +1,114 @@
-import React, { useState, useEffect, useRef } from 'react'
-import { Link, NavLink } from 'react-router-dom'
-import { useAuthStore } from '../store/useAuthstore.js';
-import Openhoversebasolition from './Openhoversebasolition.jsx';
-import { AnimatePresence } from 'framer-motion';
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
+import { Menu, X, ChevronDown } from "lucide-react";
+import { useAuthStore } from "../store/useAuthstore.js";
+import Openhoversebasolition from "./Openhoversebasolition.jsx";
 
-const Navbar = () => {
-  const [open, setOpen] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isClicked, setIsClicked] = useState(false);
-  const dropdownRef = useRef(null);
+const navLinkClass = ({ isActive }) =>
+  `min-h-11 inline-flex items-center transition-colors hover:text-primary focus-visible:text-primary ${isActive ? "text-primary font-semibold" : "text-text"}`;
 
-  const { authUser } = useAuthStore();
-  const { logout } = useAuthStore();
+export default function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [sebaOpen, setSebaOpen] = useState(false);
+  const [mobileSebaOpen, setMobileSebaOpen] = useState(false);
+  const desktopMenuRef = useRef(null);
+  const mobileMenuRef = useRef(null);
+  const location = useLocation();
+  const { authUser, logout } = useAuthStore();
 
-  // Close dropdown when clicking outside
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setIsClicked(false);
+    setMobileOpen(false);
+    setSebaOpen(false);
+    setMobileSebaOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    const handlePointerDown = (event) => {
+      if (desktopMenuRef.current && !desktopMenuRef.current.contains(event.target)) setSebaOpen(false);
+      if (mobileMenuRef.current && !mobileMenuRef.current.contains(event.target)) setMobileSebaOpen(false);
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setSebaOpen(false);
+        setMobileSebaOpen(false);
+        setMobileOpen(false);
       }
     };
-
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
 
-  // Determine if mobile view
-  const isMobile = window.innerWidth < 768;
+  const handleLogout = () => {
+    logout();
+    setMobileOpen(false);
+  };
+
+  const authLinks = authUser ? (
+    <button type="button" onClick={handleLogout} className="ui-btn ui-btn-primary">Logout</button>
+  ) : (
+    <>
+      <NavLink to="/login" className={navLinkClass}>Login</NavLink>
+      <NavLink to="/signup" className="ui-btn ui-btn-primary">Signup</NavLink>
+    </>
+  );
 
   return (
-    <div className="flex items-center justify-between w-full h-16 px-4 md:px-11 bg-surface text-text border-b border-border">
-      <Link to="/" className='font-bold text-xl md:text-2xl'>Insight Study</Link>
+    <header className="relative z-50 w-full border-b border-border bg-surface text-text">
+      <nav aria-label="Main navigation" className="mx-auto flex h-16 w-full max-w-page items-center justify-between px-4 md:px-11">
+        <Link to="/" className="rounded-sm text-xl font-bold text-text md:text-2xl">Insight Study</Link>
 
-      {/* Desktop Menu */}
-      <div className="hidden md:flex items-center gap-8 font-medium">
-        <NavLink to="/">Home</NavLink>
-        <NavLink to="/pyq-solutions">PYQ Solutions</NavLink>
-        <span 
-          className="relative cursor-pointer inline-block"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-          ref={dropdownRef}
-        >
-          <p>SEBA Solution</p>
-          <AnimatePresence>
-            {isHovered && <Openhoversebasolition />}
-          </AnimatePresence>
-        </span>
-        <NavLink to="/about">About us</NavLink>
-        <NavLink to="/contact">Contact us</NavLink>
-        {!authUser && (
-          <>
-            <NavLink to="/login">
-              <button className="cursor-pointer bg-sky-600 rounded-3xl py-1 px-4 text-white">
-                Login
-              </button>
-            </NavLink>
-            <NavLink to="/signup">
-              <button className="cursor-pointer bg-sky-600 rounded-3xl py-1 px-4 text-white">
-                Signup
-              </button>
-            </NavLink>
-          </>
-        )}
-        {authUser && (
-          <button className="cursor-pointer bg-sky-600 rounded-full p-3 text-white" onClick={logout}>
-            Logout
-          </button>
-        )}
-      </div>
-
-      {/* Mobile menu */}
-      <div className="md:hidden z-100">
-        <div className="cursor-pointer text-4xl" onClick={() => setOpen((prev) => !prev)}>
-          {open ? "✕" : "≡"}
-        </div>
-
-        {/* mobile menu list */}
-        <div className={`w-full h-screen flex flex-col items-center justify-center gap-8 text-lg font-medium text-black absolute backdrop-blur-lg bg-white/30 top-16 transition-all duration-300 ease-in-out ${open ? "-right-0" : "right-[100%]"}`}>
-          <NavLink to="/" onClick={() => setOpen(false)}>Home</NavLink>
-          <NavLink to="/pyq-solutions" onClick={() => setOpen(false)}>PYQ Solutions</NavLink>
-          <span 
-            className="relative cursor-pointer inline-block" 
-            ref={dropdownRef}
-            onClick={(e) => {
-              e.stopPropagation();
-              setIsClicked(!isClicked);
-            }}
-          >
-            <p>SEBA Solution</p>
-            <AnimatePresence>
-              {isClicked && <Openhoversebasolition />}
-            </AnimatePresence>
-          </span>
-          <NavLink to="/about" onClick={() => setOpen(false)}>About us</NavLink>
-          <NavLink to="/contact" onClick={() => setOpen(false)}>Contact us</NavLink>
-          {!authUser && (
-            <>
-              <NavLink to="/login" onClick={() => setOpen(false)}>
-                <button className="cursor-pointer bg-sky-600 rounded-3xl py-1 px-4 text-white">
-                  Login
-                </button>
-              </NavLink>
-              <NavLink to="/signup" onClick={() => setOpen(false)}>
-                <button className="cursor-pointer bg-sky-600 rounded-3xl py-1 px-4 text-white">
-                  Signup
-                </button>
-              </NavLink>
-            </>
-          )}
-          {authUser && (
-            <button 
-              className="cursor-pointer bg-sky-600 rounded-full p-3 text-white" 
-              onClick={() => {
-                logout();
-                setOpen(false);
-              }}
-            >
-              Logout
+        <div className="hidden items-center gap-6 font-medium md:flex">
+          <NavLink to="/" end className={navLinkClass}>Home</NavLink>
+          <NavLink to="/pyq-solutions" className={navLinkClass}>PYQ Solutions</NavLink>
+          <div className="relative" ref={desktopMenuRef}>
+            <button type="button" className={`${navLinkClass({isActive: sebaOpen})} gap-1`} aria-expanded={sebaOpen} aria-haspopup="true" onClick={() => setSebaOpen(value => !value)}>
+              SEBA Solution <ChevronDown size={16} aria-hidden="true" />
             </button>
-          )}
+            <AnimatePresence>{sebaOpen && <Openhoversebasolition />}</AnimatePresence>
+          </div>
+          <NavLink to="/about" className={navLinkClass}>About us</NavLink>
+          <NavLink to="/contact" className={navLinkClass}>Contact us</NavLink>
+          {authLinks}
         </div>
-      </div>
-    </div>
-  )
-}
 
-export default Navbar;
+        <button type="button" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-text hover:bg-surface-soft md:hidden" aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => setMobileOpen(value => !value)}>
+          {mobileOpen ? <X size={25} /> : <Menu size={25} />}
+        </button>
+      </nav>
+
+      <AnimatePresence>
+        {mobileOpen && (
+          <div className="fixed inset-0 top-16 z-40 bg-text/40 md:hidden" onClick={() => setMobileOpen(false)}>
+            <div id="mobile-navigation" ref={mobileMenuRef} role="dialog" aria-modal="true" aria-label="Mobile navigation" className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-surface px-6 py-6 text-text shadow-overlay" onClick={event => event.stopPropagation()}>
+              <div className="flex flex-col gap-2 text-base font-medium">
+                <NavLink to="/" end className={navLinkClass}>Home</NavLink>
+                <NavLink to="/pyq-solutions" className={navLinkClass}>PYQ Solutions</NavLink>
+                <div>
+                  <button type="button" className="flex min-h-11 w-full items-center justify-between text-left" aria-expanded={mobileSebaOpen} onClick={() => setMobileSebaOpen(value => !value)}>
+                    SEBA Solution <ChevronDown size={18} className={mobileSebaOpen ? "rotate-180" : ""} />
+                  </button>
+                  {mobileSebaOpen && <div className="pl-4"><Openhoversebasolition /></div>}
+                </div>
+                <NavLink to="/about" className={navLinkClass}>About us</NavLink>
+                <NavLink to="/contact" className={navLinkClass}>Contact us</NavLink>
+                <div className="mt-3 flex flex-wrap items-center gap-3">{authLinks}</div>
+              </div>
+            </div>
+          </div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}

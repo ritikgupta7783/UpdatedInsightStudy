@@ -180,7 +180,7 @@ const inactivePaths = ["/notes/class9/burmese-invasion-of-assam", "/notes/class9
         <Navbar />
       </div>
       <ScrollToTop>
-        <Routes>
+        <div id="main-content" tabIndex="-1">\n        <Routes>
           <Route path="/" element={<Homepage />} />
           <Route path="/leetcode" element={<LeetCodeHome />} />
           <Route path="/leetcode/top-interview-150" element={<TopInterview150 />} />
@@ -343,7 +343,7 @@ const inactivePaths = ["/notes/class9/burmese-invasion-of-assam", "/notes/class9
         </Routes>
       </ScrollToTop>
       <Footer />
-      <Toaster/>
+      <Toaster position="top-right" toastOptions={{ duration: 3500, style: { background: "var(--color-surface)", color: "var(--color-text)", border: "1px solid var(--color-border)", boxShadow: "var(--shadow-overlay)" }, success: { iconTheme: { primary: "var(--color-success)", secondary: "var(--color-surface)" } }, error: { iconTheme: { primary: "var(--color-danger)", secondary: "var(--color-surface)" } } }} />
       <DoubtSolverChatbot />
     </div>
   )
