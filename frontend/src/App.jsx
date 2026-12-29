@@ -140,20 +140,15 @@ import RemoveDuplicatesIIProblem from "./Pages/RemoveDuplicatesIIProblem.jsx";
 import NotFound from "./Pages/NotFound.jsx";
 
 
+function ScrollToTop({ children }) {
+  const location = useLocation();
+  useEffect(() => window.scrollTo(0, 0), [location]);
+  return children;
+}
+
 function App() {
 
   const { authUser, checkauth, isCheckingAuth, isSendotp } = useAuthStore();
-
-  const ScrollToTop = ({ children }) => {
-    const location = useLocation();
-
-    useEffect(() => {
-      window.scrollTo(0, 0);
-    }, [location]);
-
-    return children;
-  };
-
 
   useEffect(() => {
     checkauth();
