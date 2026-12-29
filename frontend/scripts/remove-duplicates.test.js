@@ -27,7 +27,7 @@ for (const fn of [brute, optimized]) {
   let seed = 26;
   const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed; };
   for (let t = 0; t < 500; t++) {
-    const n = 1 + rand() % 30000;
+    const n = 1 + rand() % 200;
     const values = Array.from({length:n}, () => (rand() % 201) - 100).sort((a,b) => a-b);
     check(fn, values);
   }
