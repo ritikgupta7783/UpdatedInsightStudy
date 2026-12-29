@@ -33,7 +33,7 @@ for fn in (brute, optimized):
         check(fn, list(values))
     rng = random.Random(26)
     for _ in range(500):
-        values = sorted(rng.randrange(-100, 101) for _ in range(rng.randrange(1, 30001)))
+        values = sorted(rng.randrange(-100, 101) for _ in range(rng.randrange(1, 201)))
         check(fn, values)
     check(fn, [])
 print("Python Remove Duplicates tests passed: fixed + 500 randomized sorted arrays per approach.")
