@@ -90,7 +90,7 @@ const MetalsAndNonMetals = () => {
             <div className="equation">B + CuSO₄ → BSO₄ + Cu</div>
           </div>
           <div className="sub-answer">
-            <strong>(iii)</strong> Reactivity order: B > A > C > D
+            <strong>(iii)</strong> Reactivity order: B {'>'} A {'>'} C {'>'} D
           </div>
         </div>
 

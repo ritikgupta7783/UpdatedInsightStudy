@@ -29,7 +29,7 @@ const DoubtSolverChatbot = () => {
   };
 
   const handleSend = async () => {
-    if (input.trim() || selectedImages.length > 0) {
+    if (!isresponseload && (input.trim() || selectedImages.length > 0)) {
       const newMessage = {
         text: input,
         sender: "user",
@@ -41,26 +41,23 @@ const DoubtSolverChatbot = () => {
       setSelectedImages([]);
 
       const file = selectedImages[0]?.file;
-      const botresponse = await getresponse(input, file);
-      
-      setMessages(prev => [
-        ...prev,
-        {
-          text: formatResponse(botresponse.reply),
-          sender: "bot"
-        }
-      ]);
+      let reply;
+      try {
+        reply = formatResponse((await getresponse(input, file)).reply);
+      } catch {
+        reply = "Sorry, I could not answer that. Please try again.";
+      }
+
+      setMessages(prev => [...prev, { text: reply, sender: "bot" }]);
     }
   };
 
   const handleImageSelect = (e) => {
     const files = Array.from(e.target.files);
     if (files.length > 0) {
-      const newImages = files.map(file => ({
-        file,
-        preview: URL.createObjectURL(file)
-      }));
-      setSelectedImages([...selectedImages, ...newImages]);
+      // One image per message is supported.
+      selectedImages.forEach(image => URL.revokeObjectURL(image.preview));
+      setSelectedImages([{ file: files[0], preview: URL.createObjectURL(files[0]) }]);
     }
     e.target.value = null;
   };
@@ -71,12 +68,6 @@ const DoubtSolverChatbot = () => {
     newImages.splice(index, 1);
     setSelectedImages(newImages);
   };
-
-  useEffect(() => {
-    return () => {
-      selectedImages.forEach(image => URL.revokeObjectURL(image.preview));
-    };
-  }, [selectedImages]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -157,8 +148,7 @@ const DoubtSolverChatbot = () => {
                       type="file"
                       ref={fileInputRef}
                       onChange={handleImageSelect}
-                      accept="image/*"
-                      multiple
+                      accept="image/png,image/jpeg"
                       className="hidden"
                     />
                   </button>
@@ -256,8 +246,7 @@ const DoubtSolverChatbot = () => {
                       type="file"
                       ref={fileInputRef}
                       onChange={handleImageSelect}
-                      accept="image/*"
-                      multiple
+                      accept="image/png,image/jpeg"
                       className="hidden"
                     />
                   </button>

@@ -1,51 +1,51 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
+import cookieParser from 'cookie-parser';
 import { connectDB } from './lib/db.js';
 import authroute from './route/auth.route.js';
 import chatbotRoutes from './route/chatbot.route.js';
 import errorHandler from './middleware/error.middleware.js';
-import cookieParser from 'cookie-parser';
-import { userDeletionWorker } from './workers/workers.js';
-import { fileURLToPath } from 'url';
-import path from 'path';
+import { startUserDeletionWorker } from './workers/workers.js';
 
 dotenv.config();
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const missing = ['MONGO_URI', 'JWT_SECRET'].filter((name) => !process.env[name]);
+if (missing.length) {
+  console.error(`Missing environment variables: ${missing.join(', ')}`);
+  process.exit(1);
+}
 
 const app = express();
+const PORT = process.env.PORT || 5003;
 
+// Behind a hosting proxy, this makes req.ip the real client address.
+app.set('trust proxy', Number(process.env.TRUST_PROXY ?? 1));
 
-app.use(cors({
-    origin:process.env.NODE_ENV==="development"?process.env.CORS_ORIGIN_LOCAL:process.env.CORS_ORIGIN_PROD,
-    credentials: true,
-}))
+// Comma-separated list of allowed frontend origins.
+const origins = (process.env.NODE_ENV === "development"
+  ? process.env.CORS_ORIGIN_LOCAL
+  : process.env.CORS_ORIGIN_PROD)
+  ?.split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(cors({ origin: origins?.length ? origins : false, credentials: true }));
+app.use(express.json({ limit: '100kb' }));
 app.use(cookieParser());
 
-// app.use(express.static(path.join(__dirname, '../frontend/public')));
-
-// Serve Vite frontend build
-app.use(express.static(path.join(__dirname, '../frontend/dist')));
-app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, '../frontend/dist/index.html'));
-});
-
-
-
-// API Routes only
+app.get('/api/v1/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api/v1/bot', chatbotRoutes);
-
 app.use('/api/v1/auth', authroute);
-
+app.use((req, res) => res.status(404).json({ message: "Not found" }));
 app.use(errorHandler);
 
-app.listen(process.env.PORT||5000, () => {
-  console.log('Server is running on http://localhost:5003');
-  connectDB();
-  userDeletionWorker;
-});
+connectDB()
+  .then(() => {
+    startUserDeletionWorker();
+    app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
+  })
+  .catch((error) => {
+    console.error(`MongoDB connection error: ${error.message}`);
+    process.exit(1);
+  });

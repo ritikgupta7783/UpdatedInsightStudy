@@ -147,7 +147,7 @@ const AcidsBasesSalts = () => {
         <div className="answer">
           <p><strong>Yes</strong>, but in very low concentration. Basic solutions have:</p>
           <ul>
-            <li><strong>OH⁻ > H⁺</strong> (excess hydroxide ions)</li>
+            <li><strong>OH⁻ {'>'} H⁺</strong> (excess hydroxide ions)</li>
             <li>pH > 7 due to OH⁻ dominance</li>
           </ul>
         </div>

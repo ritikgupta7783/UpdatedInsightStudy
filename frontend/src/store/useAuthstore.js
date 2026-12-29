@@ -28,15 +28,13 @@ export const useAuthStore = create((set,get) => ({
     signup:async(data)=>{
         set({isSigningUp:true})
         try {
-            const res=await axiosInstance.post("/auth/signup",data);
+            await axiosInstance.post("/auth/signup",data);
             // set({authUser:res.data})
-            toast.success("otp sent to your email id")
-            //del later
-            console.log("signup response",res.data);
             return true;
         } catch (error) {
             console.log("error in useAuthStore.js/signup",error);
-            toast.error(error.response.data.message);
+            toast.error(error.response?.data?.message || "Signup failed. Please try again.");
+            return false;
         }finally{
             set({isSigningUp:false})
         }
@@ -48,13 +46,12 @@ export const useAuthStore = create((set,get) => ({
             const res=await axiosInstance.post("/auth/login",data);
             set({authUser:res.data})
             toast.success("login successful")
-            //del later
-            console.log("login response",res.data);
-            
+            return "ok";
         } catch (error) {
             console.log("error in useAuthStore.js/login",error);
             set({authUser:null})
-            toast.error(error.response.data.message);
+            toast.error(error.response?.data?.message || "Login failed. Please try again.");
+            return error.response?.data?.needsVerification ? "verify" : null;
         }finally{
             set({isLoggingIn:false})
         }
@@ -76,10 +73,11 @@ export const useAuthStore = create((set,get) => ({
         try {
             await axiosInstance.post("/auth/signup/request-otp");
             toast.success("otp sent to your email id")
-            set({isSendotp:true})
+            return true;
         } catch (error) {
             console.log("error in useAuthStore.js/sendotp",error);
-            toast.error("error in sending otp")
+            toast.error(error.response?.data?.message || "error in sending otp")
+            return false;
         }
         finally{
             set({isSendotp:false})
@@ -89,13 +87,14 @@ export const useAuthStore = create((set,get) => ({
     verifyotp:async(data)=>{
         set({isVerifyingOtp:true})
         try {
-            console.log(typeof(data));
             const res=await axiosInstance.post("/auth/signup/verify-otp",data);
             set({authUser:res.data})
-            toast.success("email verified sucessfully")
+            toast.success("email verified successfully")
+            return true;
         } catch (error) {
             console.log("error in useAuthStore.js/verifyotp",error);
-            toast.error("error in verifying otp")
+            toast.error(error.response?.data?.message || "error in verifying otp")
+            return false;
         }
         finally{
             set({isVerifyingOtp:false})
@@ -103,7 +102,6 @@ export const useAuthStore = create((set,get) => ({
     },
     
     handlecontactus:async(data)=>{
-        console
         set({ishandlingContactUs:true})
         try{
             const res=await axiosInstance.post("/auth/contact",data);

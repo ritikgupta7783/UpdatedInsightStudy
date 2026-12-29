@@ -1,3 +1,4 @@
+import { useNoIndex } from "../components/useNoIndex.js";
 import React, { useState } from 'react'
 
 import { Eye, EyeOff,  Loader2, Lock, Mail, MessageSquare } from 'lucide-react';
@@ -6,6 +7,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/useAuthstore.js';
 
 const Loginpage = () => {
+  useNoIndex();
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     email: "",
@@ -15,13 +17,16 @@ const Loginpage = () => {
   const navigate = useNavigate();
 
  
- const {isLoggingIn,login,authUser}=useAuthStore();
+  const { isLoggingIn, login, sendotp } = useAuthStore();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await login(formData);
-    if(!authUser) return;
-    navigate("/");
+    const result = await login(formData);
+    if (result === "ok") navigate("/");
+    if (result === "verify") {
+      await sendotp();
+      navigate("/request-otp");
+    }
   };
 
   return (

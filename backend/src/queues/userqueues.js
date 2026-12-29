@@ -1,19 +1,17 @@
-import {Queue,redisConfig} from "../config/redis.js"
+import { Queue, redisConfig } from "../config/redis.js";
 
-// Create a queue named 'userDeletionQueue'
-const userDeletionQueue = new Queue("userDeletionQueue", redisConfig);
+// How long an unverified account is kept.
+export const UNVERIFIED_TTL_MS = 5 * 60 * 1000;
+
+const userDeletionQueue = redisConfig ? new Queue("userDeletionQueue", redisConfig) : null;
+userDeletionQueue?.on("error", (error) => console.error("Deletion queue error:", error.message));
 
 /**
- * Add a user to the deletion queue, scheduled for 5 minutes later.
- * @param {string} userId - The ID of the user to delete.
+ * Schedule deletion of an unverified user. Never blocks or fails a signup.
+ * @param {string} userId
  */
-export const scheduleUserDeletion = async (userId) => {
-  await userDeletionQueue.add(
-    "deleteUser",
-    { userId },
-    { delay: 5 * 60 * 1000 } // 5 minutes delay
-  );
-  console.log(`User ${userId} scheduled for deletion in 5 minutes.`);
+export const scheduleUserDeletion = (userId) => {
+  userDeletionQueue
+    ?.add("deleteUser", { userId }, { delay: UNVERIFIED_TTL_MS, removeOnComplete: true, removeOnFail: true })
+    .catch((error) => console.error("Could not schedule user deletion:", error.message));
 };
-
-

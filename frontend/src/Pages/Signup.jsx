@@ -1,3 +1,4 @@
+import { useNoIndex } from "../components/useNoIndex.js";
 import React, { useState } from 'react'
 
 import { Eye, EyeOff, Loader2, Lock, Mail, MessageSquare, User } from 'lucide-react';
@@ -7,6 +8,7 @@ import toast from 'react-hot-toast';
 import { useAuthStore } from '../store/useAuthstore.js';
 
 const Signuppage = () => {
+  useNoIndex();
 
     const navigate = useNavigate();
 

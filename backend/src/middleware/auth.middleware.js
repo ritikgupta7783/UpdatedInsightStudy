@@ -2,22 +2,25 @@ import jwt from 'jsonwebtoken';
 import dotenv from 'dotenv';
 import User from '../model/User.models.js';
 
-
 dotenv.config();
 
 export const protectroute = async (req, res, next) => {
+    const token = req.cookies.jwt;
+    if (!token) {
+        return res.status(401).json({ message: "Unauthorized access-no token provided" });
+    }
+
+    let decoded;
     try {
-        const token = req.cookies.jwt;
-        if (!token) {
-            return res.status(401).json({ message: "Unauthorized access-no token provided" });
-        }
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
-        if (!decoded) {
-            return res.status(401).json({ message: "Unauthorized access-token verification failed" });
-        }
+        decoded = jwt.verify(token, process.env.JWT_SECRET);
+    } catch {
+        return res.status(401).json({ message: "Unauthorized access-token verification failed" });
+    }
+
+    try {
         const user = await User.findById(decoded.userId).select('-password');
         if (!user) {
-            return res.status(404).json({ message: "User not found" });
+            return res.status(401).json({ message: "Unauthorized access-user not found" });
         }
         req.user = user;
         next();
@@ -25,5 +28,4 @@ export const protectroute = async (req, res, next) => {
         console.log("error in auth.middleware.js/protectroute", error);
         return res.status(500).json({ message: "Internal server error" });
     }
-
-}
+};

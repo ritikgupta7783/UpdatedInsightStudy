@@ -1,23 +1,20 @@
-import { redisConfig,Worker } from "../config/redis.js";
+import { redisConfig, Worker } from "../config/redis.js";
 import User from "../model/User.models.js";
 
+// Deletes accounts that are still unverified when their job fires.
+export const startUserDeletionWorker = () => {
+  if (!redisConfig) {
+    console.warn("REDIS_HOST is not set: user deletion worker disabled.");
+    return null;
+  }
 
-// Create a worker that listens to the 'userDeletionQueue'
-export const userDeletionWorker = new Worker(
-  "userDeletionQueue",
-  async (job) => {
-    const { userId } = job.data;
-
-    // Check if user exists and is still unverified/
-    const user = await User.findById(userId);
-    if (user && !user.isVerified) {
-      await User.findByIdAndDelete(userId);
-      console.log(`Deleted unverified user: ${user.email}`);
-      
-    }
-  },
-  
-  redisConfig
-);
-
-console.log("User deletion worker started.");
+  const worker = new Worker(
+    "userDeletionQueue",
+    async (job) => {
+      await User.findOneAndDelete({ _id: job.data.userId, isVerified: false });
+    },
+    redisConfig
+  );
+  worker.on("error", (error) => console.error("Deletion worker error:", error.message));
+  return worker;
+};

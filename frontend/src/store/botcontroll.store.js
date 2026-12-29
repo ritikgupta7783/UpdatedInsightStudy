@@ -60,6 +60,7 @@ export const usebotstore = create((set, get) => ({
                 const imageFormData = new FormData();
                 imageFormData.append('image', image);
                 imageFormData.append('sessionId', sessionId);
+                imageFormData.append('message', query);
     
                 // Upload image and get OCR text
                 const imgResponse = await axiosInstance.post("/bot/upload", imageFormData, {
@@ -68,6 +69,10 @@ export const usebotstore = create((set, get) => ({
                     }
                 });
     
+                // The server has already answered the question together with the image.
+                if (imgResponse.data.includesQuestion) return imgResponse.data;
+
+                // Older server: send the image result back as context.
                 if (imgResponse.data.success) {
                     // If we got OCR text, add it to the chat payload
                     if (imgResponse.data.reply) {

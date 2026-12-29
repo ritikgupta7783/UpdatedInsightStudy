@@ -1,178 +1,170 @@
+import RouteSEO from "./components/RouteSEO.jsx"
+import ErrorBoundary from "./components/ErrorBoundary.jsx"
 import { Route, Routes, useLocation } from "react-router-dom"
 import Navbar from "./container/Navbar.jsx"
 import Homepage from "./Pages/Homepage.jsx"
-import Loginpage from "./Pages/Login.jsx"
-import Signuppage from "./Pages/Signup.jsx"
 import { Toaster } from "react-hot-toast"
-import Jee from "./Pages/Jee.jsx"
-import Neet from "./Pages/Neet.jsx"
-import OtpVerification from "./Pages/Otppage.jsx"
 import { useAuthStore } from "./store/useAuthstore.js"
-import { useEffect } from "react"
-import { Loader, Loader2 } from "lucide-react"
-import Userdashboard from "./Pages/Userdashboard.jsx"
+import { lazy, Suspense, useEffect } from "react"
+import { Loader } from "lucide-react"
 import Footer from "./container/Fotter.jsx"
-import Pyqfrontpage from "./Pages/Pyqfrontpage.jsx"
-import Class10AdvancedMathspyqfront from "./Pages/yearlypyqfrontpage/class10advpyqfront.jsx"
-import Class9mathpyqfront from "./Pages/yearlypyqfrontpage/class9mathematicspyqfront.jsx"
-import Class9AdvancedMathspyqfront from "./Pages/yearlypyqfrontpage/class9advpyqfront.jsx"
-import Class9scincepyqfront from "./Pages/yearlypyqfrontpage/class9scincepyqfront.jsx"
-import Class9socialpyqfront from "./Pages/yearlypyqfrontpage/clas9socialpyqfront.jsx"
-import ContactUs from "./Pages/Contact.jsx"
-import AssameseClassSelection from "./Pages/Assambordinassamese.jsx"
-import EngClassSelection from "./Pages/Assamboardineng.jsx"
-import Class11ScienceSubjects from "./Pages/Assambordpage/Assamclass11science.jsx"
-import Class11ArtsAHSEC from "./Pages/Assambordpage/Assamclass11arts.jsx"
-import Class11commerce from "./Pages/Assambordpage/Commerce11.jsx"
-import ChemistryChapters11 from "./Pages/class11/Cheam.jsx"
-import PhysicsChapters11 from "./Pages/class11/Physics.jsx"
-import BiologyChapters11 from "./Pages/class11/Bio.jsx"
-import MathsChapters11 from "./Pages/class11/Math.jsx"
-import English11Chapters from "./Pages/class11/English.jsx"
-import Class9subject from "./Pages/Assambordpage/Assamclass9eng.jsx"
-import Class10subject from "./Pages/Assambordpage/Assamclass10eng.jsx"
-import ScienceChapters9 from "./Pages/class9/Science.jsx"
-import MathsChapters9 from "./Pages/class9/Math.jsx"
-import MathsChapters10 from "./Pages/class10/Math.jsx"
-import ScienceChapters10 from "./Pages/class10/Science.jsx"
-import AdvancedMaths9 from "./Pages/class9/Advmath.jsx"
 import DoubtSolverChatbot from "./chatbot/Doubtsolverbot.jsx"
-import SEBAClassSoln9Page from "./Pages/class9/Sebasolution/Sebanotesfront9.jsx"
-import SEBAClassSoln10Page from "./Pages/class10/Sebasolution/Seba10notes.jsx"
-import AdventOfTheEuropeansIntoIndia from "./Pages/class9/Sebasolution/history/Ch1.jsx"
-import GrowthOfIndianNationalism from "./Pages/class9/Sebasolution/history/Ch2.jsx"
-import MoamoriyaRebellion from "./Pages/class9/Sebasolution/history/Ch3.jsx"
-import PartitionOfBengal from "./Pages/class10/Sebasolution/history/Ch1.jsx"
-import AntiBritishRevoltsInAssam from "./Pages/class10/Sebasolution/history/Ch3.jsx"
-import FreedomMovementAssam from "./Pages/class10/Sebasolution/history/Ch4.jsx"
-import TypesOfGovernment from "./Pages/class9/Sebasolution/Poltical/Ch2.jsx"
-import PoliticalPartiesInIndia from "./Pages/class9/Sebasolution/Poltical/Ch1.jsx"
-import InternationalOrganizations from "./Pages/class10/Sebasolution/politics/Ch2.jsx"
-import IndianDemocracy from "./Pages/class10/Sebasolution/politics/Ch1.jsx"
-import MoneyAndBanking from "./Pages/class10/Sebasolution/economic/Ch1.jsx"
-import EconomicDevelopment from "./Pages/class10/Sebasolution/economic/Ch2.jsx"
-import EconomicGeography from "./Pages/class10/Sebasolution/geography(sst)/Ch1.jsx"
-import EnvironmentAndEnvironmentalProblems from "./Pages/class10/Sebasolution/geography(sst)/Ch2.jsx"
-import GeographyOfTheWorld from "./Pages/class10/Sebasolution/geography(sst)/Ch3.jsx"
-import GeographyofAssam from "./Pages/class10/Sebasolution/geography(sst)/Ch4.jsx"
-import Class12politicsfront from "./Pages/yearlypyqfrontpage/class12politicsfront.jsx"
-import ExamSolutions from "./Pages/Class12/pyqsolution/2024/Politics.jsx"
-import ExamSolutions2412chem from "./Pages/Class12/pyqsolution/2024/Chemistry.jsx"
-import Class12chempyqfront from "./Pages/yearlypyqfrontpage/class12chemfront.jsx"
-import Class12physpyqfront from "./Pages/yearlypyqfrontpage/class12physfront.jsx"
-import ExamSolutions2412phys from "./Pages/Class12/pyqsolution/2024/Physics.jsx"
-import Class12biopyqfront from "./Pages/yearlypyqfrontpage/class12biopyqfront.jsx"
-import ExamSolutions2412bio from "./Pages/Class12/pyqsolution/2024/Biology.jsx"
-import Class12engpyqfront from "./Pages/yearlypyqfrontpage/class12engpyqfront.jsx"
-import ExamSolutions2312eng from "./Pages/Class12/pyqsolution/2023/English.jsx"
-import ExamSolutions2312socio from "./Pages/Class12/pyqsolution/2023/Sociology.jsx"
-import Class12sociopyqfront from "./Pages/yearlypyqfrontpage/class12sociologypyqfront.jsx"
-import Class12mathpyqfront from "./Pages/yearlypyqfrontpage/class12mathpyqfront.jsx"
-import ExamSolutions2312math from "./Pages/Class12/pyqsolution/2023/Math.jsx"
-import ExamSolutions2312bio from "./Pages/Class12/pyqsolution/2023/Biology.jsx"
-import ExamSolutions2312phys from "./Pages/Class12/pyqsolution/2023/Physics.jsx"
-import ExamSolutions2312chem from "./Pages/Class12/pyqsolution/2023/Chemistry.jsx"
-import ExamSolutions2312politics from "./Pages/Class12/pyqsolution/2023/Politics.jsx"
-import Class12bus_stdfront from "./Pages/yearlypyqfrontpage/class12business_stdfront.jsx"
-import ExamSolutions2412business from "./Pages/Class12/pyqsolution/2024/Business_std.jsx"
-import ExamSolutions2412eng from "./Pages/Class12/pyqsolution/2024/English.jsx"
-import ExamSolutions2412socio from "./Pages/Class12/pyqsolution/2024/Sociology.jsx"
-import Class12finacepyqfront from "./Pages/yearlypyqfrontpage/class12financefront.jsx"
-import ExamSolutions2412finance from "./Pages/Class12/pyqsolution/2024/Finance.jsx"
-import Class12acountpyqfront from "./Pages/yearlypyqfrontpage/class12acountpyqfront.jsx"
-import ExamSolutions2212acount from "./Pages/Class12/pyqsolution/2022/Accountancy.jsx"
-import Chemicalreactions from "./Pages/class10/Sebasolution/science/Ch1.jsx"
-import Class12philopyqfront from "./Pages/yearlypyqfrontpage/class12philosophyfont.jsx"
-import ExamSolutions2212philosophy from "./Pages/Class12/pyqsolution/2022/Philosophy.jsx"
-import Class12ecompyqfrontcomm from "./Pages/yearlypyqfrontpage/class12economicfront.jsx"
-import ExamSolutions2412ecomcomm from "./Pages/Class12/pyqsolution/2024/Economics.jsx"
-import Class12ecomartsfront from "./Pages/yearlypyqfrontpage/class12ecomartsfront.jsx"
-import ExamSolutions2212ecomarts from "./Pages/Class12/pyqsolution/2022/Economics.jsx"
-import Class12cspyqfront from "./Pages/yearlypyqfrontpage/class12csfront.jsx"
-import ExamSolutions2212cs from "./Pages/Class12/pyqsolution/2022/Cs.jsx"
-import ExamSolutions2212finance from "./Pages/Class12/pyqsolution/2022/Finance.jsx"
-import ExamSolutions2212chem from "./Pages/Class12/pyqsolution/2022/Chemistry.jsx"
-import Class12hispyqfront from "./Pages/yearlypyqfrontpage/class12historyfront.jsx"
-import ExamSolutions212history from "./Pages/Class12/pyqsolution/2022/History.jsx"
-import Class12geopyqfront from "./Pages/yearlypyqfrontpage/class12geofront.jsx"
-import ExamSolutions2212geo from "./Pages/Class12/pyqsolution/2022/Geography.jsx"
-import ExamSolutions2212socio from "./Pages/Class12/pyqsolution/2022/Sociology.jsx"
-import ExamSolutions2212eng from "./Pages/Class12/pyqsolution/2022/English.jsx"
-import TestEvaluator from "./Testgenerator/Landpage.jsx"
-import AcidsBasesSalts from "./Pages/class10/Sebasolution/science/Ch2.jsx"
-import MetalsAndNonMetals from "./Pages/class10/Sebasolution/science/Ch3.jsx"
-import ControlandCoordination from "./Pages/class10/Sebasolution/science/Ch7.jsx"
-import LifeProcesses from "./Pages/class10/Sebasolution/science/Ch6.jsx"
-import HowDoOrganismsReproduce from "./Pages/class10/Sebasolution/science/Ch8.jsx"
-import JeetestModel from "./jeetestmodel/JeeTestmodel.jsx"
-import About from "./Pages/About.jsx"
-import ComingSoonPage from "./Pages/yearlypyqfrontpage/Comingsoon.jsx"
-import EnglishChapters10 from "./Pages/class10/English.jsx"
-import EnglishChapters9 from "./Pages/class9/English.jsx"
-import PrivacyPolicy from "./Pages/Privacypolicy.jsx"
-import TermsAndConditions from "./Pages/TermsCondition.jsx"
-import ExamSolutions2212phy from "./Pages/Class12/pyqsolution/2022/Physics.jsx"
-import ExamSolutions2212math from "./Pages/Class12/pyqsolution/2022/Mathematics.jsx"
-import ExamSolutions2012business from "./Pages/Class12/pyqsolution/2020/Businessstud.jsx"
-import ExamSolutions2012Bio from "./Pages/Class12/pyqsolution/2020/Biology.jsx"
-import ExamSolutions2012phy from "./Pages/Class12/pyqsolution/2020/Physics.jsx"
-import ExamSolutions2012pol from "./Pages/Class12/pyqsolution/2020/Political.jsx"
-import ExamSolutions2012chem from "./Pages/Class12/pyqsolution/2020/Chemiistry.jsx"
-import ExamSolutions1912Eco from "./Pages/Class12/pyqsolution/2019/Economic.jsx"
-import ExamSolutions1912Bio from "./Pages/Class12/pyqsolution/2019/Bio.jsx"
-import ExamSolutions1912Eng from "./Pages/Class12/pyqsolution/2019/Eng.jsx"
-import ExamSolutions1912Bank from "./Pages/Class12/pyqsolution/2019/Banking.jsx"
-import ExamSolutions1912Busi from "./Pages/Class12/pyqsolution/2019/Business.jsx"
-import ExamSolutions1912Phy from "./Pages/Class12/pyqsolution/2019/Physics.jsx"
-import ExamSolutions1912Geo from "./Pages/Class12/pyqsolution/2019/geography.jsx"
-import ExamSolutions1912Maths from "./Pages/Class12/pyqsolution/2019/maths.jsx"
-import ExamSolutions1912Account from "./Pages/Class12/pyqsolution/2019/Account.jsx"
-import ExamSolutions1912Chem from "./Pages/Class12/pyqsolution/2019/chemistry.jsx"
-import SourcesOfEnergy from "./Pages/class10/Sebasolution/science/Ch14.jsx"
-import LightReflectionRefraction from "./Pages/class10/Sebasolution/science/Ch10.jsx"
-import NeettestModel from "./neettestmodel/NeetTestmodel.jsx"
-import LeetCodeHome from "./Pages/LeetCodeHome.jsx";
-import TopInterview150 from "./Pages/TopInterview150.jsx";
-import LeetCodeProblem from "./Pages/LeetCodeProblem.jsx";
-import RemoveElementProblem from "./Pages/RemoveElementProblem.jsx";
-import RemoveDuplicatesProblem from "./Pages/RemoveDuplicatesProblem.jsx";
-import RemoveDuplicatesIIProblem from "./Pages/RemoveDuplicatesIIProblem.jsx";
+const TestEvaluator = lazy(() => import("./Testgenerator/Landpage.jsx"))
+const JeetestModel = lazy(() => import("./jeetestmodel/JeeTestmodel.jsx"))
+const NeettestModel = lazy(() => import("./neettestmodel/NeetTestmodel.jsx"))
 import NotFound from "./Pages/NotFound.jsx";
 
 
+const Loginpage = lazy(() => import("./Pages/Login.jsx"))
+const Signuppage = lazy(() => import("./Pages/Signup.jsx"))
+const Jee = lazy(() => import("./Pages/Jee.jsx"))
+const Neet = lazy(() => import("./Pages/Neet.jsx"))
+const OtpVerification = lazy(() => import("./Pages/Otppage.jsx"))
+const Userdashboard = lazy(() => import("./Pages/Userdashboard.jsx"))
+const Pyqfrontpage = lazy(() => import("./Pages/Pyqfrontpage.jsx"))
+const Class10AdvancedMathspyqfront = lazy(() => import("./Pages/yearlypyqfrontpage/class10advpyqfront.jsx"))
+const Class9mathpyqfront = lazy(() => import("./Pages/yearlypyqfrontpage/class9mathematicspyqfront.jsx"))
+const Class9AdvancedMathspyqfront = lazy(() => import("./Pages/yearlypyqfrontpage/class9advpyqfront.jsx"))
+const Class9scincepyqfront = lazy(() => import("./Pages/yearlypyqfrontpage/class9scincepyqfront.jsx"))
+const Class9socialpyqfront = lazy(() => import("./Pages/yearlypyqfrontpage/clas9socialpyqfront.jsx"))
+const ContactUs = lazy(() => import("./Pages/Contact.jsx"))
+const AssameseClassSelection = lazy(() => import("./Pages/Assambordinassamese.jsx"))
+const EngClassSelection = lazy(() => import("./Pages/Assamboardineng.jsx"))
+const Class11ScienceSubjects = lazy(() => import("./Pages/Assambordpage/Assamclass11science.jsx"))
+const Class11ArtsAHSEC = lazy(() => import("./Pages/Assambordpage/Assamclass11arts.jsx"))
+const Class11commerce = lazy(() => import("./Pages/Assambordpage/Commerce11.jsx"))
+const ChemistryChapters11 = lazy(() => import("./Pages/class11/Cheam.jsx"))
+const PhysicsChapters11 = lazy(() => import("./Pages/class11/Physics.jsx"))
+const BiologyChapters11 = lazy(() => import("./Pages/class11/Bio.jsx"))
+const MathsChapters11 = lazy(() => import("./Pages/class11/Math.jsx"))
+const English11Chapters = lazy(() => import("./Pages/class11/English.jsx"))
+const Class9subject = lazy(() => import("./Pages/Assambordpage/Assamclass9eng.jsx"))
+const Class10subject = lazy(() => import("./Pages/Assambordpage/Assamclass10eng.jsx"))
+const ScienceChapters9 = lazy(() => import("./Pages/class9/Science.jsx"))
+const MathsChapters9 = lazy(() => import("./Pages/class9/Math.jsx"))
+const MathsChapters10 = lazy(() => import("./Pages/class10/Math.jsx"))
+const ScienceChapters10 = lazy(() => import("./Pages/class10/Science.jsx"))
+const AdvancedMaths9 = lazy(() => import("./Pages/class9/Advmath.jsx"))
+const SEBAClassSoln9Page = lazy(() => import("./Pages/class9/Sebasolution/Sebanotesfront9.jsx"))
+const SEBAClassSoln10Page = lazy(() => import("./Pages/class10/Sebasolution/Seba10notes.jsx"))
+const AdventOfTheEuropeansIntoIndia = lazy(() => import("./Pages/class9/Sebasolution/history/Ch1.jsx"))
+const GrowthOfIndianNationalism = lazy(() => import("./Pages/class9/Sebasolution/history/Ch2.jsx"))
+const MoamoriyaRebellion = lazy(() => import("./Pages/class9/Sebasolution/history/Ch3.jsx"))
+const PartitionOfBengal = lazy(() => import("./Pages/class10/Sebasolution/history/Ch1.jsx"))
+const AntiBritishRevoltsInAssam = lazy(() => import("./Pages/class10/Sebasolution/history/Ch3.jsx"))
+const FreedomMovementAssam = lazy(() => import("./Pages/class10/Sebasolution/history/Ch4.jsx"))
+const TypesOfGovernment = lazy(() => import("./Pages/class9/Sebasolution/Poltical/Ch2.jsx"))
+const PoliticalPartiesInIndia = lazy(() => import("./Pages/class9/Sebasolution/Poltical/Ch1.jsx"))
+const InternationalOrganizations = lazy(() => import("./Pages/class10/Sebasolution/politics/Ch2.jsx"))
+const IndianDemocracy = lazy(() => import("./Pages/class10/Sebasolution/politics/Ch1.jsx"))
+const MoneyAndBanking = lazy(() => import("./Pages/class10/Sebasolution/economic/Ch1.jsx"))
+const EconomicDevelopment = lazy(() => import("./Pages/class10/Sebasolution/economic/Ch2.jsx"))
+const EconomicGeography = lazy(() => import("./Pages/class10/Sebasolution/geography(sst)/Ch1.jsx"))
+const EnvironmentAndEnvironmentalProblems = lazy(() => import("./Pages/class10/Sebasolution/geography(sst)/Ch2.jsx"))
+const GeographyOfTheWorld = lazy(() => import("./Pages/class10/Sebasolution/geography(sst)/Ch3.jsx"))
+const GeographyofAssam = lazy(() => import("./Pages/class10/Sebasolution/geography(sst)/Ch4.jsx"))
+const Class12politicsfront = lazy(() => import("./Pages/yearlypyqfrontpage/class12politicsfront.jsx"))
+const ExamSolutions = lazy(() => import("./Pages/Class12/pyqsolution/2024/Politics.jsx"))
+const ExamSolutions2412chem = lazy(() => import("./Pages/Class12/pyqsolution/2024/Chemistry.jsx"))
+const Class12chempyqfront = lazy(() => import("./Pages/yearlypyqfrontpage/class12chemfront.jsx"))
+const Class12physpyqfront = lazy(() => import("./Pages/yearlypyqfrontpage/class12physfront.jsx"))
+const ExamSolutions2412phys = lazy(() => import("./Pages/Class12/pyqsolution/2024/Physics.jsx"))
+const Class12biopyqfront = lazy(() => import("./Pages/yearlypyqfrontpage/class12biopyqfront.jsx"))
+const ExamSolutions2412bio = lazy(() => import("./Pages/Class12/pyqsolution/2024/Biology.jsx"))
+const Class12engpyqfront = lazy(() => import("./Pages/yearlypyqfrontpage/class12engpyqfront.jsx"))
+const ExamSolutions2312eng = lazy(() => import("./Pages/Class12/pyqsolution/2023/English.jsx"))
+const ExamSolutions2312socio = lazy(() => import("./Pages/Class12/pyqsolution/2023/Sociology.jsx"))
+const Class12sociopyqfront = lazy(() => import("./Pages/yearlypyqfrontpage/class12sociologypyqfront.jsx"))
+const Class12mathpyqfront = lazy(() => import("./Pages/yearlypyqfrontpage/class12mathpyqfront.jsx"))
+const ExamSolutions2312math = lazy(() => import("./Pages/Class12/pyqsolution/2023/Math.jsx"))
+const ExamSolutions2312bio = lazy(() => import("./Pages/Class12/pyqsolution/2023/Biology.jsx"))
+const ExamSolutions2312phys = lazy(() => import("./Pages/Class12/pyqsolution/2023/Physics.jsx"))
+const ExamSolutions2312chem = lazy(() => import("./Pages/Class12/pyqsolution/2023/Chemistry.jsx"))
+const ExamSolutions2312politics = lazy(() => import("./Pages/Class12/pyqsolution/2023/Politics.jsx"))
+const Class12bus_stdfront = lazy(() => import("./Pages/yearlypyqfrontpage/class12business_stdfront.jsx"))
+const ExamSolutions2412business = lazy(() => import("./Pages/Class12/pyqsolution/2024/Business_std.jsx"))
+const ExamSolutions2412eng = lazy(() => import("./Pages/Class12/pyqsolution/2024/English.jsx"))
+const ExamSolutions2412socio = lazy(() => import("./Pages/Class12/pyqsolution/2024/Sociology.jsx"))
+const Class12finacepyqfront = lazy(() => import("./Pages/yearlypyqfrontpage/class12financefront.jsx"))
+const ExamSolutions2412finance = lazy(() => import("./Pages/Class12/pyqsolution/2024/Finance.jsx"))
+const Class12acountpyqfront = lazy(() => import("./Pages/yearlypyqfrontpage/class12acountpyqfront.jsx"))
+const ExamSolutions2212acount = lazy(() => import("./Pages/Class12/pyqsolution/2022/Accountancy.jsx"))
+const Chemicalreactions = lazy(() => import("./Pages/class10/Sebasolution/science/Ch1.jsx"))
+const Class12philopyqfront = lazy(() => import("./Pages/yearlypyqfrontpage/class12philosophyfont.jsx"))
+const ExamSolutions2212philosophy = lazy(() => import("./Pages/Class12/pyqsolution/2022/Philosophy.jsx"))
+const Class12ecompyqfrontcomm = lazy(() => import("./Pages/yearlypyqfrontpage/class12economicfront.jsx"))
+const ExamSolutions2412ecomcomm = lazy(() => import("./Pages/Class12/pyqsolution/2024/Economics.jsx"))
+const Class12ecomartsfront = lazy(() => import("./Pages/yearlypyqfrontpage/class12ecomartsfront.jsx"))
+const ExamSolutions2212ecomarts = lazy(() => import("./Pages/Class12/pyqsolution/2022/Economics.jsx"))
+const Class12cspyqfront = lazy(() => import("./Pages/yearlypyqfrontpage/class12csfront.jsx"))
+const ExamSolutions2212cs = lazy(() => import("./Pages/Class12/pyqsolution/2022/Cs.jsx"))
+const ExamSolutions2212finance = lazy(() => import("./Pages/Class12/pyqsolution/2022/Finance.jsx"))
+const ExamSolutions2212chem = lazy(() => import("./Pages/Class12/pyqsolution/2022/Chemistry.jsx"))
+const Class12hispyqfront = lazy(() => import("./Pages/yearlypyqfrontpage/class12historyfront.jsx"))
+const ExamSolutions212history = lazy(() => import("./Pages/Class12/pyqsolution/2022/History.jsx"))
+const Class12geopyqfront = lazy(() => import("./Pages/yearlypyqfrontpage/class12geofront.jsx"))
+const ExamSolutions2212geo = lazy(() => import("./Pages/Class12/pyqsolution/2022/Geography.jsx"))
+const ExamSolutions2212socio = lazy(() => import("./Pages/Class12/pyqsolution/2022/Sociology.jsx"))
+const ExamSolutions2212eng = lazy(() => import("./Pages/Class12/pyqsolution/2022/English.jsx"))
+const AcidsBasesSalts = lazy(() => import("./Pages/class10/Sebasolution/science/Ch2.jsx"))
+const MetalsAndNonMetals = lazy(() => import("./Pages/class10/Sebasolution/science/Ch3.jsx"))
+const ControlandCoordination = lazy(() => import("./Pages/class10/Sebasolution/science/Ch7.jsx"))
+const LifeProcesses = lazy(() => import("./Pages/class10/Sebasolution/science/Ch6.jsx"))
+const HowDoOrganismsReproduce = lazy(() => import("./Pages/class10/Sebasolution/science/Ch8.jsx"))
+const About = lazy(() => import("./Pages/About.jsx"))
+const ComingSoonPage = lazy(() => import("./Pages/yearlypyqfrontpage/Comingsoon.jsx"))
+const EnglishChapters10 = lazy(() => import("./Pages/class10/English.jsx"))
+const EnglishChapters9 = lazy(() => import("./Pages/class9/English.jsx"))
+const PrivacyPolicy = lazy(() => import("./Pages/Privacypolicy.jsx"))
+const TermsAndConditions = lazy(() => import("./Pages/TermsCondition.jsx"))
+const ExamSolutions2212phy = lazy(() => import("./Pages/Class12/pyqsolution/2022/Physics.jsx"))
+const ExamSolutions2212math = lazy(() => import("./Pages/Class12/pyqsolution/2022/Mathematics.jsx"))
+const ExamSolutions2012business = lazy(() => import("./Pages/Class12/pyqsolution/2020/Businessstud.jsx"))
+const ExamSolutions2012Bio = lazy(() => import("./Pages/Class12/pyqsolution/2020/Biology.jsx"))
+const ExamSolutions2012phy = lazy(() => import("./Pages/Class12/pyqsolution/2020/Physics.jsx"))
+const ExamSolutions2012pol = lazy(() => import("./Pages/Class12/pyqsolution/2020/Political.jsx"))
+const ExamSolutions2012chem = lazy(() => import("./Pages/Class12/pyqsolution/2020/Chemiistry.jsx"))
+const ExamSolutions1912Eco = lazy(() => import("./Pages/Class12/pyqsolution/2019/Economic.jsx"))
+const ExamSolutions1912Bio = lazy(() => import("./Pages/Class12/pyqsolution/2019/Bio.jsx"))
+const ExamSolutions1912Eng = lazy(() => import("./Pages/Class12/pyqsolution/2019/Eng.jsx"))
+const ExamSolutions1912Bank = lazy(() => import("./Pages/Class12/pyqsolution/2019/Banking.jsx"))
+const ExamSolutions1912Busi = lazy(() => import("./Pages/Class12/pyqsolution/2019/Business.jsx"))
+const ExamSolutions1912Phy = lazy(() => import("./Pages/Class12/pyqsolution/2019/Physics.jsx"))
+const ExamSolutions1912Geo = lazy(() => import("./Pages/Class12/pyqsolution/2019/geography.jsx"))
+const ExamSolutions1912Maths = lazy(() => import("./Pages/Class12/pyqsolution/2019/maths.jsx"))
+const ExamSolutions1912Account = lazy(() => import("./Pages/Class12/pyqsolution/2019/Account.jsx"))
+const ExamSolutions1912Chem = lazy(() => import("./Pages/Class12/pyqsolution/2019/chemistry.jsx"))
+const SourcesOfEnergy = lazy(() => import("./Pages/class10/Sebasolution/science/Ch14.jsx"))
+const LightReflectionRefraction = lazy(() => import("./Pages/class10/Sebasolution/science/Ch10.jsx"))
+const LeetCodeHome = lazy(() => import("./Pages/LeetCodeHome.jsx"))
+const TopInterview150 = lazy(() => import("./Pages/TopInterview150.jsx"))
+const LeetCodeProblem = lazy(() => import("./Pages/LeetCodeProblem.jsx"))
+const RemoveElementProblem = lazy(() => import("./Pages/RemoveElementProblem.jsx"))
+const RemoveDuplicatesProblem = lazy(() => import("./Pages/RemoveDuplicatesProblem.jsx"))
+const RemoveDuplicatesIIProblem = lazy(() => import("./Pages/RemoveDuplicatesIIProblem.jsx"))
+
 function ScrollToTop({ children }) {
   const location = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [location]);
+  useEffect(() => { window.scrollTo(0, 0); }, [location]);
   return children;
 }
 
 function App() {
 
-  const { authUser, checkauth, isCheckingAuth, isSendotp } = useAuthStore();
+  const { authUser, checkauth, isCheckingAuth } = useAuthStore();
+  const { pathname } = useLocation();
 
   useEffect(() => {
     checkauth();
   }, [checkauth]);
 
-  console.log(authUser);
+  const pageLoader = (
+    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3" role="status" aria-live="polite">
+      <Loader className="size-10 animate-spin text-primary" aria-hidden="true" />
+      <span className="text-sm text-muted">Loading…</span>
+    </div>
+  );
 
-  if (isCheckingAuth && !authUser) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-bg text-text" role="status" aria-live="polite">
-        <Loader className="size-10 animate-spin text-primary" aria-hidden="true" />
-        <span className="text-sm text-muted">Checking your session…</span>
-      </div>
-    )
-  }
-
-  if (isSendotp) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-bg text-text" role="status" aria-live="polite">
-        <Loader2 className="size-10 animate-spin text-primary" aria-hidden="true" />
-        <span className="text-sm text-muted">Sending verification code…</span>
-      </div>
-    )
-  }
 const inactivePaths = ["/notes/class9/burmese-invasion-of-assam", "/notes/class9/beginning-of-the-british-administration-in-assam", "/notes/class9/change-of-the-earth's-surface", "/notes/class9/atmosphere-structure,-air-pressure-and-wind-system","/notes/class9/geography-of-india","/notes/class9/geography-of-assam","/notes/class9/basic-concepts-of-economics","/notes/class9/basic-economic-problems","/notes/class9/matter-in-our-surroundings","/notes/class9/is-matter-around-us-pure", "/notes/class9/atoms-and-molecules", "/notes/class9/structure-of-the-atom", "/notes/class9/the-fundamental-unit-of-life", "/notes/class9/number-systems", "/notes/class9/polynomials", "/notes/class9/coordinate-geometry", "/notes/class9/linear-equations-in-two-variables", "/notes/class9/introduction-to-euclid's-geometry", "/notes/class9/the-fun-they-had", "/notes/class9/the-sound-of-music", "/notes/class9/the-little-girl", "/notes/class9/a-truly-beautiful-mind", "/notes/class9/the-snake-and-the-mirror","/notes/class10/rise-of-gandhi-and-the-freedom-movement-of-india", "/notes/class10/real-numbers", "/notes/class10/polynomials", "/notes/class10/pair-of-linear-equations-in-two-variables", "/notes/class10/quadratic-equations", "/class10/arithmetic-progressions", "/notes/class10/a-letter-to-god", "/notes/class10/nelson-mandela-long-walk-to-freedom", "/notes/class10/two-stories-about-flying", "/notes/class10/from-the-diary-of-anne-frank", "/notes/class10/the-hundred-dresses–i","/assamboard/english/class8", "/class11/arts/history", "/class11/arts/political-science", "/class11/arts/geography", "/class11/arts/economics", "/class11/arts/anthropology", "/class11/arts/english", "/class11/arts/alternative-english", "/class11/arts/assamese", ];
 
 
@@ -182,8 +174,11 @@ const inactivePaths = ["/notes/class9/burmese-invasion-of-assam", "/notes/class9
       <div className="sticky top-0 z-50">
         <Navbar />
       </div>
+      <RouteSEO />
       <ScrollToTop>
         <main id="main-content" tabIndex="-1">
+        <ErrorBoundary resetKey={pathname}>
+        <Suspense fallback={pageLoader}>
         <Routes>
           <Route path="/" element={<Homepage />} />
           <Route path="/leetcode" element={<LeetCodeHome />} />
@@ -195,7 +190,7 @@ const inactivePaths = ["/notes/class9/burmese-invasion-of-assam", "/notes/class9
           <Route path="/about" element={<About/>} />
           <Route path="/contact" element={<ContactUs />} />
           {/* todo */}
-          <Route path="/userdashboard" element={authUser ? <Userdashboard /> : <Homepage />} />
+          <Route path="/userdashboard" element={authUser ? <Userdashboard /> : isCheckingAuth ? pageLoader : <Homepage />} />
           <Route path="/signup" element={!authUser ? <Signuppage /> : <Homepage />} />
           <Route path="/login" element={!authUser ? <Loginpage /> : <Homepage />} />
           {/* todo */}
@@ -345,6 +340,8 @@ const inactivePaths = ["/notes/class9/burmese-invasion-of-assam", "/notes/class9
        
         <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
+        </ErrorBoundary>
         </main>
       </ScrollToTop>
       <Footer />

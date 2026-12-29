@@ -1,7 +1,9 @@
+import { useNoIndex } from "../../components/useNoIndex.js";
 import { BookOpen, Clock, Mail, GraduationCap, Lightbulb } from "lucide-react";
 import { useState, useEffect } from "react";
 
 const ComingSoonPage = () => {
+  useNoIndex();
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,

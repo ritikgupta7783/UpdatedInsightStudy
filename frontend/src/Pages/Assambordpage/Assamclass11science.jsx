@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
 const Class11ScienceSubjects = () => {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading] = useState(false);
   const [activeSubject, setActiveSubject] = useState(null);
 
   const subjects = [
@@ -57,10 +57,6 @@ const Class11ScienceSubjects = () => {
     }
   ];
 
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 1200);
-    return () => clearTimeout(timer);
-  }, []);
 
   if (isLoading) {
     return (

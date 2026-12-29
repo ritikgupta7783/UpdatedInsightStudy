@@ -70,3 +70,10 @@
   .ui-question { font-weight: 600; margin-top: 1.5rem; } .ui-answer { margin-top: .5rem; padding-left: 1rem; border-left: 3px solid var(--color-primary); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+/* Note pages: keep wide tables and multi-part questions inside small screens. */
+@media (max-width: 640px) {
+  main .answer, main .solution { overflow-x: auto; }
+  main .question { flex-wrap: wrap; }
+  main .sub-question { flex: 1 0 100%; min-width: 0; }
+}

@@ -1,11 +1,12 @@
+import { useNoIndex } from "../components/useNoIndex.js";
 import React, { useState, useRef, useEffect } from 'react';
 import { useAuthStore } from '../store/useAuthstore.js';
 import { useNavigate } from 'react-router-dom';
 
 const OtpVerification = () => {
+  useNoIndex();
   const [otp, setOtp] = useState(new Array(6).fill(''));
   const [error, setError] = useState('');
-  const [success, setSuccess] = useState(false);
   const [timer, setTimer] = useState(60);
   const [isTimerRunning, setIsTimerRunning] = useState(true);
   
@@ -13,7 +14,7 @@ const OtpVerification = () => {
 
   const navigate = useNavigate();
 
-  const { verifyotp,sendotp,authUser } = useAuthStore();
+  const { verifyotp,sendotp } = useAuthStore();
   
   // Handle input change
   const handleChange = (element, index) => {
@@ -69,8 +70,6 @@ const OtpVerification = () => {
   const verifyOtp = async() => {
     const otpValue = otp.join('');
     
-    console.log(otpValue);
-
     // Check if OTP is complete
     if (otpValue.length !== 6) {
       setError('Please enter all 6 digits');
@@ -80,11 +79,7 @@ const OtpVerification = () => {
    
 
     try {
-      await verifyotp({ otp: otpValue }); // Send as object
-      // If successful, the toast will show from the store
-      // You might want to navigate here if verification succeeds
-      if(!authUser) return;
-      navigate('/'); // Example redirect
+      if (await verifyotp({ otp: otpValue })) navigate('/');
     } catch (error) {
       // This will catch any errors thrown by verifyotp
       setError(error.message || 'OTP verification failed');
@@ -134,7 +129,7 @@ const OtpVerification = () => {
         <div className="text-center mb-6">
           <h2 className="text-2xl font-bold text-gray-800">Verification Code</h2>
           <p className="text-gray-600 mt-2">
-            We have sent a verification code to your phone
+            We have sent a verification code to your email
           </p>
         </div>
         
@@ -159,13 +154,6 @@ const OtpVerification = () => {
         {error && (
           <div className="text-red-500 text-center mb-4">
             {error}
-          </div>
-        )}
-        
-        {/* Success Message */}
-        {success && (
-          <div className="text-green-500 text-center mb-4">
-            OTP verified successfully!
           </div>
         )}
         

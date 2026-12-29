@@ -24,10 +24,10 @@ const ContactUs = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     // Handle form submission logic here
-    console.log('Form submitted:', formData);
     // alert('Thank you for your message! We will get back to you soon.');
 
-    await handlecontactus(formData);
+    const sent = await handlecontactus(formData);
+    if (!sent) return; // keep the message so it can be resent
 
     setFormData({
       name: '',

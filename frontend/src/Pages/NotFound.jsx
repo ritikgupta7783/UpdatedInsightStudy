@@ -1,7 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useNoIndex } from "../components/useNoIndex.js";
 
 export default function NotFound() {
+  useNoIndex();
   return (
     <main className="min-h-[60vh] flex flex-col items-center justify-center px-4 py-16 text-center">
       <p className="text-sm font-semibold text-blue-600">404</p>

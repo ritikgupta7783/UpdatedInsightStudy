@@ -316,7 +316,7 @@ const LightReflectionRefraction = () => {
           <ul>
             <li><strong>Range:</strong> Object must be placed between pole (P) and focus (F), i.e., 0 cm to 15 cm from mirror</li>
             <li><strong>Nature:</strong> Virtual, erect and magnified image</li>
-            <li><strong>Size:</strong> Image is larger than the object (magnification > 1)</li>
+            <li><strong>Size:</strong> Image is larger than the object (magnification {'>'} 1)</li>
           </ul>
           <p><strong>Ray Diagram Description:</strong></p>
           <ol>

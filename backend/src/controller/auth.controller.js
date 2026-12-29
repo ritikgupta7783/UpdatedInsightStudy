@@ -3,16 +3,20 @@ import { generateToken } from "../lib/utils.js";
 import OTP from "../model/OTP.model.js";
 import User from "../model/User.models.js";
 import bcrypt from "bcryptjs";
-import { scheduleUserDeletion } from "../queues/userqueues.js";
+import crypto from "crypto";
+import { scheduleUserDeletion, UNVERIFIED_TTL_MS } from "../queues/userqueues.js";
+import { cookieOptions } from "../lib/utils.js";
 import dotenv from "dotenv";
 dotenv.config();
 
+// Rejects non-string body values, which would otherwise reach Mongo as query operators.
+const allStrings = (...values) => values.every((value) => typeof value === "string" && value.trim() !== "");
 
 export const signup = async (req, res) => {
     try {
-        const { fullname, email, password } = req.body;
+        const { fullname, email, password } = req.body ?? {};
 
-        if (!fullname || !email || !password) {
+        if (!allStrings(fullname, email, password)) {
             return res.status(400).json({ message: "All fields are required" });
         }
 
@@ -20,40 +24,30 @@ export const signup = async (req, res) => {
             return res.status(400).json({ message: "Password must be atleast 8 characters long" });
         }
 
-
-
-        const user = await User.findOne({ email });
-
-        //userid
-        let userId = user?._id;
+        let user = await User.findOne({ email });
 
         if (user && user.isVerified) {
             return res.status(400).json({ message: "User already exists" });
         }
 
+        if (user && Date.now() - user.createdAt.getTime() > UNVERIFIED_TTL_MS) {
+            await user.deleteOne();
+            user = null;
+        }
+
+        // Only whoever set the password may resume a pending signup.
+        if (user && !(await bcrypt.compare(password, user.password))) {
+            return res.status(400).json({ message: "A signup for this email is pending. Please try again in a few minutes." });
+        }
+
         if (!user) {
             const salt = await bcrypt.genSalt(10);
             const hashedPassword = await bcrypt.hash(password, salt);
-
-            const newUser = await User.create({
-                fullname,
-                email,
-                password: hashedPassword
-            });
-
-            if (!newUser) {
-                console.log("user creation failed");
-                return res.status(500).json({ message: "Something went Wrong" });
-            }
-
-            userId = newUser?._id;
-            // generateToken(userId, res);
-
-            await scheduleUserDeletion(userId);
+            user = await User.create({ fullname, email, password: hashedPassword });
+            scheduleUserDeletion(user._id);
         }
-        generateToken(userId, res);
-        console.log("userId", userId);
-        
+
+        generateToken(user._id, res);
         return res.status(200).json({ message: "User registered. Please verify your email." });
 
     } catch (error) {
@@ -64,8 +58,8 @@ export const signup = async (req, res) => {
 
 export const login = async (req, res) => {
     try {
-        const { email, password } = req.body;
-        if (!email || !password) {
+        const { email, password } = req.body ?? {};
+        if (!allStrings(email, password)) {
             return res.status(400).json({ message: "All fields are required" });
         }
         const user = await User.findOne({ email });
@@ -78,6 +72,10 @@ export const login = async (req, res) => {
         }
 
         generateToken(user._id,res);
+
+        if (!user.isVerified) {
+            return res.status(403).json({ message: "Please verify your email", needsVerification: true });
+        }
 
         return res.status(200).json({
             _id: user._id,
@@ -93,7 +91,7 @@ export const login = async (req, res) => {
 
 export const logout = async (req, res) => {
     try {
-        res.cookie("jwt", "", { maxAge: 0 });
+        res.clearCookie("jwt", cookieOptions());
         return res.status(200).json({ message: "logged out successfully" });
     } catch (error) {
         console.log("error in auth.controller.js/logout", error);
@@ -103,94 +101,52 @@ export const logout = async (req, res) => {
 
 export const sendOTP = async (req, res) => {
     try {
-        const userId = req.user._id;
+        const { _id: userId, email } = req.user;
+        const otp = crypto.randomInt(100000, 1000000).toString();
 
-        let isOtpupdated = false;
+        // createdAt is reset so a resent code gets a full 5 minutes.
+        await OTP.findOneAndUpdate(
+            { userId },
+            { otp, createdAt: new Date() },
+            { upsert: true }
+        );
 
-        const otp = Math.floor(100000 + Math.random() * 900000).toString();
-
-        const userOtp = await OTP.findOne({ userId });
-
-        const user = await User.findById(userId);
-
-        if (!userOtp && user) {
-            const newOtp = await OTP.create({
-                userId,
-                otp
-            });
-            if (!newOtp) {
-                return res.status(500).json({ message: "Failed create OTP" });
-            }
-            isOtpupdated = true;
-        }
-
-
-        if (!user) {
-            return res.status(404).json({ message: "User not found" });
-        }
-
-        if (!isOtpupdated) {
-
-            const updateOtp = await OTP.findByIdAndUpdate(
-                userOtp._id,
-                { otp },
-                { new: true });
-
-                console.log("updateOtp",updateOtp);
-            if (!updateOtp) {
-                return res.status(500).json({ message: "Failed update OTP" });
-            }
-        }
-
-        const email = user.email;
-
-        // if (userOtp && user) {
-        //     const jsonotp = userOtp.toObject();
-        //     const jsonuser = user.toObject();
-
-        //     email = jsonuser.email;
-        //     otp = jsonotp.otp;
-        // } else {
-        //     return res.status(404).json({ message: "OTP not generated" });
-        // }
-
-        console.log("userOtp", userOtp);
-        console.log("email", email);
-
-        const mailOptions = {
+        await transporter.sendMail({
             from: process.env.EMAIL,
             to: email,
             subject: "Your OTP Code",
             text: `Your OTP is: ${otp}. It will expire in 5 minutes.`,
-        };
-
-        await transporter.sendMail(mailOptions);
+        });
 
         return res.status(200).json({ message: "OTP sent successfully" });
     } catch (error) {
         console.log("error in auth.controller.js/sendOTP", error);
         return res.status(500).json({ message: "Internal server error" });
     }
-
 }
 
 export const verifyOTP = async (req, res) => {
     try {
-        const { otp } = req.body;
-        const userId = req.user._id;
-        const userOtp = await OTP.findOne({ userId, otp });
-        console.log("userOtp", userOtp);
-        if (userOtp) {
-            const upadtedUser = await User.findByIdAndUpdate(userId, { isVerified: true }, { new: true }).select("-password");
-            return res.status(200).json(upadtedUser);
-        }
-        else {
+        const { otp } = req.body ?? {};
+        if (!allStrings(otp)) {
             return res.status(400).json({ message: "Invalid OTP" });
         }
+
+        const userId = req.user._id;
+        // Deleting on match makes each code single-use.
+        const userOtp = await OTP.findOneAndDelete({ userId, otp });
+        if (!userOtp) {
+            return res.status(400).json({ message: "Invalid OTP" });
+        }
+
+        const updatedUser = await User.findByIdAndUpdate(userId, { isVerified: true }, { returnDocument: "after" }).select("-password");
+        if (!updatedUser) {
+            return res.status(404).json({ message: "Signup expired. Please sign up again." });
+        }
+        return res.status(200).json(updatedUser);
     } catch (error) {
         console.log("error in auth.controller.js/verifyOTP", error);
         return res.status(500).json({ message: "Internal server error" });
-
     }
 }
 
@@ -208,16 +164,16 @@ export const checkAuth = async (req, res) => {
 
 export const handleContactUs = async (req, res) => {
     try {
-        const { name, email, subject, message } = req.body;
+        const { name, email, subject, message } = req.body ?? {};
 
-        if (!name || !email || !message) {
+        if (!allStrings(name, email, message) || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) {
             return res.status(400).json({ message: "All fields are required" });
         }
 
         const mailOptions = {
-            from: process.env.mail, // your SMTP sender email
+            from: process.env.EMAIL, // your SMTP sender email
             to: "insightstudy.in.info@gmail.com",
-            subject: `Contact Us: ${subject || "No Subject"}`,
+            subject: `Contact Us: ${typeof subject === "string" && subject ? subject.slice(0, 150) : "No Subject"}`,
             text: `
                 Name: ${name}
                 Email: ${email}
