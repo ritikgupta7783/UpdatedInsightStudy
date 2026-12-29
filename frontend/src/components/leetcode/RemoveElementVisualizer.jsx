@@ -74,7 +74,7 @@ export default function RemoveElementVisualizer({ mode, title }) {
       const active = index < frame.length;
       const compare = frame.compared.includes(index);
       const write = frame.written === index;
-      const labels = Object.entries(frame.pointers).filter(([key, pointer]) => pointer === index).map(([key]) => key);
+      const labels = Object.entries(frame.pointers).filter(([, pointer]) => pointer === index).map(([key]) => key);
       return <div key={index} className="min-w-0 text-center">
         <div className="grid size-11 place-items-center rounded-lg border text-sm font-bold sm:size-12" style={write ? { backgroundColor: "var(--lc-write)", color: "var(--lc-write-text)", borderColor: "var(--lc-accent)" } : compare ? { backgroundColor: "var(--lc-compare)", color: "var(--lc-compare-text)", borderColor: "#0EA5E9" } : { backgroundColor: "var(--lc-bg)", color: "var(--lc-text)", borderColor: "var(--lc-border)", opacity: active ? 1 : .42 }}>{value}</div>
         <div className="h-4 text-[10px] font-bold text-[var(--lc-accent)]">{labels.join("/")}</div><div className="text-[10px] text-[var(--lc-muted)]">{index}</div>
