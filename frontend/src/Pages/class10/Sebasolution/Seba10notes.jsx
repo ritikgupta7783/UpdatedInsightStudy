@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from '../../RouteAwareLink.jsx';
 import { motion } from 'framer-motion';
 
 const SEBAClassSoln10Page = () => {
@@ -181,7 +181,7 @@ const SEBAClassSoln10Page = () => {
                             className="flex items-center text-blue-600 hover:text-blue-800 hover:underline pl-4 py-2 rounded hover:bg-blue-50 transition-colors duration-200 group"
                         >
                             <span className="mr-2 text-blue-400 group-hover:text-blue-600 transition-colors">•</span>
-                            <span className="truncate">{chapter}</span>
+                            <span className="min-w-0 whitespace-normal break-words">{chapter}</span>
                         </Link>
                     </motion.li>
                 ))}
