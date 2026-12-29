@@ -1,3 +1,4 @@
+import PageSEO from "../components/leetcode/PageSEO.jsx";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Check, ChevronDown, ChevronUp, Copy, ExternalLink, Moon, Sun, ThumbsDown, ThumbsUp } from "lucide-react";
@@ -7,18 +8,7 @@ import RemoveDuplicatesVisualizer from "../components/leetcode/RemoveDuplicatesV
 const languages = { cpp: "C++", python: "Python", java: "Java", javascript: "JavaScript" };
 const keywords = /^(class|public|private|void|int|if|else|while|for|return|new|def|self|None|List|var|let|const|function|true|false|null|static|final|range|len)$/;
 
-function Meta() {
-  useEffect(() => {
-    document.title = "26. Remove Duplicates from Sorted Array — Explained | Insight Study";
-    let description = document.querySelector('meta[name="description"]');
-    if (!description) { description = document.createElement("meta"); description.name = "description"; document.head.appendChild(description); }
-    description.content = "Learn LeetCode 26 with beginner-friendly explanations, two-pointer animations, dry runs and C++, Python, Java and JavaScript solutions.";
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
-    canonical.href = "https://insightstudy.in/leetcode/top-interview-150/remove-duplicates-from-sorted-array";
-  }, []);
-  return null;
-}
+function Meta() { return <PageSEO title="LeetCode 26 Remove Duplicates from Sorted Array | Solution" description="Understand LeetCode 26 Remove Duplicates from Sorted Array using two pointers. Includes beginner-friendly explanation, animated dry run, brute force comparison, complexity, and C++, Python, Java and JavaScript solutions." path="/leetcode/top-interview-150/remove-duplicates-from-sorted-array" keywords={["LeetCode 26 solution","Remove Duplicates from Sorted Array","LeetCode 26 C++","two pointers","LeetCode Top Interview 150"]} />; }
 function HighlightedCode({ value }) {
   const tokens = value.split(/(\/\/[^\n]*|#[^\n]*|"[^"]*"|'[^']*'|\b(?:class|public|private|void|int|if|else|while|for|return|new|def|self|None|List|var|let|const|function|true|false|null|static|final|range|len)\b|\b\d+\b)/g);
   return <code>{tokens.map((token, index) => {

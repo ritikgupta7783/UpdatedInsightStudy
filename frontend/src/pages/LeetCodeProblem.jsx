@@ -1,3 +1,4 @@
+import PageSEO from "../components/leetcode/PageSEO.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, Check, ChevronDown, ChevronUp, Copy, ExternalLink, Moon, Sun } from "lucide-react";
@@ -8,18 +9,7 @@ import AlgorithmVisualizer from "../components/leetcode/AlgorithmVisualizer.jsx"
 const languages = { cpp: "C++", python: "Python", java: "Java", javascript: "JavaScript" };
 const keywordPattern = /^(class|public|private|void|int|if|else|while|for|return|new|def|self|None|List|var|let|const|function|this|true|false|null|static|final|Arrays|sort|range|len)$/;
 
-function Meta() {
-  useEffect(() => {
-    document.title = "88. Merge Sorted Array — Explained | Insight Study";
-    let description = document.querySelector('meta[name="description"]');
-    if (!description) { description = document.createElement("meta"); description.name = "description"; document.head.appendChild(description); }
-    description.content = "A beginner-friendly guide to LeetCode 88: Merge Sorted Array. Learn brute force and two pointers with animations, dry runs and four language solutions.";
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
-    canonical.href = "https://insightstudy.in/leetcode/top-interview-150/merge-sorted-array";
-  }, []);
-  return null;
-}
+function Meta() { return <PageSEO title="LeetCode 88 Merge Sorted Array Solution | Explanation & Code" description="Solve LeetCode 88 Merge Sorted Array with a beginner-friendly explanation, brute force and three-pointer approach, visual dry run, complexity analysis, and C++, Python, Java and JavaScript code." path="/leetcode/top-interview-150/merge-sorted-array" keywords={["LeetCode 88 solution","Merge Sorted Array","LeetCode Merge Sorted Array C++","LeetCode Top Interview 150","two pointers"]} />; }
 
 function HighlightedCode({ value }) {
   const tokens = value.split(/(\/\/[^\n]*|#[^\n]*|"[^"]*"|'[^']*'|\b(?:class|public|private|void|int|if|else|while|for|return|new|def|self|None|List|var|let|const|function|this|true|false|null|static|final|Arrays|sort|range|len)\b|\b\d+\b)/g);
