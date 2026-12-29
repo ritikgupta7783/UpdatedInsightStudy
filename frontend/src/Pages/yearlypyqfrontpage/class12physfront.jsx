@@ -1,5 +1,4 @@
-import React from 'react';
-import Link from '../RouteAwareLink.jsx';
+import YearList from "../../components/ui/YearList.jsx";
 
 const Class12physpyqfront = () => {
     const years = [
@@ -22,37 +21,7 @@ const Class12physpyqfront = () => {
       ];
       
 
-  return (
-    <div className="min-h-screen md:min-h-[80vh] bg-blue-50 flex flex-col justify-center items-center">
-      {/* Main Content */}
-      <main className="container mx-auto px-4 py-6 max-w-4xl relative">
-        <div className="bg-white rounded-lg shadow-md p-6 md:p-8">
-          <h1 className="text-2xl md:text-3xl font-bold text-center text-gray-800 mb-2">
-            Class 12 Physics PYQs (2000 - 2025)
-          </h1>
-          <p className="text-center text-gray-600 mb-8">
-            Click on a year below to access the previous year question papers with detailed solutions.
-          </p>
-
-          {/* Year List */}
-          <div className="bg-white rounded-lg p-4 md:p-6">
-            <ul className="flex flex-wrap justify-center gap-3">
-              {years.map((item, index) => (
-                <li key={index} className="w-full sm:w-auto">
-                  <Link
-                    to={item.path}
-                    className="block px-4 py-2 text-center border border-green-500 rounded-lg text-green-600 font-medium hover:bg-green-50 hover:text-green-700 hover:shadow-sm transition-all duration-200"
-                  >
-                    PYQ {item.year}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </main>
-    </div>
-  );
+  return <YearList title={"Class 12 Physics PYQs (2000 - 2025)"} description={"Click on a year below to access the previous year question papers with detailed solutions."} years={years} />;
 };
 
 export default Class12physpyqfront;
