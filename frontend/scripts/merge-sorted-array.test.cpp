@@ -23,7 +23,7 @@ int main() {
         for(auto& x:left) x=value(rng); for(auto& x:right) x=value(rng);
         sort(left.begin(),left.end()); sort(right.begin(),right.end());
         vector<int> expected=left; expected.insert(expected.end(),right.begin(),right.end()); sort(expected.begin(),expected.end());
-        vector<int> original=left; original.resize(m+n,0), a=original, b=original;
+        vector<int> original=left; original.resize(m+n,0); vector<int> a=original, b=original;
         brute(a,m,right,n); fast(b,m,right,n); assert(a==expected && b==expected);
     }
 }
