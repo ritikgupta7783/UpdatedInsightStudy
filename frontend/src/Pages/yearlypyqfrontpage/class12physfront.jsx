@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from '../RouteAwareLink.jsx';
 
 const Class12physpyqfront = () => {
     const years = [
