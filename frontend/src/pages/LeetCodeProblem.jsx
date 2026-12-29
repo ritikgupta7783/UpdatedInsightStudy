@@ -47,18 +47,18 @@ function Section({ id, title, children, className = "" }) {
 }
 
 function HintStack() {
-  const [shown, setShown] = useState(0);
+  const [active, setActive] = useState(-1);
   return <div className="space-y-3">{problem.hints.map((hint, index) => <div key={hint.title} className="overflow-hidden rounded-xl border border-[var(--lc-border)]">
-    <button type="button" onClick={() => setShown(current => current === index + 1 ? index : index + 1)} aria-expanded={shown > index} className="flex w-full items-center justify-between gap-3 p-4 text-left text-sm font-semibold"><span>Hint {index + 1}: {hint.title}</span>{shown > index ? <ChevronUp size={17}/> : <ChevronDown size={17}/>}</button>
-    {shown > index && <p className="border-t border-[var(--lc-border)] bg-[var(--lc-soft)] p-4 text-sm leading-6">{hint.text}</p>}
+    <button type="button" onClick={() => setActive(current => current === index ? -1 : index)} aria-expanded={active === index} className="flex w-full items-center justify-between gap-3 p-4 text-left text-sm font-semibold"><span>Hint {index + 1}: {hint.title}</span>{active === index ? <ChevronUp size={17}/> : <ChevronDown size={17}/>}</button>
+    {active === index && <p className="border-t border-[var(--lc-border)] bg-[var(--lc-soft)] p-4 text-sm leading-6">{hint.text}</p>}
   </div>)}</div>;
 }
 
 function ThemeControl({ choice, setChoice }) {
   return <div className="flex items-center gap-1 rounded-xl border border-[var(--lc-border)] bg-[var(--lc-panel)] p-1" aria-label="Color theme">
-    <button type="button" onClick={() => setChoice("system")} aria-pressed={choice === "system"} className="rounded-lg px-2 py-1.5 text-xs" title="Follow system">Auto</button>
-    <button type="button" onClick={() => setChoice("light")} aria-pressed={choice === "light"} className="rounded-lg px-2 py-1.5" title="Light theme"><Sun size={15}/></button>
-    <button type="button" onClick={() => setChoice("dark")} aria-pressed={choice === "dark"} className="rounded-lg px-2 py-1.5" title="Dark theme"><Moon size={15}/></button>
+    <button type="button" onClick={() => setChoice("system")} aria-pressed={choice === "system"} className={`rounded-lg px-2 py-1.5 text-xs ${choice === "system" ? "lc-theme-active" : ""}`} title="Follow system">Auto</button>
+    <button type="button" onClick={() => setChoice("light")} aria-pressed={choice === "light"} className={`rounded-lg px-2 py-1.5 ${choice === "light" ? "lc-theme-active" : ""}`} title="Light theme"><Sun size={15}/></button>
+    <button type="button" onClick={() => setChoice("dark")} aria-pressed={choice === "dark"} className={`rounded-lg px-2 py-1.5 ${choice === "dark" ? "lc-theme-active" : ""}`} title="Dark theme"><Moon size={15}/></button>
   </div>;
 }
 
@@ -174,7 +174,7 @@ export default function LeetCodeProblem() {
       .lc-control { display:inline-flex; align-items:center; gap:.4rem; border:1px solid var(--lc-border); border-radius:.65rem; padding:.45rem .7rem; font-size:.75rem; background:var(--lc-bg); color:var(--lc-text); }
       .lc-control:disabled { opacity:.35; cursor:not-allowed; }
       .lc-tab { border:1px solid var(--lc-border); border-radius:999px; padding:.45rem .85rem; font-size:.8rem; background:var(--lc-panel); color:var(--lc-text); }
-      .lc-tab-active { background:var(--lc-accent); border-color:var(--lc-accent); color:white; }
+      .lc-tab-active { background:var(--lc-accent); border-color:var(--lc-accent); color:white; }\n      .lc-theme-active { background:var(--lc-accent); color:white; }
       button[aria-pressed="true"] { outline:2px solid transparent; outline-offset:2px; }
       @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior:auto !important; transition-duration:0.01ms !important; animation-duration:0.01ms !important; } }
     `}</style>
