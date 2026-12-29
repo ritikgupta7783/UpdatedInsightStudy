@@ -21,23 +21,23 @@ function makeFrames(mode) {
   } else {
     let i = 0;
     let n = nums.length;
-    frames.push({ nums: [...nums], read: i, write: 0, compared: [], written: -1, message: "Brute force: find one equal-value group, keep at most two copies, then shift the suffix over any extras." });
+    frames.push({ nums: [...nums], length: n, read: i, write: 0, compared: [], written: -1, message: "Brute force: find one equal-value group, keep at most two copies, then shift the suffix over any extras." });
     while (i < n) {
       let count = 1;
       while (i + count < n && nums[i + count] === nums[i]) count++;
-      frames.push({ nums: [...nums], read: i, write: i + Math.min(count, 2), compared: Array.from({ length: count }, (_, j) => i + j), written: -1, message: `Found ${count} consecutive copy/copies of ${nums[i]}. Keep ${Math.min(count, 2)}.` });
+      frames.push({ nums: [...nums], length: n, read: i, write: i + Math.min(count, 2), compared: Array.from({ length: count }, (_, j) => i + j), written: -1, message: `Found ${count} consecutive copy/copies of ${nums[i]}. Keep ${Math.min(count, 2)}.` });
       const extra = Math.max(0, count - 2);
       if (extra) {
         for (let j = i + 2; j + extra < n; j++) {
           nums[j] = nums[j + extra];
-          frames.push({ nums: [...nums], read: i, write: j, compared: [j, j + extra], written: j, message: `Shift nums[${j + extra}] left into nums[${j}] to close the gap.` });
+          frames.push({ nums: [...nums], length: n, read: i, write: j, compared: [j, j + extra], written: j, message: `Shift nums[${j + extra}] left into nums[${j}] to close the gap.` });
         }
         n -= extra;
-        frames.push({ nums: [...nums], read: i, write: i + 2, compared: [], written: -1, message: `Removed ${extra} extra copy/copies. Active length is now ${n}.` });
+        frames.push({ nums: [...nums], length: n, read: i, write: i + 2, compared: [], written: -1, message: `Removed ${extra} extra copy/copies. Active length is now ${n}.` });
       }
       i += Math.min(count, 2);
     }
-    frames.push({ nums: [...nums], read: n, write: n, compared: [], written: -1, message: `Done. Return k = ${n}; valid prefix: [${nums.slice(0, n).join(", ")}].` });
+    frames.push({ nums: [...nums], length: n, read: n, write: n, compared: [], written: -1, message: `Done. Return k = ${n}; valid prefix: [${nums.slice(0, n).join(", ")}].` });
   }
   return frames;
 }
@@ -70,13 +70,13 @@ export default function RemoveDuplicatesIIVisualizer({ mode, title }) {
       <div><h3 className="font-bold">{title}</h3><p className="text-xs text-[var(--lc-muted)]">Step {step + 1} of {frames.length}</p></div>
       <label className="flex items-center gap-2 text-xs">Speed<select value={speed} onChange={event => setSpeed(event.target.value)} className="rounded-lg border border-[var(--lc-border)] bg-[var(--lc-bg)] px-2 py-1"><option value="1600">Slow</option><option value="1000">Normal</option><option value="450">Fast</option></select></label>
     </div>
-    <p className="mt-4 text-xs text-[var(--lc-muted)]">nums · write position = {frame.write}</p>
+    <p className="mt-4 text-xs text-[var(--lc-muted)]">nums · {mode === "optimized" ? "valid prefix length" : "active array length"} = {mode === "optimized" ? frame.write : frame.length}</p>
     <div className="mt-2 flex flex-wrap gap-2">{frame.nums.map((value, index) => {
       const compared = frame.compared.includes(index);
       const labels = [];
       if (index === frame.read) labels.push(mode === "optimized" ? "READ" : "GROUP");
       if (index === frame.write) labels.push(mode === "optimized" ? "WRITE" : "SHIFT");
-      const isValid = mode === "optimized" ? index < frame.write : true;
+      const isValid = mode === "optimized" ? index < frame.write : index < frame.length;
       return <div key={index} className="min-w-0 text-center">
         <div className="grid size-10 place-items-center rounded-lg border text-sm font-bold sm:size-12" style={frame.written === index ? { backgroundColor: "var(--lc-write)", color: "var(--lc-write-text)", borderColor: "var(--lc-accent)" } : compared ? { backgroundColor: "var(--lc-compare)", color: "var(--lc-compare-text)", borderColor: "#0EA5E9" } : { backgroundColor: "var(--lc-bg)", color: "var(--lc-text)", borderColor: "var(--lc-border)", opacity: isValid ? 1 : .42 }}>{value}</div>
         <div className="h-4 text-[9px] font-bold text-[var(--lc-accent)]">{labels.join("/")}</div><div className="text-[10px] text-[var(--lc-muted)]">{index}</div>
