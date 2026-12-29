@@ -20,6 +20,7 @@ export function initializeAnalytics() {
 
   window.gtag("js", new Date());
   window.gtag("config", measurementId, {
+    send_page_view: false,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
   });
@@ -31,4 +32,16 @@ export function initializeAnalytics() {
   document.head.appendChild(script);
 
   window.__insightStudyAnalyticsInitialized = true;
+}
+
+export function trackPageView(pathname) {
+  if (!window.__insightStudyAnalyticsInitialized || typeof window.gtag !== "function") {
+    return;
+  }
+
+  window.gtag("event", "page_view", {
+    page_title: "Insight Study",
+    page_location: `${window.location.origin}${pathname}`,
+    page_path: pathname,
+  });
 }
