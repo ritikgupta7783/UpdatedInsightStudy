@@ -23,10 +23,11 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
-      - run: npx eslint src/pages/LeetCodeProblem.jsx src/components/leetcode/AlgorithmVisualizer.jsx src/data/leetcode/mergeSortedArray.js
+      - run: npx eslint src/pages/LeetCodeProblem.jsx src/pages/RemoveElementProblem.jsx src/components/leetcode/AlgorithmVisualizer.jsx src/components/leetcode/RemoveElementVisualizer.jsx src/data/leetcode/mergeSortedArray.js src/data/leetcode/removeElement.js
       - run: npm run build
       - run: node scripts/merge-sorted-array.test.js
       - run: node scripts/merge-sorted-array-redesign.test.js
+      - run: node scripts/remove-element.test.js
   language-solutions:
     runs-on: ubuntu-latest
     steps:
@@ -46,3 +47,11 @@ jobs:
         run: cd frontend/scripts && javac MergeSortedArrayTest.java && java MergeSortedArrayTest
       - name: Test JavaScript brute-force and optimized solutions
         run: node frontend/scripts/merge-sorted-array.test.js
+      - name: Test C++ Remove Element solutions
+        run: g++ -std=c++17 -O2 frontend/scripts/remove-element.test.cpp -o /tmp/remove-test && /tmp/remove-test
+      - name: Test Python Remove Element solutions
+        run: python frontend/scripts/remove-element.test.py
+      - name: Test Java Remove Element solutions
+        run: cd frontend/scripts && javac RemoveElementTest.java && java RemoveElementTest
+      - name: Test JavaScript Remove Element solutions
+        run: node frontend/scripts/remove-element.test.js
