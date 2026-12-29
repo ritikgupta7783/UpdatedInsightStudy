@@ -1,3 +1,4 @@
+import PageSEO from "../components/leetcode/PageSEO.jsx";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Check, ChevronDown, ChevronUp, Copy, ExternalLink, Moon, Sun } from "lucide-react";
@@ -7,18 +8,7 @@ import RemoveElementVisualizer from "../components/leetcode/RemoveElementVisuali
 const languages = { cpp: "C++", python: "Python", java: "Java", javascript: "JavaScript" };
 const keywords = /^(class|public|private|void|int|if|else|while|for|return|new|def|self|None|List|var|let|const|function|true|false|null|static|final|range|len)$/;
 
-function Meta() {
-  useEffect(() => {
-    document.title = "27. Remove Element — Explained | Insight Study";
-    let description = document.querySelector('meta[name="description"]');
-    if (!description) { description = document.createElement("meta"); description.name = "description"; document.head.appendChild(description); }
-    description.content = "Learn LeetCode 27: Remove Element with beginner-friendly explanations, step-by-step animations, dry runs and four language solutions.";
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
-    canonical.href = "https://insightstudy.in/leetcode/top-interview-150/remove-element";
-  }, []);
-  return null;
-}
+function Meta() { return <PageSEO title="LeetCode 27 Remove Element Solution | Two Pointers & Code" description="Learn LeetCode 27 Remove Element with clear brute force and optimized two-pointer explanations, step-by-step animation, dry run, complexity analysis, and C++, Python, Java and JavaScript solutions." path="/leetcode/top-interview-150/remove-element" keywords={["LeetCode 27 solution","Remove Element LeetCode","Remove Element C++","LeetCode Top Interview 150","two pointers"]} />; }
 function HighlightedCode({ value }) {
   const tokens = value.split(/(\/\/[^\n]*|#[^\n]*|"[^"]*"|'[^']*'|\b(?:class|public|private|void|int|if|else|while|for|return|new|def|self|None|List|var|let|const|function|true|false|null|static|final|range|len)\b|\b\d+\b)/g);
   return <code>{tokens.map((token, index) => {
