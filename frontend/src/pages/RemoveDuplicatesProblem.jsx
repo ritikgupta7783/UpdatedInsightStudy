@@ -97,7 +97,7 @@ export default function RemoveDuplicatesProblem() {
         <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-5xl">{problem.title}</h1>
         <a href={problem.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--lc-accent)] underline-offset-4 hover:underline">Open original LeetCode problem <ExternalLink size={15}/></a>
         <div className="mt-4 flex flex-wrap gap-2">{problem.topics.map(topic => <span key={topic} className="rounded-full border border-[var(--lc-border)] px-3 py-1 text-xs">{topic}</span>)}</div>
-        <p className="mt-4 text-xs text-[var(--lc-muted)]">Pattern: <b className="text-[var(--lc-accent)]">Two Pointers</b> · In-place array modification</p>
+        <p className="mt-4 text-xs text-[var(--lc-muted)]">Pattern: <b className="text-[var(--lc-accent)]">Two Pointers</b> · In-place array modification · Free to read, no sign-up required</p>
       </header>
 
       <Section title="The problem, in simple words">
@@ -169,7 +169,7 @@ export default function RemoveDuplicatesProblem() {
 
       <Section title="Learn the pattern">
         <p className="text-sm">This is the <b>Two Pointers</b> pattern: one pointer reads the input, while another builds a valid prefix in the same array.</p>
-        <div className="mt-4 space-y-3">{problem.related.map(item => <Link key={item.number} to={item.slug === "remove-element" || item.slug === "merge-sorted-array" ? `/leetcode/top-interview-150/${item.slug}` : `/leetcode/top-interview-150/${item.slug}`} className="block rounded-xl border border-[var(--lc-border)] p-3 hover:border-[var(--lc-accent)]"><span className="text-xs text-[var(--lc-muted)]">Problem {item.number}</span><p className="font-bold">{item.title}</p><p className="mt-1 text-sm text-[var(--lc-muted)]">{item.why}</p></Link>)}</div>
+        <div className="mt-4 space-y-3">{problem.related.map(item => { const card = <><span className="text-xs text-[var(--lc-muted)]">Problem {item.number}</span><p className="font-bold">{item.title}</p><p className="mt-1 text-sm text-[var(--lc-muted)]">{item.why}</p></>; return item.number === 80 ? <a key={item.number} href="https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/" target="_blank" rel="noopener noreferrer" className="block rounded-xl border border-[var(--lc-border)] p-3 hover:border-[var(--lc-accent)]">{card}</a> : <Link key={item.number} to={`/leetcode/top-interview-150/${item.slug}`} className="block rounded-xl border border-[var(--lc-border)] p-3 hover:border-[var(--lc-accent)]">{card}</Link>; })}</div>
         <p className="mt-3 text-xs text-[var(--lc-muted)]">Related lesson links open published Insight Study pages when available. Other problems may still be in the course queue.</p>
       </Section>
 
