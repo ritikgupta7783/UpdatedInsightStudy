@@ -27,9 +27,9 @@ const EngClassSelection = () => {
     senior12: {
       title: "Class 12",
       items: [
-        { id: 'science12', name: "Science", path: "/assamboard/english/class12/science" },
-        { id: 'commerce12', name: "Commerce", path: "/assamboard/english/class12/commerce" },
-        { id: 'arts12', name: "Arts", path: "/assamboard/english/class12/arts" }
+        { id: 'science12', name: "Science", path: "/assamboard/english/class12/science", comingSoon: true },
+        { id: 'commerce12', name: "Commerce", path: "/assamboard/english/class12/commerce", comingSoon: true },
+        { id: 'arts12', name: "Arts", path: "/assamboard/english/class12/arts", comingSoon: true }
       ]
     }
   };
@@ -92,7 +92,7 @@ const Section = ({ title, items, activeHover, setActiveHover }) => {
             onHoverStart={() => setActiveHover(item.id)}
             onHoverEnd={() => setActiveHover(null)}
           >
-            <Link
+            {item.comingSoon ? <span className="block py-2 px-4 rounded-lg text-center font-medium bg-gray-100 text-gray-500 cursor-not-allowed" aria-disabled="true">{item.name} <span className="block text-xs">Coming soon</span></span> : <Link
               to={item.path}
               className={`block py-2 px-4 rounded-lg text-center transition-all duration-200 font-medium
                 ${activeHover === item.id ? 
