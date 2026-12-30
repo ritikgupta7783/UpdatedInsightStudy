@@ -6,7 +6,7 @@ import { allProblems, publishedProblemIds, slugify } from "../data/leetcode/topI
 import { lessons } from "../data/leetcode/topInterview150Lessons.js";
 
 const languages = { cpp: "C++", python: "Python", java: "Java", javascript: "JavaScript" };
-const sequence = [88,27,26,80,169,189,121,122,55,45,274,380,238,134,135,42,13,12,58,14,151];
+const sequence = [88,27,26,80,169,189,121,122,55,45,274,380,238,134,135,42,13,12,58,14,151,6];
 const keywords = /^(class|public|private|void|int|if|else|while|for|return|new|def|self|None|List|var|let|const|function|true|false|null|static|final|Arrays|Math|boolean|bool|vector|unordered_map|Map|HashMap|return)$/;
 
 function CodePanel({ code, language, method }) {
