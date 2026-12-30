@@ -1,7 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CalendarDays, Clock3, Copy, Search, Share2 } from 'lucide-react';
-import axiosInstance from '../lib/axios.js';
+
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, CalendarDays, Clock3 } from 'lucide-react';
 
 const dateLabel = (value) => value ? new Date(value).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : '';
 
