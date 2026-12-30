@@ -26,4 +26,4 @@ Admin: endpoints under `/api/v1/blog/admin`; require the existing JWT cookie and
 
 ## Deployment
 
-Deploy the backend with the new Cloudinary variables and existing MongoDB/Redis configuration. Set the frontend Vercel environment variables `VITE_API_BASE_URL` (backend API origin including `/api/v1`) and `BACKEND_API_URL` (backend origin without `/api/v1`) for dynamic article metadata, sitemap and RSS. Keep CORS origins aligned, deploy the backend first, then the frontend.
+Deploy the backend with the new Cloudinary variables and existing MongoDB/Redis configuration. Set the frontend Vercel environment variables `VITE_API_URL` (backend API origin including `/api/v1`) and `BACKEND_API_URL` (backend origin without `/api/v1`) for dynamic article metadata, sitemap and RSS. Keep CORS origins aligned, deploy the backend first, then the frontend.
