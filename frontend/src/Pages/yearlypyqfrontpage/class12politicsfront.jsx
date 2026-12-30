@@ -20,7 +20,7 @@ const Class12politicsfront = () => {
         // { year: 2010, path: "/class-12-political-science/2010" },
       ];
       
-  return <YearList title={"Class 12 Political Scince PYQs (2000 - 2025)"} description={"Click on a year below to access the previous year question papers with detailed solutions."} years={years} />;
+  return <YearList title={"Class 12 Political Science PYQs (2000 - 2025)"} description={"Click on a year below to access the previous year question papers with detailed solutions."} years={years} />;
 };
 
 export default Class12politicsfront;

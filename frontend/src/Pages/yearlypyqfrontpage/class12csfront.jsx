@@ -23,7 +23,7 @@ const Class12cspyqfront = () => {
       
       
 
-  return <YearList title={"Class 12 Computer Scince PYQs (2010 - 2025)"} description={"Click on a year below to access the previous year question papers with detailed solutions."} years={years} />;
+  return <YearList title={"Class 12 Computer Science PYQs (2010 - 2025)"} description={"Click on a year below to access the previous year question papers with detailed solutions."} years={years} />;
 };
 
 export default Class12cspyqfront;
