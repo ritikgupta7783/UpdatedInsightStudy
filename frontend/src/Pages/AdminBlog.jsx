@@ -94,6 +94,7 @@ export default function AdminBlog() {
         <label className="block text-sm font-semibold">Excerpt<textarea className="ui-input mt-1" rows="2" maxLength="320" required value={form.excerpt} onChange={event => set('excerpt', event.target.value)} /></label>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="block text-sm font-semibold">Category<select className="ui-input mt-1" value={form.category} onChange={event => set('category', event.target.value)}>{categories.map(item => <option key={item.slug} value={item.name}>{item.name}</option>)}</select></label>
+          <div className="flex items-end gap-2"><label className="block min-w-0 flex-1 text-sm font-semibold">Add category<input className="ui-input mt-1" maxLength="80" value={newCategory} onChange={event => setNewCategory(event.target.value)} placeholder="New category name" /></label><button type="button" className="ui-btn ui-btn-secondary" onClick={addCategory}>Add</button></div>
           <label className="block text-sm font-semibold">Tags (comma separated)<input className="ui-input mt-1" value={form.tags} onChange={event => set('tags', event.target.value)} /></label>
         </div>
         <label className="block text-sm font-semibold">Cover image<input className="ui-input mt-1" type="file" accept="image/jpeg,image/png,image/webp" onChange={upload} />{imageBusy && <span className="text-muted">Uploading…</span>}</label>
