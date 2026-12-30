@@ -39,12 +39,12 @@ for (const [idText, lesson] of Object.entries(lessons)) {
         const result = spawnSync("python", ["-c", "import ast,sys; ast.parse(sys.stdin.read())"], { input: code, encoding: "utf8" });
         assert.equal(result.status, 0, `Lesson #${id} has invalid Python (${method}): ${result.stderr}`);
       } else if (language === "cpp") {
-        const result = spawnSync("g++", ["-std=c++17", "-fsyntax-only", "-x", "c++", "-"], { input: "#include <bits/stdc++.h>\\nusing namespace std;\\n" + code, encoding: "utf8" });
+        const result = spawnSync("g++", ["-std=c++17", "-fsyntax-only", "-x", "c++", "-"], { input: "#include <bits/stdc++.h>\nusing namespace std;\n" + code, encoding: "utf8" });
         assert.equal(result.status, 0, `Lesson #${id} has invalid C++ (${method}): ${result.stderr}`);
       } else if (language === "java") {
         const dir = mkdtempSync(join(tmpdir(), "top150-java-"));
         try {
-          writeFileSync(join(dir, "Solution.java"), "import java.util.*;\\n" + code);
+          writeFileSync(join(dir, "Solution.java"), "import java.util.*;\n" + code);
           const result = spawnSync("javac", ["-d", dir, join(dir, "Solution.java")], { encoding: "utf8" });
           assert.equal(result.status, 0, `Lesson #${id} has invalid Java (${method}): ${result.stderr}`);
         } finally {
