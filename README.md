@@ -1,59 +1,31 @@
 # Insight Study
 
-Insight Study is an education and coding-preparation platform. The repository contains a React/Vite frontend and an Express/Mongoose API.
+Insight Study is an education and coding-preparation platform. The repository contains a React/Vite frontend and an Express/Mongoose API for the existing application features.
 
-## Blog publishing
+## Blog
 
-The blog is database-driven: publish and update posts from the website without editing source files or redeploying the frontend.
+The public blog is a **frontend-only static React experience**. Articles are written directly in the frontend source and deployed with the website.
 
-- Public blog: `/blog`
-- Category pages: `/blog/category/:category`
-- Article pages: `/blog/:slug`
-- Admin workspace: `/admin/blog`
+- Blog index: `/blog`
+- Demo article: `/blog/science-backed-study-focus-techniques`
 
-The four initial categories are Tech, Coding & Interviews, Careers & Internships, and Study & Exam Tips. Categories live in MongoDB; administrators can add more from the category control in the blog editor without changing code.
+There is no blog database, blog API, admin dashboard, scheduling worker or Cloudinary dependency for blog publishing. To add an article, update the static blog content and its route metadata, then deploy the frontend.
 
 ## Local setup
 
-1. Copy `backend/.env.example` to `backend/.env` and set MongoDB, JWT, mail, Redis and Cloudinary credentials.
-2. Copy `frontend/.env.example` to `frontend/.env`. Set `VITE_API_URL` to the backend origin. For local development use `VITE_ENVIRONMENT=development`.
+1. Copy `backend/.env.example` to `backend/.env` and configure the existing API credentials.
+2. Copy `frontend/.env.example` to `frontend/.env`.
 3. Install dependencies in both folders with `npm install`.
 4. Run the backend with `npm run dev` from `backend/` and the frontend with `npm run dev` from `frontend/`.
 
-## Make an administrator
-
-Create and verify your user normally, then run this from `backend/`:
-
-```bash
-node scripts/make-admin.js your-account-email@example.com
-```
-
-The script updates only the specified existing user. Never expose the admin role in public signup or profile forms.
-
-## Publish and schedule
-
-Sign in as an administrator and open `/admin/blog`. Add a title, slug, excerpt, category, author, tags, Markdown body and SEO fields. Upload an optional JPG, PNG or WebP cover image (maximum 2 MB). Save the draft, preview it, and publish. A future schedule date is published automatically by the backend scheduler.
-
-Public endpoints expose only published posts whose publish date has arrived. Slug changes retain old slugs for permanent redirects.
-
 ## Deployment
 
-### Backend
+Deploy the `frontend/` directory to Vercel using the Vite build command and `dist` output directory. Deploy the existing backend separately if the application's authentication and chatbot features require it.
 
-Deploy the `backend/` folder as the existing Node service. Set the Cloudinary variables from `backend/.env.example` in the host environment. Keep the existing MongoDB, JWT, Redis and mail settings. Ensure the frontend origin is included in the backend CORS configuration.
-
-### Frontend on Vercel
-
-Deploy `frontend/` with Vite's `dist` output. Set:
-
-- `VITE_API_URL`: backend origin only, without `/api/v1`.
-- `VITE_ENVIRONMENT`: set to `production` (or leave unset; only the exact value `development` selects localhost).
-- `BACKEND_API_URL`: backend origin only, used by Vercel functions to render article metadata and serve RSS/sitemap.
-
-The Vercel functions read the built `dist/index.html` and inject each article's metadata and content into the initial HTML. This supports link previews and crawler access while preserving the client-side React application. Dynamic endpoints are `/rss.xml` and `/sitemap.xml`.
+The frontend includes route-specific title/description metadata, canonical URLs, Open Graph metadata, structured data, a static XML sitemap and a robots.txt file. Submit `https://www.insightstudy.in/sitemap.xml` in Google Search Console after deployment.
 
 ## Checks
 
-Frontend scripts: `npm run lint`, `npm run build`.
+Frontend: `npm run build` and `npm run lint` from `frontend/`.
 
-Backend tests: `npm test` (Node's built-in test runner).
+Backend: `npm test` from `backend/` when backend tests are available.

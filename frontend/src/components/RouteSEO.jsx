@@ -10,7 +10,6 @@ const meta = (selector) => document.head.querySelector(selector);
 function setBreadcrumbs(path) {
   document.getElementById("breadcrumbs-ld")?.remove();
   const parts = path.split("/").filter(Boolean);
-  // Only parent paths that are real pages belong in the trail.
   const trail = parts
     .map((_, index) => "/" + parts.slice(0, index + 1).join("/"))
     .filter((url) => routeMeta[url]);
@@ -23,14 +22,18 @@ function setBreadcrumbs(path) {
   script.textContent = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map(([url, name], index) => ({ "@type": "ListItem", position: index + 1, name, item: SITE + url })),
+    itemListElement: items.map(([url, name], index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      item: SITE + url,
+    })),
   });
   document.head.appendChild(script);
 }
 
-// Gives every route its own title, description, canonical URL and breadcrumb data.
-// Pages can still override these (see PageSEO).
-// Must be rendered before <Routes> so that page-level effects run after it.
+// Assigns route-specific metadata after navigation. Page-level SEO components
+// can override these values for pages with richer content, such as the blog.
 export default function RouteSEO() {
   const { pathname } = useLocation();
 
@@ -43,13 +46,18 @@ export default function RouteSEO() {
     const [name, summary] = routeMeta[path] ?? [];
     const title = name ? `${name} | Insight Study` : defaults.title;
     const description = summary ?? defaults.description;
+
     document.title = title;
     meta('meta[name="description"]')?.setAttribute("content", description);
+    meta('meta[name="robots"]')?.setAttribute("content", "index, follow, max-image-preview:large");
+    meta('meta[property="og:type"]')?.setAttribute("content", "website");
+    meta('meta[property="og:site_name"]')?.setAttribute("content", "Insight Study");
     meta('meta[property="og:title"]')?.setAttribute("content", title);
     meta('meta[property="og:description"]')?.setAttribute("content", description);
-    meta('meta[name="robots"]')?.setAttribute("content", "index, follow, max-image-preview:large");
-    meta('link[rel="canonical"]')?.setAttribute("href", url);
     meta('meta[property="og:url"]')?.setAttribute("content", url);
+    meta('meta[name="twitter:title"]')?.setAttribute("content", title);
+    meta('meta[name="twitter:description"]')?.setAttribute("content", description);
+    meta('link[rel="canonical"]')?.setAttribute("href", url);
     setBreadcrumbs(path);
   }, [pathname]);
 
