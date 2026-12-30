@@ -34,7 +34,7 @@ export default function AdminBlog() {
   }, []);
   useEffect(() => { if (authUser?.role === 'admin') load(); else if (!isCheckingAuth) setLoading(false); }, [authUser, isCheckingAuth, load]);
   const set = (key, value) => setForm(current => ({ ...current, [key]: value }));
-  useEffect(() => { if (authUser?.fullname && !editing && !form.author) set('author', authUser.fullname); }, [authUser, editing, form.author]);
+  useEffect(() => { if (authUser?.fullname && !editing && !form.author) setForm(current => ({ ...current, author: authUser.fullname })); }, [authUser, editing, form.author]);
   const edit = post => {
     setEditing(post._id);
     setForm({ ...empty, ...post, tags: (post.tags || []).join(', '), scheduledAt: post.scheduledAt ? new Date(post.scheduledAt).toISOString().slice(0, 16) : '' });
