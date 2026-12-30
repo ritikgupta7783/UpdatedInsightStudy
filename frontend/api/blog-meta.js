@@ -22,11 +22,11 @@ export default async function handler(req, res) {
     const body = `<main><article><h1>${esc(post.title)}</h1><p>${description}</p><p>By ${esc(post.author)}</p>${post.coverImage ? `<img src="${image}" alt="${esc(post.coverImageAlt || '')}">` : ''}<div>${post.html || ''}</div></article></main>`;
     const template = await fs.readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
     const cleanTemplate = template
-      .replace(/<title>[\\s\\S]*?<\\/title>/i, '')
-      .replace(/<meta\\s+name="description"[^>]*>/i, '')
-      .replace(/<link\\s+rel="canonical"[^>]*>/i, '')
-      .replace(/<meta\\s+property="og:[^"]+"[^>]*>/gi, '')
-      .replace(/<meta\\s+name="twitter:[^"]+"[^>]*>/gi, '');
+      .replace(/<title>[\s\S]*?<\/title>/i, '')
+      .replace(/<meta\s+name="description"[^>]*>/i, '')
+      .replace(/<link\s+rel="canonical"[^>]*>/i, '')
+      .replace(/<meta\s+property="og:[^"]+"[^>]*>/gi, '')
+      .replace(/<meta\s+name="twitter:[^"]+"[^>]*>/gi, '');
     const html = cleanTemplate.replace('</head>', `${head}</head>`).replace('<div id="root"></div>', `<div id="root">${body}</div>`);
     res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
     return res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8').send(html);
