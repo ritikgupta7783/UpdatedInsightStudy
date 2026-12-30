@@ -2,7 +2,7 @@
 
 ## Blog publishing setup
 
-Configure these environment variables in the backend hosting dashboard: `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, and `PUBLIC_SITE_URL`. Blog posts are stored in MongoDB and cover images in Cloudinary. Uploads accept JPG, PNG and WebP up to 2 MB. Never commit credentials.
+Configure these environment variables in the backend hosting dashboard: `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`,. Blog posts are stored in MongoDB and cover images in Cloudinary. Uploads accept JPG, PNG and WebP up to 2 MB. Never commit credentials.
 
 ## Make an existing user an administrator
 
