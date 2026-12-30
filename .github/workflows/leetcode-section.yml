@@ -40,6 +40,8 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+      - name: Validate all Top Interview 150 lesson snippets
+        run: node frontend/scripts/top-interview-150-lessons.test.js
       - name: Test C++ brute-force and optimized solutions
         run: g++ -std=c++17 -O2 frontend/scripts/merge-sorted-array.test.cpp -o /tmp/merge-test && /tmp/merge-test
       - name: Test Python brute-force and optimized solutions
