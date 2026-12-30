@@ -76,6 +76,7 @@ function BlogIndex() {
     setParams(next, { replace: true });
   }, [page, search, setParams]);
   const title = category || 'Insight Study Blog';
+  useEffect(() => { document.title = `${title} | Insight Study`; const description = category ? `Articles in ${category} on Insight Study.` : 'Technology, coding, careers and study advice from Insight Study.'; document.querySelector('meta[name="description"]')?.setAttribute('content', description); document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://www.insightstudy.in${category ? `/blog/category/${encodeURIComponent(category)}` : '/blog'}`); }, [title, category]);
   return <div className="ui-page">
     <header className="mb-8 max-w-3xl">
       <p className="mb-2 text-sm font-semibold uppercase tracking-[.16em] text-primary">Ideas that move you forward</p>
@@ -156,7 +157,7 @@ function BlogArticle() {
       <p className="mt-4 max-w-3xl text-lg text-muted">{post.excerpt}</p>
       <div className="my-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted"><span>{post.author}</span><span className="inline-flex items-center gap-1"><CalendarDays size={15} /> Published {dateLabel(post.publishedAt)}</span><span>Updated {dateLabel(post.updatedAt)}</span><span className="inline-flex items-center gap-1"><Clock3 size={15} /> {post.readingTime} min read</span></div>
       {post.coverImage && <img src={post.coverImage} alt={post.coverImageAlt || ''} className="mb-8 max-h-[480px] w-full rounded-xl object-cover" />}
-      {headings.length > 0 && <aside className="ui-card mb-8"><h2 className="mb-3 text-lg">In this article</h2><ol className="list-inside list-decimal space-y-2 text-sm">{headings.map((heading, index) => <li key={index}><a href={`#section-${index}`}>{heading}</a></li>)}</ol></aside>}
+      {headings.length > 0 && <aside className="ui-card mb-8"><h2 className="mb-3 text-lg">In this article</h2><ol className="list-inside list-decimal space-y-2 text-sm">{headings.map((heading, index) => <li key={index}><a href={`#${heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`}>{heading}</a></li>)}</ol></aside>}
       <div ref={articleRef} className="ui-prose max-w-none" dangerouslySetInnerHTML={{ __html: post.html }} />
       <div className="my-8 flex flex-wrap gap-3 border-y border-border py-5">
         <span className="inline-flex items-center gap-2 font-semibold"><Share2 size={17} /> Share</span>
