@@ -174,7 +174,7 @@ export const publishPost = async (req, res) => {
 export const unpublishPost = async (req, res) => {
   if (!validId(req.params.id)) return res.status(404).json({ message: 'Post not found.' });
   try {
-    const post = await Blog.findByIdAndUpdate(req.params.id, { status: 'draft' }, { new: true });
+    const post = await Blog.findByIdAndUpdate(req.params.id, { $set: { status: 'draft', scheduledAt: null } }, { new: true });
     if (!post) return res.status(404).json({ message: 'Post not found.' });
     return res.json({ post: serialize(post) });
   } catch {
