@@ -16,7 +16,7 @@ const upload = multer({
 
 router.get('/', limit(120), listPosts);
 router.get('/categories', limit(120), getCategories);
-router.get('/admin', protectroute, requireAdmin, listAdminPosts);
+router.get('/admin', protectroute, requireAdmin, limit(60), listAdminPosts);
 router.post('/admin', protectroute, requireAdmin, limit(30), createPost);
 router.put('/admin/:id', protectroute, requireAdmin, limit(60), updatePost);
 router.post('/admin/:id/publish', protectroute, requireAdmin, limit(30), publishPost);
