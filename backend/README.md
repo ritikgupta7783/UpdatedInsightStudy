@@ -76,7 +76,7 @@ node scripts/make-admin.js account-email@example.com
 
 The script uses `MONGO_URI`. New users default to role `user`; signup only accepts fullname, email and password. The existing auth middleware loads the user role from MongoDB, and every blog administration endpoint checks for `role: "admin"` on the server.
 
-Sign in with the administrator account and open `/admin/blog`. Create a draft, add Markdown and SEO metadata, upload an optional cover image and its alt text, save and preview, then publish. A future schedule date is published by the backend scheduler, which checks every minute. Unpublishing cancels a pending schedule.
+Sign in with the administrator account and open `/admin/blog`. Create a draft, add Markdown and SEO metadata, upload an optional cover image and its alt text, save and preview, then publish. A future schedule date is published by the backend scheduler, which checks every minute. Unpublishing cancels a pending schedule. The four initial categories are seeded into MongoDB at startup; administrators can add more from the editor.
 
 Public endpoints are `GET /api/v1/blog`, `GET /api/v1/blog/categories`, and `GET /api/v1/blog/:slug`. Admin endpoints are under `/api/v1/blog/admin` and require the JWT cookie plus an administrator role. Public queries return only published posts whose publish date has arrived.
 
