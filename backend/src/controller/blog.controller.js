@@ -26,7 +26,7 @@ const validate = (body) => {
   return null;
 };
 
-const serialize = (post) => ({
+const pickPostFields = (body) => ({\n  title: body.title.trim(), slug: cleanSlug(body.slug || body.title), excerpt: body.excerpt.trim(),\n  category: body.category, tags: (body.tags || []).map(tag => tag.trim()),\n  coverImage: body.coverImage || '', coverImageAlt: body.coverImageAlt || '',\n  markdown: body.markdown, author: body.author.trim(),\n  seoTitle: body.seoTitle || '', seoDescription: body.seoDescription || '',\n  scheduledAt: body.scheduledAt ? new Date(body.scheduledAt) : null,\n});\n\nconst serialize = (post) => ({
   _id: post._id, title: post.title, slug: post.slug, excerpt: post.excerpt,
   category: post.category, tags: post.tags, coverImage: post.coverImage,
   coverImageAlt: post.coverImageAlt, author: post.author, status: post.status,
