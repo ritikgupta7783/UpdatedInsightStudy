@@ -1,9 +1,9 @@
 import Blog from '../model/Blog.models.js';
+import BlogCategory from '../model/BlogCategory.models.js';
 import { v2 as cloudinary } from 'cloudinary';
 import { renderMarkdown, readingTime } from '../lib/blogMarkdown.js';
 import { publicBlogFilter } from '../lib/blogFilters.js';
 
-const categories = ['Tech', 'Coding & Interviews', 'Careers & Internships', 'Study & Exam Tips'];
 const cleanSlug = value => String(value || '').toLowerCase().trim()
   .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 180);
@@ -20,7 +20,6 @@ const validate = body => {
   for (const [key, max] of [['title', 180], ['excerpt', 320], ['category', 80], ['markdown', 200000], ['author', 100]]) {
     if (!text(body[key], max)) return 'Invalid ' + key + '.';
   }
-  if (!categories.includes(body.category)) return 'Choose a valid category.';
   if (!validUrl(body.coverImage)) return 'Cover image must be uploaded to Cloudinary through the editor.';
   if (body.coverImageAlt !== undefined && (typeof body.coverImageAlt !== 'string' || body.coverImageAlt.length > 180)) return 'Invalid cover image alt text.';
   if (body.coverImage && !text(body.coverImageAlt, 180)) return 'Add descriptive alt text for the cover image.';
@@ -99,14 +98,36 @@ export const getPost = async (req, res) => {
 
 export const getCategories = async (_req, res) => {
   try {
-    const counts = await Blog.aggregate([
-      { $match: publicBlogFilter() },
-      { $group: { _id: '$category', count: { $sum: 1 } } },
-      { $sort: { _id: 1 } },
+    const [categories, counts] = await Promise.all([
+      BlogCategory.find({ active: true }).sort({ sortOrder: 1, name: 1 }).select('name slug sortOrder'),
+      Blog.aggregate([
+        { $match: publicBlogFilter() },
+        { $group: { _id: '$category', count: { $sum: 1 } } },
+      ]),
     ]);
-    return res.json({ categories: categories.map(name => ({ name, count: counts.find(item => item._id === name)?.count || 0 })) });
+    return res.json({ categories: categories.map(category => ({
+      ...category.toObject(),
+      count: counts.find(item => item._id === category.name)?.count || 0,
+    })) });
   } catch {
     return res.status(500).json({ message: 'Unable to load categories.' });
+  }
+};
+
+export const createCategory = async (req, res) => {
+  if (!isPlain(req.body) || !text(req.body.name, 80)) {
+    return res.status(400).json({ message: 'Category name is required (maximum 80 characters).' });
+  }
+  const name = req.body.name.trim();
+  const slug = cleanSlug(name);
+  if (!slug) return res.status(400).json({ message: 'Enter a valid category name.' });
+  try {
+    const category = await BlogCategory.create({ name, slug, sortOrder: 100 });
+    return res.status(201).json({ category });
+  } catch (error) {
+    return res.status(error.code === 11000 ? 409 : 500).json({
+      message: error.code === 11000 ? 'That category already exists.' : 'Unable to create category.',
+    });
   }
 };
 
@@ -121,6 +142,7 @@ export const createPost = async (req, res) => {
   try {
     const fields = pickPostFields(req.body);
     if (!fields.slug) return res.status(400).json({ message: 'A valid slug is required.' });
+    if (!await BlogCategory.exists({ name: fields.category, active: true })) return res.status(400).json({ message: 'Choose an active blog category.' });
     const collision = await Blog.findOne({ $or: [{ slug: fields.slug }, { oldSlugs: fields.slug }] }).select('_id');
     if (collision) return res.status(409).json({ message: 'That slug is already in use.' });
     const post = await Blog.create({
@@ -142,6 +164,7 @@ export const updatePost = async (req, res) => {
     if (!post) return res.status(404).json({ message: 'Post not found.' });
     const fields = pickPostFields(req.body);
     if (!fields.slug) return res.status(400).json({ message: 'A valid slug is required.' });
+    if (!await BlogCategory.exists({ name: fields.category, active: true })) return res.status(400).json({ message: 'Choose an active blog category.' });
     const collision = await Blog.findOne({ _id: { $ne: post._id }, $or: [{ slug: fields.slug }, { oldSlugs: fields.slug }] }).select('_id');
     if (collision) return res.status(409).json({ message: 'That slug is already in use.' });
     if (fields.slug !== post.slug) post.oldSlugs.addToSet(post.slug);
