@@ -50,7 +50,7 @@ export default function TopInterviewLesson() {
   const {slug} = useParams();
   const item = allProblems.find(p=>p.slug===slug && lessons[p.id]);
   if(!item) return <Navigate to="/leetcode/top-interview-150" replace/>;
-  const problem = lessons[item.id];
+  const problem = lessons[item?.id] || lessons[169];
   const [method,setMethod] = useState("optimized");
   const [language,setLanguage] = useState(()=>{try{return localStorage.getItem("insightstudy-lc-language")||"cpp";}catch{return "cpp";}});
   const [themeChoice,setThemeChoice] = useState(()=>{try{return localStorage.getItem("insightstudy-lc-theme")||"system";}catch{return "system";}});
@@ -59,15 +59,15 @@ export default function TopInterviewLesson() {
   const [solutionOpen,setSolutionOpen] = useState(false);
   const theme = themeChoice==="system"?(systemDark?"dark":"light"):themeChoice;
   const topicList = useMemo(()=>problem.topics.join(" · "),[problem.topics]);
-  const orderIndex=sequence.indexOf(item.id);
+  const orderIndex=sequence.indexOf(item?.id ?? 169);
   const previous=allProblems.find(p=>p.id===sequence[orderIndex-1]);
   const next=allProblems.find(p=>p.id===sequence[orderIndex+1]);
   useEffect(()=>{const m=window.matchMedia("(prefers-color-scheme: dark)");const u=()=>setSystemDark(m.matches);u();m.addEventListener?.("change",u);return()=>m.removeEventListener?.("change",u);},[]);
   useEffect(()=>{try{localStorage.setItem("insightstudy-lc-theme",themeChoice);}catch{}},[themeChoice]);
   useEffect(()=>{try{localStorage.setItem("insightstudy-lc-language",language);}catch{}},[language]);
-  function chooseFeedback(value){setFeedback(value);try{localStorage.setItem(`insightstudy-feedback-${item.id}`,value);}catch{}}
+  function chooseFeedback(value){setFeedback(value);try{localStorage.setItem(`insightstudy-feedback-${item?.id}`,value);}catch{}}
   const Section=({title,children})=><section className="scroll-mt-8 border-b border-[var(--lc-border)] py-8 sm:py-10"><h2 className="mb-4 text-2xl font-extrabold tracking-tight sm:text-[1.7rem]">{title}</h2>{children}</section>;
-  return <main data-theme={theme} className="lc-page min-h-screen px-4 py-6 text-[17px] leading-7 sm:px-6 sm:py-10" style={{"--lc-bg":"var(--color-bg)","--lc-panel":"var(--color-surface)","--lc-code":theme==="dark"?"#020617":"#1F2937","--lc-text":"var(--color-text)","--lc-muted":"var(--color-muted)","--lc-accent":"var(--color-primary)","--lc-border":"var(--color-border)","--lc-soft":"var(--color-surface-soft)"}}>
+  if(!item) return <Navigate to="/leetcode/top-interview-150" replace/>;\n  return <main data-theme={theme} className="lc-page min-h-screen px-4 py-6 text-[17px] leading-7 sm:px-6 sm:py-10" style={{"--lc-bg":"var(--color-bg)","--lc-panel":"var(--color-surface)","--lc-code":theme==="dark"?"#020617":"#1F2937","--lc-text":"var(--color-text)","--lc-muted":"var(--color-muted)","--lc-accent":"var(--color-primary)","--lc-border":"var(--color-border)","--lc-soft":"var(--color-surface-soft)"}}>
     <PageSEO title={`LeetCode ${item.id} ${problem.title} | Explanation & Solutions`} description={`Learn LeetCode ${item.id} ${problem.title}: intuition, hints, brute-force and optimized approaches, visual dry run, complexity, and four language solutions.`} path={`/leetcode/top-interview-150/${slug}`} keywords={[`LeetCode ${item.id} solution`,problem.title,"Top Interview 150",...problem.topics]}/>
     <article className="mx-auto max-w-[760px]">
       <div className="mb-7 flex flex-wrap items-center justify-between gap-3"><Link to="/leetcode/top-interview-150" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--lc-muted)] hover:text-[var(--lc-accent)]"><ArrowLeft size={16}/> Top Interview 150</Link><div className="flex items-center gap-1 rounded-xl border border-[var(--lc-border)] bg-[var(--lc-panel)] p-1"><button type="button" onClick={()=>setThemeChoice("system")} aria-pressed={themeChoice==="system"} className="rounded-lg px-2 py-1.5 text-xs">Auto</button><button type="button" onClick={()=>setThemeChoice("light")} aria-pressed={themeChoice==="light"} className="rounded-lg px-2 py-1.5"><Sun size={15}/></button><button type="button" onClick={()=>setThemeChoice("dark")} aria-pressed={themeChoice==="dark"} className="rounded-lg px-2 py-1.5"><Moon size={15}/></button></div></div>
