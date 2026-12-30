@@ -1,6 +1,7 @@
+import { env } from 'node:process';
 export default async function handler(_req, res) {
   try {
-    const base = globalThis.process.env.BACKEND_API_URL?.replace(/\/$/, '');
+    const base = env.BACKEND_API_URL?.replace(/\/$/, '');
     const first = await fetch(`${base}/api/v1/blog?page=1`);
     if (!first.ok) throw new Error('Blog API unavailable');
     const data = await first.json();
