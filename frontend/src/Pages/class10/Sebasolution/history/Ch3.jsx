@@ -2,14 +2,14 @@ import React from 'react';
 
 const AntiBritishRevoltsInAssam = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-blue-50 py-8 px-4 sm:px-6">
+    <div className="min-h-screen bg-bg py-8 px-4 sm:px-6">
       {/* Header */}
       <div className="max-w-4xl mx-auto text-center mb-10">
-        <h1 className="text-4xl font-bold mb-3 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+        <h1 className="text-4xl font-bold mb-3 text-text">
           Anti-British Revolts in Assam
         </h1>
-        <p className="text-lg text-purple-700 font-medium">Chapter 3 - Complete Questions & Answers</p>
-        <div className="w-24 h-1 bg-gradient-to-r from-purple-400 to-blue-400 mx-auto mt-4 rounded-full"></div>
+        <p className="text-lg text-primary font-medium">Chapter 3 - Complete Questions & Answers</p>
+        <div className="w-24 h-1 bg-primary mx-auto mt-4 rounded-full"></div>
       </div>
 
       {/* Main Content */}
@@ -333,11 +333,11 @@ const AntiBritishRevoltsInAssam = () => {
 // Reusable Components
 const SectionHeader = ({ title, count }) => (
   <div className="flex items-center mb-6">
-    <h2 className="text-2xl font-bold text-purple-800 mr-4">{title}</h2>
-    <span className="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">
+    <h2 className="text-2xl font-bold text-primary mr-4">{title}</h2>
+    <span className="bg-surface-soft text-primary text-sm font-medium px-3 py-1 rounded-full">
       {count} Questions
     </span>
-    <div className="flex-1 border-t border-blue-200 ml-4"></div>
+    <div className="flex-1 border-t border-border ml-4"></div>
   </div>
 );
 
@@ -345,7 +345,7 @@ const ModernCard = ({ index, question, answer }) => (
   <div className="bg-white rounded-xl shadow-md overflow-hidden transition-all hover:shadow-lg">
     <div className="p-5">
       <div className="flex items-start">
-        <div className="flex-shrink-0 h-8 w-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mr-3">
+        <div className="flex-shrink-0 h-8 w-8 rounded-full bg-surface-soft text-primary flex items-center justify-center mr-3">
           <span className="font-medium text-sm">{index}</span>
         </div>
         <h3 className="font-medium text-gray-800">{question}</h3>
@@ -377,13 +377,13 @@ const AccordionCard = ({ number, question, points }) => {
         className="w-full p-5 text-left flex justify-between items-center hover:bg-gray-50 transition-colors"
       >
         <div className="flex items-start">
-          <div className="flex-shrink-0 h-8 w-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center mr-3">
+          <div className="flex-shrink-0 h-8 w-8 rounded-full bg-surface-soft text-primary flex items-center justify-center mr-3">
             <span className="font-medium text-sm">{number}</span>
           </div>
           <h3 className="font-medium text-gray-800">{question}</h3>
         </div>
         <svg
-          className={`h-5 w-5 text-purple-500 transform transition-transform ${isOpen ? 'rotate-180' : ''}`}
+          className={`h-5 w-5 text-primary transform transition-transform ${isOpen ? 'rotate-180' : ''}`}
           viewBox="0 0 20 20"
           fill="currentColor"
         >
@@ -411,9 +411,9 @@ const AccordionCard = ({ number, question, points }) => {
 
 const NoteCard = ({ title, points, colorIndex }) => {
   const colors = [
-    'bg-purple-100 text-purple-800 border-purple-200',
-    'bg-blue-100 text-blue-800 border-blue-200',
-    'bg-indigo-100 text-indigo-800 border-indigo-200'
+    'bg-surface-soft text-primary border-border',
+    'bg-surface-soft text-primary border-border',
+    'bg-surface-soft text-primary border-border'
   ];
   
   return (

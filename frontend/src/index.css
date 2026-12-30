@@ -2,14 +2,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #F7F9FC; --color-surface: #FFFFFF; --color-surface-soft: #EEF2FF;
-  --color-border: #DDE3EE; --color-border-strong: #7A869C;
-  --color-text: #172033; --color-muted: #526079;
-  --color-primary: #3446C4; --color-primary-hover: #2937A3; --color-on-primary: #FFFFFF;
+  --color-bg: #FAF9F7; --color-surface: #FFFFFF; --color-surface-soft: #F5EEF1;
+  --color-border: #E6E1DC; --color-border-strong: #8A827C;
+  --color-text: #231F20; --color-muted: #5C5557;
+  --color-primary: #7B2D56; --color-primary-hover: #5E2142; --color-on-primary: #FFFFFF;
   --color-success: #146C43; --color-success-soft: #E8F5EE;
   --color-warning: #8A4B00; --color-warning-soft: #FFF4E0;
   --color-danger: #B42318; --color-danger-soft: #FDECEA;
-  --color-code-bg: #1F2937; --color-code-text: #F3F4F6;
+  --color-code-bg: #272324; --color-code-text: #F3F4F6;
   --font-sans: "Source Sans 3", system-ui, sans-serif;
   --font-serif: "Source Serif 4", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -22,8 +22,8 @@
   --text-3xl: 2rem; --text-3xl--line-height: 1.25;
   --text-4xl: 2.5rem; --text-4xl--line-height: 1.15;
   --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
-  --shadow-card: 0 1px 2px rgb(23 32 51 / 0.06);
-  --shadow-overlay: 0 8px 24px rgb(23 32 51 / 0.14);
+  --shadow-card: 0 1px 2px rgb(35 31 32 / 0.06);
+  --shadow-overlay: 0 8px 24px rgb(35 31 32 / 0.14);
   --container-prose: 46rem; --container-page: 75rem;
 }
 @layer base {
@@ -72,4 +72,4 @@
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 
 /* LeetCode dark mode overrides the same tokens. */
-.lc-page[data-theme="dark"] { --color-bg: #0F172A; --color-surface: #111E33; --color-surface-soft: #17263D; --color-text: #E5E7EB; --color-muted: #A7B2C4; --color-primary: #93A4FF; --color-on-primary: #0F172A; --color-border: #334155; color-scheme: dark; }
+.lc-page[data-theme="dark"] { --color-bg: #171415; --color-surface: #201C1E; --color-surface-soft: #2C2629; --color-text: #EDE9EA; --color-muted: #B9AFB3; --color-primary: #E9A8C8; --color-on-primary: #171415; --color-border: #463E42; color-scheme: dark; }
