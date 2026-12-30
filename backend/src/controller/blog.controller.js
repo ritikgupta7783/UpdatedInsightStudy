@@ -4,17 +4,19 @@ import { renderMarkdown, readingTime } from '../lib/blogMarkdown.js';
 import { publicBlogFilter } from '../lib/blogFilters.js';
 
 const categories = ['Tech', 'Coding & Interviews', 'Careers & Internships', 'Study & Exam Tips'];
-const cleanSlug = (value) => String(value || '').toLowerCase().trim()
+const cleanSlug = value => String(value || '').toLowerCase().trim()
   .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 180);
-const isPlain = (value) => value && typeof value === 'object' && !Array.isArray(value);
+const isPlain = value => value && typeof value === 'object' && !Array.isArray(value);
 const text = (value, max) => typeof value === 'string' && value.trim().length > 0 && value.length <= max;
-const validUrl = (value) => !value || (typeof value === 'string' && /^https:\/\//i.test(value));
+const validUrl = value => !value || (typeof value === 'string' && /^https:\/\//i.test(value));
+const validId = value => /^[a-f\d]{24}$/i.test(String(value || ''));
 
-const validate = (body) => {
+const validate = body => {
   if (!isPlain(body)) return 'Invalid post payload.';
-  const fields = [['title', 180], ['excerpt', 320], ['category', 80], ['markdown', 200000], ['author', 100]];
-  for (const [key, max] of fields) if (!text(body[key], max)) return `Invalid ${key}.`;
+  for (const [key, max] of [['title', 180], ['excerpt', 320], ['category', 80], ['markdown', 200000], ['author', 100]]) {
+    if (!text(body[key], max)) return 'Invalid ' + key + '.';
+  }
   if (!categories.includes(body.category)) return 'Choose a valid category.';
   if (!validUrl(body.coverImage)) return 'Cover image must be an HTTPS URL.';
   if (body.coverImageAlt !== undefined && (typeof body.coverImageAlt !== 'string' || body.coverImageAlt.length > 180)) return 'Invalid cover image alt text.';
@@ -26,72 +28,100 @@ const validate = (body) => {
   return null;
 };
 
-const pickPostFields = (body) => ({\n  title: body.title.trim(), slug: cleanSlug(body.slug || body.title), excerpt: body.excerpt.trim(),\n  category: body.category, tags: (body.tags || []).map(tag => tag.trim()),\n  coverImage: body.coverImage || '', coverImageAlt: body.coverImageAlt || '',\n  markdown: body.markdown, author: body.author.trim(),\n  seoTitle: body.seoTitle || '', seoDescription: body.seoDescription || '',\n  scheduledAt: body.scheduledAt ? new Date(body.scheduledAt) : null,\n});\n\nconst serialize = (post) => ({
+const pickPostFields = body => ({
+  title: body.title.trim(),
+  slug: cleanSlug(body.slug || body.title),
+  excerpt: body.excerpt.trim(),
+  category: body.category,
+  tags: (body.tags || []).map(tag => tag.trim()),
+  coverImage: body.coverImage || '',
+  coverImageAlt: body.coverImageAlt || '',
+  markdown: body.markdown,
+  author: body.author.trim(),
+  seoTitle: body.seoTitle || '',
+  seoDescription: body.seoDescription || '',
+  scheduledAt: body.scheduledAt ? new Date(body.scheduledAt) : null,
+});
+
+const serialize = post => ({
   _id: post._id, title: post.title, slug: post.slug, excerpt: post.excerpt,
   category: post.category, tags: post.tags, coverImage: post.coverImage,
   coverImageAlt: post.coverImageAlt, author: post.author, status: post.status,
-  publishedAt: post.publishedAt, updatedAt: post.updatedAt, createdAt: post.createdAt,
-  readingTime: post.readingTime, seoTitle: post.seoTitle, seoDescription: post.seoDescription,
+  publishedAt: post.publishedAt, scheduledAt: post.scheduledAt,
+  updatedAt: post.updatedAt, createdAt: post.createdAt, readingTime: post.readingTime,
+  seoTitle: post.seoTitle, seoDescription: post.seoDescription,
   markdown: post.markdown, html: post.html,
 });
 
 export const listPosts = async (req, res) => {
   try {
     const page = Math.max(1, Math.min(10000, Number.parseInt(req.query.page, 10) || 1));
-    const limit = 10;
     const filter = { ...publicBlogFilter() };
     if (typeof req.query.category === 'string' && req.query.category.length <= 80) filter.category = req.query.category;
     if (typeof req.query.tag === 'string' && req.query.tag.length <= 40) filter.tags = req.query.tag;
     if (typeof req.query.search === 'string' && req.query.search.trim()) {
-      const term = req.query.search.trim().slice(0, 80).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      filter.$or = [{ title: { $regex: term, $options: 'i' } }, { excerpt: { $regex: term, $options: 'i' } }, { tags: { $regex: term, $options: 'i' } }];
+      let term = req.query.search.trim().slice(0, 80);
+      for (const char of ['\\', '.', '*', '+', '?', '^', '$', '{', '}', '(', ')', '|', '[', ']']) term = term.split(char).join('\\' + char);
+      filter.$or = [
+        { title: { $regex: term, $options: 'i' } },
+        { excerpt: { $regex: term, $options: 'i' } },
+        { tags: { $regex: term, $options: 'i' } },
+      ];
     }
+    const limit = 10;
     const [posts, total] = await Promise.all([
       Blog.find(filter).sort({ publishedAt: -1 }).skip((page - 1) * limit).limit(limit).select('-markdown -html'),
       Blog.countDocuments(filter),
     ]);
-    res.json({ posts, page, limit, total, pages: Math.ceil(total / limit) });
-  } catch { res.status(500).json({ message: 'Unable to load posts.' }); }
+    return res.json({ posts, page, limit, total, pages: Math.ceil(total / limit) });
+  } catch {
+    return res.status(500).json({ message: 'Unable to load posts.' });
+  }
 };
 
 export const getPost = async (req, res) => {
   try {
     const slug = String(req.params.slug || '');
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return res.status(404).json({ message: 'Post not found.' });
-    const post = await Blog.findOne({ ...publicFilter(), slug });
+    const post = await Blog.findOne({ ...publicBlogFilter(), slug });
     if (post) return res.json({ post: serialize(post) });
-    const moved = await Blog.findOne({ ...publicFilter(), oldSlugs: slug }).select('slug');
-    if (moved) return res.status(301).json({ redirect: `/blog/${moved.slug}` });
+    const moved = await Blog.findOne({ ...publicBlogFilter(), oldSlugs: slug }).select('slug');
+    if (moved) return res.status(301).json({ redirect: '/blog/' + moved.slug });
     return res.status(404).json({ message: 'Post not found.' });
-  } catch { return res.status(500).json({ message: 'Unable to load post.' }); }
+  } catch {
+    return res.status(500).json({ message: 'Unable to load post.' });
+  }
 };
 
 export const getCategories = async (_req, res) => {
   try {
     const counts = await Blog.aggregate([
-      { $match: publicFilter() }, { $group: { _id: '$category', count: { $sum: 1 } } },
+      { $match: publicBlogFilter() },
+      { $group: { _id: '$category', count: { $sum: 1 } } },
       { $sort: { _id: 1 } },
     ]);
-    res.json({ categories: categories.map(name => ({ name, count: counts.find(item => item._id === name)?.count || 0 })) });
-  } catch { res.status(500).json({ message: 'Unable to load categories.' }); }
+    return res.json({ categories: categories.map(name => ({ name, count: counts.find(item => item._id === name)?.count || 0 })) });
+  } catch {
+    return res.status(500).json({ message: 'Unable to load categories.' });
+  }
 };
 
 export const listAdminPosts = async (_req, res) => {
   const posts = await Blog.find({}).sort({ updatedAt: -1 }).limit(300).select('-html');
-  res.json({ posts: posts.map(serialize) });
+  return res.json({ posts: posts.map(serialize) });
 };
 
 export const createPost = async (req, res) => {
   const error = validate(req.body);
   if (error) return res.status(400).json({ message: error });
   try {
-    const slug = cleanSlug(req.body.slug || req.body.title);
-    if (!slug) return res.status(400).json({ message: 'A valid slug is required.' });
+    const fields = pickPostFields(req.body);
+    if (!fields.slug) return res.status(400).json({ message: 'A valid slug is required.' });
+    const collision = await Blog.findOne({ $or: [{ slug: fields.slug }, { oldSlugs: fields.slug }] }).select('_id');
+    if (collision) return res.status(409).json({ message: 'That slug is already in use.' });
     const post = await Blog.create({
-      ...req.body, slug, html: renderMarkdown(req.body.markdown),
-      readingTime: readingTime(req.body.markdown), createdBy: req.user._id,
-      status: 'draft', publishedAt: null,
-      scheduledAt: req.body.scheduledAt ? new Date(req.body.scheduledAt) : null,
+      ...fields, html: renderMarkdown(fields.markdown), readingTime: readingTime(fields.markdown),
+      createdBy: req.user._id, status: 'draft', publishedAt: null,
     });
     return res.status(201).json({ post: serialize(post) });
   } catch (error) {
@@ -102,16 +132,16 @@ export const createPost = async (req, res) => {
 export const updatePost = async (req, res) => {
   const error = validate(req.body);
   if (error) return res.status(400).json({ message: error });
+  if (!validId(req.params.id)) return res.status(404).json({ message: 'Post not found.' });
   try {
     const post = await Blog.findById(req.params.id);
     if (!post) return res.status(404).json({ message: 'Post not found.' });
-    const slug = cleanSlug(req.body.slug || req.body.title);
-    if (slug !== post.slug) post.oldSlugs.addToSet(post.slug);
-    Object.assign(post, req.body, {
-      slug, html: renderMarkdown(req.body.markdown),
-      readingTime: readingTime(req.body.markdown),
-      scheduledAt: req.body.scheduledAt ? new Date(req.body.scheduledAt) : null,
-    });
+    const fields = pickPostFields(req.body);
+    if (!fields.slug) return res.status(400).json({ message: 'A valid slug is required.' });
+    const collision = await Blog.findOne({ _id: { $ne: post._id }, $or: [{ slug: fields.slug }, { oldSlugs: fields.slug }] }).select('_id');
+    if (collision) return res.status(409).json({ message: 'That slug is already in use.' });
+    if (fields.slug !== post.slug) post.oldSlugs.addToSet(post.slug);
+    Object.assign(post, fields, { html: renderMarkdown(fields.markdown), readingTime: readingTime(fields.markdown) });
     await post.save();
     return res.json({ post: serialize(post) });
   } catch (error) {
@@ -120,6 +150,7 @@ export const updatePost = async (req, res) => {
 };
 
 export const publishPost = async (req, res) => {
+  if (!validId(req.params.id)) return res.status(404).json({ message: 'Post not found.' });
   try {
     const post = await Blog.findById(req.params.id);
     if (!post) return res.status(404).json({ message: 'Post not found.' });
@@ -132,29 +163,39 @@ export const publishPost = async (req, res) => {
     }
     await post.save();
     return res.json({ post: serialize(post) });
-  } catch { return res.status(500).json({ message: 'Unable to publish post.' }); }
+  } catch {
+    return res.status(500).json({ message: 'Unable to publish post.' });
+  }
 };
 
 export const unpublishPost = async (req, res) => {
+  if (!validId(req.params.id)) return res.status(404).json({ message: 'Post not found.' });
   try {
     const post = await Blog.findByIdAndUpdate(req.params.id, { status: 'draft' }, { new: true });
     if (!post) return res.status(404).json({ message: 'Post not found.' });
-    res.json({ post: serialize(post) });
-  } catch { res.status(500).json({ message: 'Unable to unpublish post.' }); }
+    return res.json({ post: serialize(post) });
+  } catch {
+    return res.status(500).json({ message: 'Unable to unpublish post.' });
+  }
 };
 
 export const deletePost = async (req, res) => {
+  if (!validId(req.params.id)) return res.status(404).json({ message: 'Post not found.' });
   try {
     const post = await Blog.findByIdAndDelete(req.params.id);
     if (!post) return res.status(404).json({ message: 'Post not found.' });
-    res.json({ message: 'Post deleted.' });
-  } catch { res.status(500).json({ message: 'Unable to delete post.' }); }
+    return res.json({ message: 'Post deleted.' });
+  } catch {
+    return res.status(500).json({ message: 'Unable to delete post.' });
+  }
 };
 
 export const uploadCover = async (req, res) => {
   if (!req.file) return res.status(400).json({ message: 'Choose a JPG, PNG or WebP image up to 2 MB.' });
   const bytes = req.file.buffer;
-  const validSignature = (req.file.mimetype === 'image/jpeg' && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) || (req.file.mimetype === 'image/png' && bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) || (req.file.mimetype === 'image/webp' && bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP');
+  const validSignature = (req.file.mimetype === 'image/jpeg' && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff)
+    || (req.file.mimetype === 'image/png' && bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])))
+    || (req.file.mimetype === 'image/webp' && bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP');
   if (!validSignature) return res.status(400).json({ message: 'The uploaded file does not match a supported image format.' });
   if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) {
     return res.status(503).json({ message: 'Image storage is not configured.' });
@@ -169,6 +210,8 @@ export const uploadCover = async (req, res) => {
       const stream = cloudinary.v2.uploader.upload_stream({ folder: 'insight-study/blog', resource_type: 'image' }, (err, uploaded) => err ? reject(err) : resolve(uploaded));
       stream.end(req.file.buffer);
     });
-    res.status(201).json({ url: result.secure_url, publicId: result.public_id });
-  } catch { res.status(502).json({ message: 'Image upload failed.' }); }
+    return res.status(201).json({ url: result.secure_url, publicId: result.public_id });
+  } catch {
+    return res.status(502).json({ message: 'Image upload failed.' });
+  }
 };
