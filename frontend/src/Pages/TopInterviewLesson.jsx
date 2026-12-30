@@ -70,7 +70,6 @@ export default function TopInterviewLesson() {
   useEffect(()=>{try{localStorage.setItem("insightstudy-lc-theme",themeChoice);}catch{}},[themeChoice]);
   useEffect(()=>{try{localStorage.setItem("insightstudy-lc-language",language);}catch{}},[language]);
   function chooseFeedback(value){setFeedback(value);try{localStorage.setItem(`insightstudy-feedback-${item?.id}`,value);}catch{}}
-  const Section=({title,children})=><section className="scroll-mt-8 border-b border-[var(--lc-border)] py-8 sm:py-10"><h2 className="mb-4 text-2xl font-extrabold tracking-tight sm:text-[1.7rem]">{title}</h2>{children}</section>;
   if(!item) return <Navigate to="/leetcode/top-interview-150" replace/>;
   return <main data-theme={theme} className="lc-page min-h-screen px-4 py-6 text-[17px] leading-7 sm:px-6 sm:py-10" style={{"--lc-bg":"var(--color-bg)","--lc-panel":"var(--color-surface)","--lc-code":theme==="dark"?"#020617":"#1F2937","--lc-text":"var(--color-text)","--lc-muted":"var(--color-muted)","--lc-accent":"var(--color-primary)","--lc-border":"var(--color-border)","--lc-soft":"var(--color-surface-soft)"}}>
     <PageSEO title={`LeetCode ${item.id} ${problem.title} | Explanation & Solutions`} description={`Learn LeetCode ${item.id} ${problem.title}: intuition, hints, brute-force and optimized approaches, visual dry run, complexity, and four language solutions.`} path={`/leetcode/top-interview-150/${slug}`} keywords={[`LeetCode ${item.id} solution`,problem.title,"Top Interview 150",...problem.topics]}/>
