@@ -23,6 +23,7 @@ const validate = body => {
   if (!categories.includes(body.category)) return 'Choose a valid category.';
   if (!validUrl(body.coverImage)) return 'Cover image must be uploaded to Cloudinary through the editor.';
   if (body.coverImageAlt !== undefined && (typeof body.coverImageAlt !== 'string' || body.coverImageAlt.length > 180)) return 'Invalid cover image alt text.';
+  if (body.coverImage && !text(body.coverImageAlt, 180)) return 'Add descriptive alt text for the cover image.';
   if (body.tags !== undefined && (!Array.isArray(body.tags) || body.tags.length > 20 || body.tags.some(tag => typeof tag !== 'string' || tag.length > 40))) return 'Invalid tags.';
   if (body.scheduledAt && Number.isNaN(Date.parse(body.scheduledAt))) return 'Invalid schedule date.';
   if (body.seoTitle !== undefined && (typeof body.seoTitle !== 'string' || body.seoTitle.length > 180)) return 'Invalid SEO title.';
