@@ -5,6 +5,8 @@ import cookieParser from 'cookie-parser';
 import { connectDB } from './lib/db.js';
 import authroute from './route/auth.route.js';
 import chatbotRoutes from './route/chatbot.route.js';
+import blogRoutes from './route/blog.route.js';
+import { startBlogScheduler } from './workers/blogScheduler.js';
 import errorHandler from './middleware/error.middleware.js';
 import { startUserDeletionWorker } from './workers/workers.js';
 
@@ -37,12 +39,14 @@ app.use(cookieParser());
 app.get('/api/v1/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api/v1/bot', chatbotRoutes);
 app.use('/api/v1/auth', authroute);
+app.use('/api/v1/blog', blogRoutes);
 app.use((req, res) => res.status(404).json({ message: "Not found" }));
 app.use(errorHandler);
 
 connectDB()
   .then(() => {
     startUserDeletionWorker();
+    startBlogScheduler();
     app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
   })
   .catch((error) => {
