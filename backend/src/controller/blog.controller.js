@@ -1,9 +1,9 @@
 import Blog from '../model/Blog.models.js';
 import cloudinary from 'cloudinary';
 import { renderMarkdown, readingTime } from '../lib/blogMarkdown.js';
+import { publicBlogFilter } from '../lib/blogFilters.js';
 
 const categories = ['Tech', 'Coding & Interviews', 'Careers & Internships', 'Study & Exam Tips'];
-const publicFilter = () => ({ status: 'published', publishedAt: { $lte: new Date() } });
 const cleanSlug = (value) => String(value || '').toLowerCase().trim()
   .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 180);
@@ -39,7 +39,7 @@ export const listPosts = async (req, res) => {
   try {
     const page = Math.max(1, Math.min(10000, Number.parseInt(req.query.page, 10) || 1));
     const limit = 10;
-    const filter = { ...publicFilter() };
+    const filter = { ...publicBlogFilter() };
     if (typeof req.query.category === 'string' && req.query.category.length <= 80) filter.category = req.query.category;
     if (typeof req.query.tag === 'string' && req.query.tag.length <= 40) filter.tags = req.query.tag;
     if (typeof req.query.search === 'string' && req.query.search.trim()) {
