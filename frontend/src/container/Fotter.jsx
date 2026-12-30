@@ -32,6 +32,7 @@ export default function Footer() {
               <li><Link to="/assamboard/english" className="text-inherit hover:text-white">Assam Board</Link></li>
               <li><Link to="/test" className="text-inherit hover:text-white">Mock Tests</Link></li>
               <li><Link to="/pyq-solutions" className="text-inherit hover:text-white">PYQ Solutions</Link></li>
+              <li><Link to="/blog" className="text-inherit hover:text-white">Blog</Link></li>
             </ul>
           </section>
           <section>

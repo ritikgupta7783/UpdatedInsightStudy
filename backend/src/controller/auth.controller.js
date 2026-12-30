@@ -80,7 +80,8 @@ export const login = async (req, res) => {
         return res.status(200).json({
             _id: user._id,
             fullname: user.fullname,
-            email: user.email
+            email: user.email,
+            role: user.role || 'user'
         })
 
     } catch (error) {

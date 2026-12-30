@@ -1,438 +1,446 @@
 {
- "/about": [
-  "About Insight Study",
-  "About Insight Study, a study platform built by students for students."
- ],
- "/contact": [
-  "Contact Insight Study",
-  "Send questions or feedback to the Insight Study team."
- ],
- "/assamboard/english": [
-  "Assam Board Solutions (English Medium)",
-  "Assam Board Solutions (English Medium) on Insight Study."
- ],
- "/pyq-solutions": [
-  "PYQ Solutions",
-  "Previous year question papers with solutions for Class 10 and Class 12."
- ],
- "/assamboard/english/class10": [
-  "Class 10(SEBA)",
-  "Class 10(SEBA): subjects, chapters and study resources for Assam Board students."
- ],
- "/assamboard/english/class9": [
-  "Class 9(SEBA)",
-  "Class 9(SEBA): subjects, chapters and study resources for Assam Board students."
- ],
- "/assamboard/english/class10/mathematics": [
-  "Class 10 Mathematics",
-  "Class 10 Mathematics: subjects, chapters and study resources for Assam Board students."
- ],
- "/assamboard/english/class9/mathematics": [
-  "Class 9 Maths Chapters",
-  "Class 9 Maths Chapters: subjects, chapters and study resources for Assam Board students."
- ],
- "/assamboard/english/class9/general-science": [
-  "Class 9 Science Chapters",
-  "Class 9 Science Chapters: subjects, chapters and study resources for Assam Board students."
- ],
- "/assamboard/english/class10/general-science": [
-  "Class 10 Science",
-  "Class 10 Science: subjects, chapters and study resources for Assam Board students."
- ],
- "/assamboard/english/class9/advanced-mathematics": [
-  "Class 9 Advanced Mathematics",
-  "Class 9 Advanced Mathematics: subjects, chapters and study resources for Assam Board students."
- ],
- "/assamboard/english/class11/science": [
-  "Class 11 Science",
-  "Class 11 Science: subjects, chapters and study resources for Assam Board students."
- ],
- "/assamboard/english/class11/arts": [
-  "Class 11 Arts (AHSEC)",
-  "Class 11 Arts (AHSEC): subjects, chapters and study resources for Assam Board students."
- ],
- "/assamboard/english/class11/commerce": [
-  "Class 11 Commerce",
-  "Class 11 Commerce: subjects, chapters and study resources for Assam Board students."
- ],
- "/assamboard/english/class11/science/chemistry": [
-  "Class 11 Chemistry Chapters",
-  "Class 11 Chemistry Chapters: subjects, chapters and study resources for Assam Board students."
- ],
- "/assamboard/english/class11/science/physics": [
-  "Class 11 Physics Chapters",
-  "Class 11 Physics Chapters: subjects, chapters and study resources for Assam Board students."
- ],
- "/assamboard/english/class11/science/biology": [
-  "Class 11 Biology Chapters",
-  "Class 11 Biology Chapters: subjects, chapters and study resources for Assam Board students."
- ],
- "/assamboard/english/class11/science/mathematics": [
-  "Class 11 Mathematics Chapters",
-  "Class 11 Mathematics Chapters: subjects, chapters and study resources for Assam Board students."
- ],
- "/assamboard/english/class11/science/english": [
-  "Class 11 English Chapters",
-  "Class 11 English Chapters: subjects, chapters and study resources for Assam Board students."
- ],
- "/notes/class9": [
-  "SEBA Class 9 Curriculum",
-  "SEBA Class 9 notes, chapter by chapter."
- ],
- "/notes/class10": [
-  "SEBA Class 10 Curriculum",
-  "SEBA Class 10 notes, chapter by chapter."
- ],
- "/notes/class9/advent-of-the-europeans-into-india": [
-  "Advent of the Europeans Into India: Class 9 Notes",
-  "Class 9 SEBA questions and answers for Advent of the Europeans Into India."
- ],
- "/notes/class9/growth-of-indian-nationalism": [
-  "Growth of Indian Nationalism: Class 9 Notes",
-  "Class 9 SEBA questions and answers for Growth of Indian Nationalism."
- ],
- "/notes/class9/the-moamoriya-rebellion": [
-  "the Moamoriya Rebellion: Class 9 Notes",
-  "Class 9 SEBA questions and answers for the Moamoriya Rebellion."
- ],
- "/notes/class10/partition-of-bengal-and-swadeshi-movement": [
-  "Partition of Bengal and Swadeshi Movement: Class 10 Notes",
-  "Class 10 SEBA questions and answers for Partition of Bengal and Swadeshi Movement."
- ],
- "/notes/class10/anti-british-rising-and-peasant-revolts-in-assam": [
-  "Anti British Rising and Peasant Revolts in Assam: Class 10 Notes",
-  "Class 10 SEBA questions and answers for Anti British Rising and Peasant Revolts in Assam."
- ],
- "/notes/class10/cultural-heritage-of-india-and-north-east-region": [
-  "Cultural Heritage of India and North East Region: Class 10 Notes",
-  "Class 10 SEBA questions and answers for Cultural Heritage of India and North East Region."
- ],
- "/notes/class9/types-or-classification-of-government": [
-  "Types or Classification of Government: Class 9 Notes",
-  "Class 9 SEBA questions and answers for Types or Classification of Government."
- ],
- "/notes/class9/political-parties-in-india": [
-  "Political Parties in India: Class 9 Notes",
-  "Class 9 SEBA questions and answers for Political Parties in India."
- ],
- "/notes/class10/international-organization-the-united-nations-organization-and-others": [
-  "International Organization the United Nations Organization and Others: Class 10 Notes",
-  "Class 10 SEBA questions and answers for International Organization the United Nations Organization and Others."
- ],
- "/notes/class10/indian-democracy": [
-  "Indian Democracy: Class 10 Notes",
-  "Class 10 SEBA questions and answers for Indian Democracy."
- ],
- "/notes/class10/money-and-banking": [
-  "Money and Banking: Class 10 Notes",
-  "Class 10 SEBA questions and answers for Money and Banking."
- ],
- "/notes/class10/economic-development": [
-  "Economic Development: Class 10 Notes",
-  "Class 10 SEBA questions and answers for Economic Development."
- ],
- "/notes/class10/economic-geography-subject-matter-and-resource": [
-  "Economic Geography Subject Matter and Resource: Class 10 Notes",
-  "Class 10 SEBA questions and answers for Economic Geography Subject Matter and Resource."
- ],
- "/notes/class10/environment-and-environmental-problems": [
-  "Environment and Environmental Problems: Class 10 Notes",
-  "Class 10 SEBA questions and answers for Environment and Environmental Problems."
- ],
- "/notes/class10/geography-of-world": [
-  "Geography of World: Class 10 Notes",
-  "Class 10 SEBA questions and answers for Geography of World."
- ],
- "/notes/class10/geography-of-assam": [
-  "Geography of Assam: Class 10 Notes",
-  "Class 10 SEBA questions and answers for Geography of Assam."
- ],
- "/pyq-solutions/class-12-political-science": [
-  "Class 12 Political Science PYQs (2000 - 2025)",
-  "Class 12 Political Science PYQs (2000 - 2025): choose a year to read solved question papers."
- ],
- "/class-12-political-science/2024": [
-  "Class 12 Political Science PYQ Solutions 2024",
-  "Solved Class 12 Political Science previous year questions from 2024, with explanations."
- ],
- "/pyq-solutions/class-12-chemistry": [
-  "Class 12 Chemistry PYQs (2000 - 2025)",
-  "Class 12 Chemistry PYQs (2000 - 2025): choose a year to read solved question papers."
- ],
- "/class-12-chemistry/2024": [
-  "Class 12 Chemistry PYQ Solutions 2024",
-  "Solved Class 12 Chemistry previous year questions from 2024, with explanations."
- ],
- "/pyq-solutions/class-12-physics": [
-  "Class 12 Physics PYQs (2000 - 2025)",
-  "Class 12 Physics PYQs (2000 - 2025): choose a year to read solved question papers."
- ],
- "/class-12-physics/2024": [
-  "Class 12 Physics PYQ Solutions 2024",
-  "Solved Class 12 Physics previous year questions from 2024, with explanations."
- ],
- "/pyq-solutions/class-12-biology": [
-  "Class 12 Biology PYQs (2000 - 2025)",
-  "Class 12 Biology PYQs (2000 - 2025): choose a year to read solved question papers."
- ],
- "/class-12-biology/2024": [
-  "Class 12 Biology PYQ Solutions 2024",
-  "Solved Class 12 Biology previous year questions from 2024, with explanations."
- ],
- "/pyq-solutions/class-12-english": [
-  "Class 12 English PYQs (2010 - 2025)",
-  "Class 12 English PYQs (2010 - 2025): choose a year to read solved question papers."
- ],
- "/class-12-english/2023": [
-  "Class 12 English PYQ Solutions 2023",
-  "Solved Class 12 English previous year questions from 2023, with explanations."
- ],
- "/pyq-solutions/class-12-sociology": [
-  "Class 12 Sociology PYQs (2010 - 2025)",
-  "Class 12 Sociology PYQs (2010 - 2025): choose a year to read solved question papers."
- ],
- "/class-12-sociology/2023": [
-  "Class 12 Sociology PYQ Solutions 2023",
-  "Solved Class 12 Sociology previous year questions from 2023, with explanations."
- ],
- "/pyq-solutions/class-12-mathematics": [
-  "Class 12 Mathematics PYQs (2010 - 2025)",
-  "Class 12 Mathematics PYQs (2010 - 2025): choose a year to read solved question papers."
- ],
- "/class-12-math/2023": [
-  "Class 12 Mathematics PYQ Solutions 2023",
-  "Solved Class 12 Mathematics previous year questions from 2023, with explanations."
- ],
- "/class-12-biology/2023": [
-  "Class 12 Biology PYQ Solutions 2023",
-  "Solved Class 12 Biology previous year questions from 2023, with explanations."
- ],
- "/class-12-physics/2023": [
-  "Class 12 Physics PYQ Solutions 2023",
-  "Solved Class 12 Physics previous year questions from 2023, with explanations."
- ],
- "/class-12-chemistry/2023": [
-  "Class 12 Chemistry PYQ Solutions 2023",
-  "Solved Class 12 Chemistry previous year questions from 2023, with explanations."
- ],
- "/class-12-political-science/2023": [
-  "Class 12 Political Science PYQ Solutions 2023",
-  "Solved Class 12 Political Science previous year questions from 2023, with explanations."
- ],
- "/pyq-solutions/class-12-business-studies": [
-  "Class 12 Business Studies PYQs (2010 - 2025)",
-  "Class 12 Business Studies PYQs (2010 - 2025): choose a year to read solved question papers."
- ],
- "/class-12-business-studies/2024": [
-  "Class 12 Business Studies PYQ Solutions 2024",
-  "Solved Class 12 Business Studies previous year questions from 2024, with explanations."
- ],
- "/class-12-english/2024": [
-  "Class 12 English PYQ Solutions 2024",
-  "Solved Class 12 English previous year questions from 2024, with explanations."
- ],
- "/pyq-solutions/class-12-economics-commerce": [
-  "Class 12 Economics PYQs (2010 - 2025) (Commerce)",
-  "Class 12 Economics PYQs (2010 - 2025): choose a year to read solved question papers."
- ],
- "/class-12-economics-commerece/2024": [
-  "Class 12 Economics (Commerce) PYQ Solutions 2024",
-  "Solved Class 12 Economics (Commerce) previous year questions from 2024, with explanations."
- ],
- "/class-12-sociology/2024": [
-  "Class 12 Sociology PYQ Solutions 2024",
-  "Solved Class 12 Sociology previous year questions from 2024, with explanations."
- ],
- "/pyq-solutions/class-12-finance": [
-  "Class 12 Banking & Finance PYQs (2010 - 2025)",
-  "Class 12 Banking & Finance PYQs (2010 - 2025): choose a year to read solved question papers."
- ],
- "/class-12-finance/2024": [
-  "Class 12 Banking and Finance PYQ Solutions 2024",
-  "Solved Class 12 Banking and Finance previous year questions from 2024, with explanations."
- ],
- "/pyq-solutions/class-12-accountancy": [
-  "Class 12 Accountancy PYQs (2010 - 2025)",
-  "Class 12 Accountancy PYQs (2010 - 2025): choose a year to read solved question papers."
- ],
- "/class-12-accountancy/2022": [
-  "Class 12 Accountancy PYQ Solutions 2022",
-  "Solved Class 12 Accountancy previous year questions from 2022, with explanations."
- ],
- "/notes/class10/chemical-reactions-and-equations": [
-  "Chemical Reactions and Equations: Class 10 Notes",
-  "Class 10 SEBA questions and answers for Chemical Reactions and Equations."
- ],
- "/pyq-solutions/class-12-philosophy": [
-  "Class 12 Philosophy PYQs (2010 - 2025)",
-  "Class 12 Philosophy PYQs (2010 - 2025): choose a year to read solved question papers."
- ],
- "/class-12-philosophy/2022": [
-  "Class 12 Philosophy PYQ Solutions 2022",
-  "Solved Class 12 Philosophy previous year questions from 2022, with explanations."
- ],
- "/pyq-solutions/class-12-economics-arts": [
-  "Class 12 Economics PYQs (2010 - 2025) (Arts)",
-  "Class 12 Economics PYQs (2010 - 2025): choose a year to read solved question papers."
- ],
- "/class-12-arts-economics/2022": [
-  "Class 12 Economics (Arts) PYQ Solutions 2022",
-  "Solved Class 12 Economics (Arts) previous year questions from 2022, with explanations."
- ],
- "/pyq-solutions/class-12-computer-science": [
-  "Class 12 Computer Science PYQs (2010 - 2025)",
-  "Class 12 Computer Science PYQs (2010 - 2025): choose a year to read solved question papers."
- ],
- "/class-12-computer-science/2022": [
-  "Class 12 Computer Science PYQ Solutions 2022",
-  "Solved Class 12 Computer Science previous year questions from 2022, with explanations."
- ],
- "/class-12-finance/2022": [
-  "Class 12 Banking and Finance PYQ Solutions 2022",
-  "Solved Class 12 Banking and Finance previous year questions from 2022, with explanations."
- ],
- "/class-12-chemistry/2022": [
-  "Class 12 Chemistry PYQ Solutions 2022",
-  "Solved Class 12 Chemistry previous year questions from 2022, with explanations."
- ],
- "/pyq-solutions/class-12-history": [
-  "Class 12 History PYQs (2010 - 2025)",
-  "Class 12 History PYQs (2010 - 2025): choose a year to read solved question papers."
- ],
- "/class-12-history/2022": [
-  "Class 12 History PYQ Solutions 2022",
-  "Solved Class 12 History previous year questions from 2022, with explanations."
- ],
- "/pyq-solutions/class-12-geography": [
-  "Class 12 Geography PYQs (2010 - 2025)",
-  "Class 12 Geography PYQs (2010 - 2025): choose a year to read solved question papers."
- ],
- "/class-12-geography/2022": [
-  "Class 12 Geography PYQ Solutions 2022",
-  "Solved Class 12 Geography previous year questions from 2022, with explanations."
- ],
- "/class-12-sociology/2022": [
-  "Class 12 Sociology PYQ Solutions 2022",
-  "Solved Class 12 Sociology previous year questions from 2022, with explanations."
- ],
- "/class-12-english/2022": [
-  "Class 12 English PYQ Solutions 2022",
-  "Solved Class 12 English previous year questions from 2022, with explanations."
- ],
- "/notes/class10/acids,-bases-and-salts": [
-  "Acids, Bases and Salts: Class 10 Notes",
-  "Class 10 SEBA questions and answers for Acids, Bases and Salts."
- ],
- "/notes/class10/metals-and-non-metals": [
-  "Metals and Non Metals: Class 10 Notes",
-  "Class 10 SEBA questions and answers for Metals and Non Metals."
- ],
- "/notes/class10/control-and-coordination": [
-  "Control and Coordination: Class 10 Notes",
-  "Class 10 SEBA questions and answers for Control and Coordination."
- ],
- "/notes/class10/life-processes": [
-  "Life Processes: Class 10 Notes",
-  "Class 10 SEBA questions and answers for Life Processes."
- ],
- "/notes/class10/how-do-organisms-reproduce": [
-  "How Do Organisms Reproduce: Class 10 Notes",
-  "Class 10 SEBA questions and answers for How Do Organisms Reproduce."
- ],
- "/assamboard/english/class10/english": [
-  "Class 10 English (SEBA)",
-  "Class 10 English (SEBA): subjects, chapters and study resources for Assam Board students."
- ],
- "/assamboard/english/class9/english": [
-  "Class 9 English (SEBA)",
-  "Class 9 English (SEBA): subjects, chapters and study resources for Assam Board students."
- ],
- "/privacy": [
-  "Privacy Policy",
-  "How Insight Study handles your data."
- ],
- "/termsandcondition": [
-  "Terms & Conditions",
-  "Terms for using Insight Study."
- ],
- "/class-12-physics/2022": [
-  "Class 12 Physics PYQ Solutions 2022",
-  "Solved Class 12 Physics previous year questions from 2022, with explanations."
- ],
- "/class-12-math/2022": [
-  "Class 12 Mathematics PYQ Solutions 2022",
-  "Solved Class 12 Mathematics previous year questions from 2022, with explanations."
- ],
- "/class-12-business-studies/2020": [
-  "Class 12 Business Studies PYQ Solutions 2020",
-  "Solved Class 12 Business Studies previous year questions from 2020, with explanations."
- ],
- "/class-12-biology/2020": [
-  "Class 12 Biology PYQ Solutions 2020",
-  "Solved Class 12 Biology previous year questions from 2020, with explanations."
- ],
- "/class-12-physics/2020": [
-  "Class 12 Physics PYQ Solutions 2020",
-  "Solved Class 12 Physics previous year questions from 2020, with explanations."
- ],
- "/class-12-political-science/2020": [
-  "Class 12 Political Science PYQ Solutions 2020",
-  "Solved Class 12 Political Science previous year questions from 2020, with explanations."
- ],
- "/class-12-chemistry/2020": [
-  "Class 12 Chemistry PYQ Solutions 2020",
-  "Solved Class 12 Chemistry previous year questions from 2020, with explanations."
- ],
- "/class-12-arts-economics/2019": [
-  "Class 12 Economics (Arts) PYQ Solutions 2019",
-  "Solved Class 12 Economics (Arts) previous year questions from 2019, with explanations."
- ],
- "/class-12-biology/2019": [
-  "Class 12 Biology PYQ Solutions 2019",
-  "Solved Class 12 Biology previous year questions from 2019, with explanations."
- ],
- "/class-12-english/2019": [
-  "Class 12 English PYQ Solutions 2019",
-  "Solved Class 12 English previous year questions from 2019, with explanations."
- ],
- "/class-12-finance/2019": [
-  "Class 12 Banking and Finance PYQ Solutions 2019",
-  "Solved Class 12 Banking and Finance previous year questions from 2019, with explanations."
- ],
- "/class-12-business-studies/2019": [
-  "Class 12 Business Studies PYQ Solutions 2019",
-  "Solved Class 12 Business Studies previous year questions from 2019, with explanations."
- ],
- "/class-12-physics/2019": [
-  "Class 12 Physics PYQ Solutions 2019",
-  "Solved Class 12 Physics previous year questions from 2019, with explanations."
- ],
- "/class-12-geography/2019": [
-  "Class 12 Geography PYQ Solutions 2019",
-  "Solved Class 12 Geography previous year questions from 2019, with explanations."
- ],
- "/class-12-math/2019": [
-  "Class 12 Mathematics PYQ Solutions 2019",
-  "Solved Class 12 Mathematics previous year questions from 2019, with explanations."
- ],
- "/class-12-accountancy/2019": [
-  "Class 12 Accountancy PYQ Solutions 2019",
-  "Solved Class 12 Accountancy previous year questions from 2019, with explanations."
- ],
- "/class-12-chemistry/2019": [
-  "Class 12 Chemistry PYQ Solutions 2019",
-  "Solved Class 12 Chemistry previous year questions from 2019, with explanations."
- ],
- "/notes/class10/sources-of-energy": [
-  "Sources of Energy: Class 10 Notes",
-  "Class 10 SEBA questions and answers for Sources of Energy."
- ],
- "/notes/class10/light---reflection-and-refraction": [
-  "Light Reflection and Refraction: Class 10 Notes",
-  "Class 10 SEBA questions and answers for Light Reflection and Refraction."
- ],
- "/notes/class10/indian-freedom-movement-and-national-awakening-in-assam": [
-  "Indian Freedom Movement and National Awakening in Assam: Class 10 Notes",
-  "Class 10 SEBA questions and answers for Indian Freedom Movement and National Awakening in Assam."
- ]
+  "/about": [
+    "About Insight Study",
+    "About Insight Study, a study platform built by students for students."
+  ],
+  "/contact": [
+    "Contact Insight Study",
+    "Send questions or feedback to the Insight Study team."
+  ],
+  "/assamboard/english": [
+    "Assam Board Solutions (English Medium)",
+    "Assam Board Solutions (English Medium) on Insight Study."
+  ],
+  "/pyq-solutions": [
+    "PYQ Solutions",
+    "Previous year question papers with solutions for Class 10 and Class 12."
+  ],
+  "/assamboard/english/class10": [
+    "Class 10(SEBA)",
+    "Class 10(SEBA): subjects, chapters and study resources for Assam Board students."
+  ],
+  "/assamboard/english/class9": [
+    "Class 9(SEBA)",
+    "Class 9(SEBA): subjects, chapters and study resources for Assam Board students."
+  ],
+  "/assamboard/english/class10/mathematics": [
+    "Class 10 Mathematics",
+    "Class 10 Mathematics: subjects, chapters and study resources for Assam Board students."
+  ],
+  "/assamboard/english/class9/mathematics": [
+    "Class 9 Maths Chapters",
+    "Class 9 Maths Chapters: subjects, chapters and study resources for Assam Board students."
+  ],
+  "/assamboard/english/class9/general-science": [
+    "Class 9 Science Chapters",
+    "Class 9 Science Chapters: subjects, chapters and study resources for Assam Board students."
+  ],
+  "/assamboard/english/class10/general-science": [
+    "Class 10 Science",
+    "Class 10 Science: subjects, chapters and study resources for Assam Board students."
+  ],
+  "/assamboard/english/class9/advanced-mathematics": [
+    "Class 9 Advanced Mathematics",
+    "Class 9 Advanced Mathematics: subjects, chapters and study resources for Assam Board students."
+  ],
+  "/assamboard/english/class11/science": [
+    "Class 11 Science",
+    "Class 11 Science: subjects, chapters and study resources for Assam Board students."
+  ],
+  "/assamboard/english/class11/arts": [
+    "Class 11 Arts (AHSEC)",
+    "Class 11 Arts (AHSEC): subjects, chapters and study resources for Assam Board students."
+  ],
+  "/assamboard/english/class11/commerce": [
+    "Class 11 Commerce",
+    "Class 11 Commerce: subjects, chapters and study resources for Assam Board students."
+  ],
+  "/assamboard/english/class11/science/chemistry": [
+    "Class 11 Chemistry Chapters",
+    "Class 11 Chemistry Chapters: subjects, chapters and study resources for Assam Board students."
+  ],
+  "/assamboard/english/class11/science/physics": [
+    "Class 11 Physics Chapters",
+    "Class 11 Physics Chapters: subjects, chapters and study resources for Assam Board students."
+  ],
+  "/assamboard/english/class11/science/biology": [
+    "Class 11 Biology Chapters",
+    "Class 11 Biology Chapters: subjects, chapters and study resources for Assam Board students."
+  ],
+  "/assamboard/english/class11/science/mathematics": [
+    "Class 11 Mathematics Chapters",
+    "Class 11 Mathematics Chapters: subjects, chapters and study resources for Assam Board students."
+  ],
+  "/assamboard/english/class11/science/english": [
+    "Class 11 English Chapters",
+    "Class 11 English Chapters: subjects, chapters and study resources for Assam Board students."
+  ],
+  "/notes/class9": [
+    "SEBA Class 9 Curriculum",
+    "SEBA Class 9 notes, chapter by chapter."
+  ],
+  "/notes/class10": [
+    "SEBA Class 10 Curriculum",
+    "SEBA Class 10 notes, chapter by chapter."
+  ],
+  "/notes/class9/advent-of-the-europeans-into-india": [
+    "Advent of the Europeans Into India: Class 9 Notes",
+    "Class 9 SEBA questions and answers for Advent of the Europeans Into India."
+  ],
+  "/notes/class9/growth-of-indian-nationalism": [
+    "Growth of Indian Nationalism: Class 9 Notes",
+    "Class 9 SEBA questions and answers for Growth of Indian Nationalism."
+  ],
+  "/notes/class9/the-moamoriya-rebellion": [
+    "the Moamoriya Rebellion: Class 9 Notes",
+    "Class 9 SEBA questions and answers for the Moamoriya Rebellion."
+  ],
+  "/notes/class10/partition-of-bengal-and-swadeshi-movement": [
+    "Partition of Bengal and Swadeshi Movement: Class 10 Notes",
+    "Class 10 SEBA questions and answers for Partition of Bengal and Swadeshi Movement."
+  ],
+  "/notes/class10/anti-british-rising-and-peasant-revolts-in-assam": [
+    "Anti British Rising and Peasant Revolts in Assam: Class 10 Notes",
+    "Class 10 SEBA questions and answers for Anti British Rising and Peasant Revolts in Assam."
+  ],
+  "/notes/class10/cultural-heritage-of-india-and-north-east-region": [
+    "Cultural Heritage of India and North East Region: Class 10 Notes",
+    "Class 10 SEBA questions and answers for Cultural Heritage of India and North East Region."
+  ],
+  "/notes/class9/types-or-classification-of-government": [
+    "Types or Classification of Government: Class 9 Notes",
+    "Class 9 SEBA questions and answers for Types or Classification of Government."
+  ],
+  "/notes/class9/political-parties-in-india": [
+    "Political Parties in India: Class 9 Notes",
+    "Class 9 SEBA questions and answers for Political Parties in India."
+  ],
+  "/notes/class10/international-organization-the-united-nations-organization-and-others": [
+    "International Organization the United Nations Organization and Others: Class 10 Notes",
+    "Class 10 SEBA questions and answers for International Organization the United Nations Organization and Others."
+  ],
+  "/notes/class10/indian-democracy": [
+    "Indian Democracy: Class 10 Notes",
+    "Class 10 SEBA questions and answers for Indian Democracy."
+  ],
+  "/notes/class10/money-and-banking": [
+    "Money and Banking: Class 10 Notes",
+    "Class 10 SEBA questions and answers for Money and Banking."
+  ],
+  "/notes/class10/economic-development": [
+    "Economic Development: Class 10 Notes",
+    "Class 10 SEBA questions and answers for Economic Development."
+  ],
+  "/notes/class10/economic-geography-subject-matter-and-resource": [
+    "Economic Geography Subject Matter and Resource: Class 10 Notes",
+    "Class 10 SEBA questions and answers for Economic Geography Subject Matter and Resource."
+  ],
+  "/notes/class10/environment-and-environmental-problems": [
+    "Environment and Environmental Problems: Class 10 Notes",
+    "Class 10 SEBA questions and answers for Environment and Environmental Problems."
+  ],
+  "/notes/class10/geography-of-world": [
+    "Geography of World: Class 10 Notes",
+    "Class 10 SEBA questions and answers for Geography of World."
+  ],
+  "/notes/class10/geography-of-assam": [
+    "Geography of Assam: Class 10 Notes",
+    "Class 10 SEBA questions and answers for Geography of Assam."
+  ],
+  "/pyq-solutions/class-12-political-science": [
+    "Class 12 Political Science PYQs (2000 - 2025)",
+    "Class 12 Political Science PYQs (2000 - 2025): choose a year to read solved question papers."
+  ],
+  "/class-12-political-science/2024": [
+    "Class 12 Political Science PYQ Solutions 2024",
+    "Solved Class 12 Political Science previous year questions from 2024, with explanations."
+  ],
+  "/pyq-solutions/class-12-chemistry": [
+    "Class 12 Chemistry PYQs (2000 - 2025)",
+    "Class 12 Chemistry PYQs (2000 - 2025): choose a year to read solved question papers."
+  ],
+  "/class-12-chemistry/2024": [
+    "Class 12 Chemistry PYQ Solutions 2024",
+    "Solved Class 12 Chemistry previous year questions from 2024, with explanations."
+  ],
+  "/pyq-solutions/class-12-physics": [
+    "Class 12 Physics PYQs (2000 - 2025)",
+    "Class 12 Physics PYQs (2000 - 2025): choose a year to read solved question papers."
+  ],
+  "/class-12-physics/2024": [
+    "Class 12 Physics PYQ Solutions 2024",
+    "Solved Class 12 Physics previous year questions from 2024, with explanations."
+  ],
+  "/pyq-solutions/class-12-biology": [
+    "Class 12 Biology PYQs (2000 - 2025)",
+    "Class 12 Biology PYQs (2000 - 2025): choose a year to read solved question papers."
+  ],
+  "/class-12-biology/2024": [
+    "Class 12 Biology PYQ Solutions 2024",
+    "Solved Class 12 Biology previous year questions from 2024, with explanations."
+  ],
+  "/pyq-solutions/class-12-english": [
+    "Class 12 English PYQs (2010 - 2025)",
+    "Class 12 English PYQs (2010 - 2025): choose a year to read solved question papers."
+  ],
+  "/class-12-english/2023": [
+    "Class 12 English PYQ Solutions 2023",
+    "Solved Class 12 English previous year questions from 2023, with explanations."
+  ],
+  "/pyq-solutions/class-12-sociology": [
+    "Class 12 Sociology PYQs (2010 - 2025)",
+    "Class 12 Sociology PYQs (2010 - 2025): choose a year to read solved question papers."
+  ],
+  "/class-12-sociology/2023": [
+    "Class 12 Sociology PYQ Solutions 2023",
+    "Solved Class 12 Sociology previous year questions from 2023, with explanations."
+  ],
+  "/pyq-solutions/class-12-mathematics": [
+    "Class 12 Mathematics PYQs (2010 - 2025)",
+    "Class 12 Mathematics PYQs (2010 - 2025): choose a year to read solved question papers."
+  ],
+  "/class-12-math/2023": [
+    "Class 12 Mathematics PYQ Solutions 2023",
+    "Solved Class 12 Mathematics previous year questions from 2023, with explanations."
+  ],
+  "/class-12-biology/2023": [
+    "Class 12 Biology PYQ Solutions 2023",
+    "Solved Class 12 Biology previous year questions from 2023, with explanations."
+  ],
+  "/class-12-physics/2023": [
+    "Class 12 Physics PYQ Solutions 2023",
+    "Solved Class 12 Physics previous year questions from 2023, with explanations."
+  ],
+  "/class-12-chemistry/2023": [
+    "Class 12 Chemistry PYQ Solutions 2023",
+    "Solved Class 12 Chemistry previous year questions from 2023, with explanations."
+  ],
+  "/class-12-political-science/2023": [
+    "Class 12 Political Science PYQ Solutions 2023",
+    "Solved Class 12 Political Science previous year questions from 2023, with explanations."
+  ],
+  "/pyq-solutions/class-12-business-studies": [
+    "Class 12 Business Studies PYQs (2010 - 2025)",
+    "Class 12 Business Studies PYQs (2010 - 2025): choose a year to read solved question papers."
+  ],
+  "/class-12-business-studies/2024": [
+    "Class 12 Business Studies PYQ Solutions 2024",
+    "Solved Class 12 Business Studies previous year questions from 2024, with explanations."
+  ],
+  "/class-12-english/2024": [
+    "Class 12 English PYQ Solutions 2024",
+    "Solved Class 12 English previous year questions from 2024, with explanations."
+  ],
+  "/pyq-solutions/class-12-economics-commerce": [
+    "Class 12 Economics PYQs (2010 - 2025) (Commerce)",
+    "Class 12 Economics PYQs (2010 - 2025): choose a year to read solved question papers."
+  ],
+  "/class-12-economics-commerece/2024": [
+    "Class 12 Economics (Commerce) PYQ Solutions 2024",
+    "Solved Class 12 Economics (Commerce) previous year questions from 2024, with explanations."
+  ],
+  "/class-12-sociology/2024": [
+    "Class 12 Sociology PYQ Solutions 2024",
+    "Solved Class 12 Sociology previous year questions from 2024, with explanations."
+  ],
+  "/pyq-solutions/class-12-finance": [
+    "Class 12 Banking & Finance PYQs (2010 - 2025)",
+    "Class 12 Banking & Finance PYQs (2010 - 2025): choose a year to read solved question papers."
+  ],
+  "/class-12-finance/2024": [
+    "Class 12 Banking and Finance PYQ Solutions 2024",
+    "Solved Class 12 Banking and Finance previous year questions from 2024, with explanations."
+  ],
+  "/pyq-solutions/class-12-accountancy": [
+    "Class 12 Accountancy PYQs (2010 - 2025)",
+    "Class 12 Accountancy PYQs (2010 - 2025): choose a year to read solved question papers."
+  ],
+  "/class-12-accountancy/2022": [
+    "Class 12 Accountancy PYQ Solutions 2022",
+    "Solved Class 12 Accountancy previous year questions from 2022, with explanations."
+  ],
+  "/notes/class10/chemical-reactions-and-equations": [
+    "Chemical Reactions and Equations: Class 10 Notes",
+    "Class 10 SEBA questions and answers for Chemical Reactions and Equations."
+  ],
+  "/pyq-solutions/class-12-philosophy": [
+    "Class 12 Philosophy PYQs (2010 - 2025)",
+    "Class 12 Philosophy PYQs (2010 - 2025): choose a year to read solved question papers."
+  ],
+  "/class-12-philosophy/2022": [
+    "Class 12 Philosophy PYQ Solutions 2022",
+    "Solved Class 12 Philosophy previous year questions from 2022, with explanations."
+  ],
+  "/pyq-solutions/class-12-economics-arts": [
+    "Class 12 Economics PYQs (2010 - 2025) (Arts)",
+    "Class 12 Economics PYQs (2010 - 2025): choose a year to read solved question papers."
+  ],
+  "/class-12-arts-economics/2022": [
+    "Class 12 Economics (Arts) PYQ Solutions 2022",
+    "Solved Class 12 Economics (Arts) previous year questions from 2022, with explanations."
+  ],
+  "/pyq-solutions/class-12-computer-science": [
+    "Class 12 Computer Science PYQs (2010 - 2025)",
+    "Class 12 Computer Science PYQs (2010 - 2025): choose a year to read solved question papers."
+  ],
+  "/class-12-computer-science/2022": [
+    "Class 12 Computer Science PYQ Solutions 2022",
+    "Solved Class 12 Computer Science previous year questions from 2022, with explanations."
+  ],
+  "/class-12-finance/2022": [
+    "Class 12 Banking and Finance PYQ Solutions 2022",
+    "Solved Class 12 Banking and Finance previous year questions from 2022, with explanations."
+  ],
+  "/class-12-chemistry/2022": [
+    "Class 12 Chemistry PYQ Solutions 2022",
+    "Solved Class 12 Chemistry previous year questions from 2022, with explanations."
+  ],
+  "/pyq-solutions/class-12-history": [
+    "Class 12 History PYQs (2010 - 2025)",
+    "Class 12 History PYQs (2010 - 2025): choose a year to read solved question papers."
+  ],
+  "/class-12-history/2022": [
+    "Class 12 History PYQ Solutions 2022",
+    "Solved Class 12 History previous year questions from 2022, with explanations."
+  ],
+  "/pyq-solutions/class-12-geography": [
+    "Class 12 Geography PYQs (2010 - 2025)",
+    "Class 12 Geography PYQs (2010 - 2025): choose a year to read solved question papers."
+  ],
+  "/class-12-geography/2022": [
+    "Class 12 Geography PYQ Solutions 2022",
+    "Solved Class 12 Geography previous year questions from 2022, with explanations."
+  ],
+  "/class-12-sociology/2022": [
+    "Class 12 Sociology PYQ Solutions 2022",
+    "Solved Class 12 Sociology previous year questions from 2022, with explanations."
+  ],
+  "/class-12-english/2022": [
+    "Class 12 English PYQ Solutions 2022",
+    "Solved Class 12 English previous year questions from 2022, with explanations."
+  ],
+  "/notes/class10/acids,-bases-and-salts": [
+    "Acids, Bases and Salts: Class 10 Notes",
+    "Class 10 SEBA questions and answers for Acids, Bases and Salts."
+  ],
+  "/notes/class10/metals-and-non-metals": [
+    "Metals and Non Metals: Class 10 Notes",
+    "Class 10 SEBA questions and answers for Metals and Non Metals."
+  ],
+  "/notes/class10/control-and-coordination": [
+    "Control and Coordination: Class 10 Notes",
+    "Class 10 SEBA questions and answers for Control and Coordination."
+  ],
+  "/notes/class10/life-processes": [
+    "Life Processes: Class 10 Notes",
+    "Class 10 SEBA questions and answers for Life Processes."
+  ],
+  "/notes/class10/how-do-organisms-reproduce": [
+    "How Do Organisms Reproduce: Class 10 Notes",
+    "Class 10 SEBA questions and answers for How Do Organisms Reproduce."
+  ],
+  "/assamboard/english/class10/english": [
+    "Class 10 English (SEBA)",
+    "Class 10 English (SEBA): subjects, chapters and study resources for Assam Board students."
+  ],
+  "/assamboard/english/class9/english": [
+    "Class 9 English (SEBA)",
+    "Class 9 English (SEBA): subjects, chapters and study resources for Assam Board students."
+  ],
+  "/privacy": [
+    "Privacy Policy",
+    "How Insight Study handles your data."
+  ],
+  "/termsandcondition": [
+    "Terms & Conditions",
+    "Terms for using Insight Study."
+  ],
+  "/class-12-physics/2022": [
+    "Class 12 Physics PYQ Solutions 2022",
+    "Solved Class 12 Physics previous year questions from 2022, with explanations."
+  ],
+  "/class-12-math/2022": [
+    "Class 12 Mathematics PYQ Solutions 2022",
+    "Solved Class 12 Mathematics previous year questions from 2022, with explanations."
+  ],
+  "/class-12-business-studies/2020": [
+    "Class 12 Business Studies PYQ Solutions 2020",
+    "Solved Class 12 Business Studies previous year questions from 2020, with explanations."
+  ],
+  "/class-12-biology/2020": [
+    "Class 12 Biology PYQ Solutions 2020",
+    "Solved Class 12 Biology previous year questions from 2020, with explanations."
+  ],
+  "/class-12-physics/2020": [
+    "Class 12 Physics PYQ Solutions 2020",
+    "Solved Class 12 Physics previous year questions from 2020, with explanations."
+  ],
+  "/class-12-political-science/2020": [
+    "Class 12 Political Science PYQ Solutions 2020",
+    "Solved Class 12 Political Science previous year questions from 2020, with explanations."
+  ],
+  "/class-12-chemistry/2020": [
+    "Class 12 Chemistry PYQ Solutions 2020",
+    "Solved Class 12 Chemistry previous year questions from 2020, with explanations."
+  ],
+  "/class-12-arts-economics/2019": [
+    "Class 12 Economics (Arts) PYQ Solutions 2019",
+    "Solved Class 12 Economics (Arts) previous year questions from 2019, with explanations."
+  ],
+  "/class-12-biology/2019": [
+    "Class 12 Biology PYQ Solutions 2019",
+    "Solved Class 12 Biology previous year questions from 2019, with explanations."
+  ],
+  "/class-12-english/2019": [
+    "Class 12 English PYQ Solutions 2019",
+    "Solved Class 12 English previous year questions from 2019, with explanations."
+  ],
+  "/class-12-finance/2019": [
+    "Class 12 Banking and Finance PYQ Solutions 2019",
+    "Solved Class 12 Banking and Finance previous year questions from 2019, with explanations."
+  ],
+  "/class-12-business-studies/2019": [
+    "Class 12 Business Studies PYQ Solutions 2019",
+    "Solved Class 12 Business Studies previous year questions from 2019, with explanations."
+  ],
+  "/class-12-physics/2019": [
+    "Class 12 Physics PYQ Solutions 2019",
+    "Solved Class 12 Physics previous year questions from 2019, with explanations."
+  ],
+  "/class-12-geography/2019": [
+    "Class 12 Geography PYQ Solutions 2019",
+    "Solved Class 12 Geography previous year questions from 2019, with explanations."
+  ],
+  "/class-12-math/2019": [
+    "Class 12 Mathematics PYQ Solutions 2019",
+    "Solved Class 12 Mathematics previous year questions from 2019, with explanations."
+  ],
+  "/class-12-accountancy/2019": [
+    "Class 12 Accountancy PYQ Solutions 2019",
+    "Solved Class 12 Accountancy previous year questions from 2019, with explanations."
+  ],
+  "/class-12-chemistry/2019": [
+    "Class 12 Chemistry PYQ Solutions 2019",
+    "Solved Class 12 Chemistry previous year questions from 2019, with explanations."
+  ],
+  "/notes/class10/sources-of-energy": [
+    "Sources of Energy: Class 10 Notes",
+    "Class 10 SEBA questions and answers for Sources of Energy."
+  ],
+  "/notes/class10/light---reflection-and-refraction": [
+    "Light Reflection and Refraction: Class 10 Notes",
+    "Class 10 SEBA questions and answers for Light Reflection and Refraction."
+  ],
+  "/notes/class10/indian-freedom-movement-and-national-awakening-in-assam": [
+    "Indian Freedom Movement and National Awakening in Assam: Class 10 Notes",
+    "Class 10 SEBA questions and answers for Indian Freedom Movement and National Awakening in Assam."
+  ],
+  "/blog": [
+    "Insight Study Blog",
+    "Technology, coding, careers and study advice from Insight Study."
+  ],
+  "/admin/blog": [
+    "Blog administration",
+    "Manage Insight Study blog drafts and published articles."
+  ]
 }

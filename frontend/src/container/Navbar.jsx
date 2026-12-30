@@ -72,6 +72,8 @@ export default function Navbar() {
         <div className="hidden items-center gap-6 font-medium md:flex">
           <NavLink to="/" end className={navLinkClass}>Home</NavLink>
           <NavLink to="/pyq-solutions" className={navLinkClass}>PYQ Solutions</NavLink>
+                <NavLink to="/blog" className={navLinkClass}>Blog</NavLink>
+          <NavLink to="/blog" className={navLinkClass}>Blog</NavLink>
           <div className="relative" ref={desktopMenuRef}>
             <button type="button" className={`${navLinkClass({isActive: sebaOpen})} gap-1`} aria-expanded={sebaOpen} aria-haspopup="true" onClick={() => setSebaOpen(value => !value)}>
               SEBA Solution <ChevronDown size={16} aria-hidden="true" />
