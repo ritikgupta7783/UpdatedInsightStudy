@@ -23,6 +23,8 @@ export default function AdminBlog() {
   const { authUser, isCheckingAuth } = useAuthStore();
   useEffect(() => { document.title = 'Blog administration | Insight Study'; document.querySelector('meta[name="robots"]')?.setAttribute('content', 'noindex, nofollow'); return () => document.querySelector('meta[name="robots"]')?.setAttribute('content', 'index, follow, max-image-preview:large'); }, []);
   const [posts, setPosts] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [newCategory, setNewCategory] = useState('');
   const [form, setForm] = useState({ ...empty, author: authUser?.fullname || '' });
   const [editing, setEditing] = useState('');
   const [busy, setBusy] = useState(false);
@@ -30,13 +32,13 @@ export default function AdminBlog() {
   const [imageBusy, setImageBusy] = useState(false);
   const [loading, setLoading] = useState(true);
   const load = useCallback(async () => {
-    try { const { data } = await axiosInstance.get('/blog/admin'); setPosts(data.posts || []); }
+    try { const [postsResponse, categoriesResponse] = await Promise.all([axiosInstance.get('/blog/admin'), axiosInstance.get('/blog/categories')]); setPosts(postsResponse.data.posts || []); setCategories(categoriesResponse.data.categories || []); }
     catch (error) { toast.error(error.response?.data?.message || 'Unable to load posts'); }
     finally { setLoading(false); }
   }, []);
   useEffect(() => { if (authUser?.role === 'admin') load(); else if (!isCheckingAuth) setLoading(false); }, [authUser, isCheckingAuth, load]);
   const set = (key, value) => setForm(current => ({ ...current, [key]: value }));
-  const edit = post => {
+  const addCategory = async () => {\n    const name = newCategory.trim();\n    if (!name) return;\n    try { const { data } = await axiosInstance.post('/blog/admin/categories', { name }); setCategories(current => [...current, data.category]); set('category', data.category.name); setNewCategory(''); toast.success('Category added'); }\n    catch (error) { toast.error(error.response?.data?.message || 'Could not add category'); }\n  };\n  const edit = post => {
     setEditing(post._id);
     setForm({ ...empty, ...post, tags: (post.tags || []).join(', '), scheduledAt: post.scheduledAt ? toLocalDateTime(post.scheduledAt) : '' });
     setPreview(false);
@@ -78,7 +80,7 @@ export default function AdminBlog() {
         <label className="block text-sm font-semibold">Slug<input className="ui-input mt-1" required value={form.slug} onChange={event => set('slug', slugify(event.target.value))} /></label>
         <label className="block text-sm font-semibold">Excerpt<textarea className="ui-input mt-1" rows="2" maxLength="320" required value={form.excerpt} onChange={event => set('excerpt', event.target.value)} /></label>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <label className="block text-sm font-semibold">Category<select className="ui-input mt-1" value={form.category} onChange={event => set('category', event.target.value)}>{['Tech', 'Coding & Interviews', 'Careers & Internships', 'Study & Exam Tips'].map(item => <option key={item}>{item}</option>)}</select></label>
+          <label className="block text-sm font-semibold">Category<select className="ui-input mt-1" value={form.category} onChange={event => set('category', event.target.value)}>{categories.map(item => <option key={item.slug} value={item.name}>{item.name}</option>)}</select></label>
           <label className="block text-sm font-semibold">Tags (comma separated)<input className="ui-input mt-1" value={form.tags} onChange={event => set('tags', event.target.value)} /></label>
         </div>
         <label className="block text-sm font-semibold">Cover image<input className="ui-input mt-1" type="file" accept="image/jpeg,image/png,image/webp" onChange={upload} />{imageBusy && <span className="text-muted">Uploading…</span>}</label>
