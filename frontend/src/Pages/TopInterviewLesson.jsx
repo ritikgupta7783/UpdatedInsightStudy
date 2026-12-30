@@ -19,7 +19,11 @@ function CodePanel({ code, language, method }) {
   </div>;
 }
 
-function Section({title,children}) { return <section className="scroll-mt-8 border-b border-[var(--lc-border)] py-8 sm:py-10"><h2 className="mb-4 text-2xl font-extrabold tracking-tight sm:text-[1.7rem]">{title}</h2>{children}</section>; }\n\nfunction LanguageSelector({language,setLanguage}) { return <div className="my-5 flex flex-wrap gap-2" aria-label="Choose solution language">{Object.entries(languages).map(([key,label])=><button key={key} type="button" onClick={()=>setLanguage(key)} aria-pressed={language===key} className={`lc-control ${language===key?"lc-feedback-active":""}`}>{label}</button>)}</div>; }\n\nfunction HintStack({ hints }) {
+function Section({title,children}) { return <section className="scroll-mt-8 border-b border-[var(--lc-border)] py-8 sm:py-10"><h2 className="mb-4 text-2xl font-extrabold tracking-tight sm:text-[1.7rem]">{title}</h2>{children}</section>; }
+
+function LanguageSelector({language,setLanguage}) { return <div className="my-5 flex flex-wrap gap-2" aria-label="Choose solution language">{Object.entries(languages).map(([key,label])=><button key={key} type="button" onClick={()=>setLanguage(key)} aria-pressed={language===key} className={`lc-control ${language===key?"lc-feedback-active":""}`}>{label}</button>)}</div>; }
+
+function HintStack({ hints }) {
   const [active,setActive] = useState(-1);
   return <div className="space-y-3">{hints.map((h,i)=><div key={h.title} className="overflow-hidden rounded-xl border border-[var(--lc-border)]">
     <button type="button" onClick={()=>setActive(active===i?-1:i)} aria-expanded={active===i} className="flex w-full items-center justify-between gap-3 p-4 text-left text-sm font-semibold"><span>Hint {i+1}: {h.title}</span>{active===i?<ChevronUp size={17}/>:<ChevronDown size={17}/>}</button>
