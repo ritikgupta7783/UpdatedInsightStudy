@@ -21,6 +21,9 @@ jobs:
       - name: Install backend dependencies
         working-directory: backend
         run: npm ci
+      - name: Syntax-check backend blog files
+        working-directory: backend
+        run: node --check src/controller/blog.controller.js && node --check src/route/blog.route.js && node --check src/lib/blogMarkdown.js && node --check src/workers/blogScheduler.js && node --check src/model/Blog.models.js && node --check src/model/User.models.js
       - name: Run backend tests
         working-directory: backend
         run: npm test
