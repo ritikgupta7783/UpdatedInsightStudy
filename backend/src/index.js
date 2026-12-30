@@ -33,7 +33,7 @@ const origins = (process.env.NODE_ENV === "development"
   .filter(Boolean);
 
 app.use(cors({ origin: origins?.length ? origins : false, credentials: true }));
-app.use(express.json({ limit: '100kb' }));
+app.use(express.json({ limit: '250kb' }));
 app.use(cookieParser());
 
 app.get('/api/v1/health', (req, res) => res.json({ status: 'ok' }));
