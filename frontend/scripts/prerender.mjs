@@ -120,21 +120,12 @@ function addHeadMetadata(html, route, metadata) {
 async function main() {
   const routeMeta = JSON.parse(await fs.readFile(path.join(ROOT, "src/data/routeMeta.json"), "utf8"));
   const template = await fs.readFile(path.join(DIST, "index.html"), "utf8");
-  const { default: App } = await (async () => {
-    const vite = await createServer({
-      configFile: path.join(ROOT, "vite.config.js"),
-      server: { middlewareMode: true },
-      appType: "custom",
-    });
-    return {
-      default: (await vite.ssrLoadModule("/src/App.jsx")).default,
-      vite,
-    };
-  })().then(async ({ default: App, vite }) => {
-    await vite.close();
-    return { default: App };
+  const vite = await createServer({
+    configFile: path.join(ROOT, "vite.config.js"),
+    server: { middlewareMode: true },
+    appType: "custom",
   });
-
+  const { default: App } = await vite.ssrLoadModule("/src/App.jsx");
   const { MemoryRouter } = await import("react-router-dom");
   const routes = [...new Set(["/", ...Object.keys(routeMeta), ARTICLE_PATH])];
   let rendered = 0;
@@ -161,6 +152,7 @@ async function main() {
     }
   }
 
+  await vite.close();
   console.log(`Prerendered ${rendered}/${routes.length} routes.`);
   if (!rendered || !routes.includes(ARTICLE_PATH) || failed.some(({ route }) => route === ARTICLE_PATH)) {
     throw new Error("The blog article was not prerendered; refusing to finish the build.");
