@@ -21,6 +21,7 @@ function MarkdownPreview({ value }) {
 
 export default function AdminBlog() {
   const { authUser, isCheckingAuth } = useAuthStore();
+  useEffect(() => { document.title = 'Blog administration | Insight Study'; document.querySelector('meta[name="robots"]')?.setAttribute('content', 'noindex, nofollow'); return () => document.querySelector('meta[name="robots"]')?.setAttribute('content', 'index, follow, max-image-preview:large'); }, []);
   const [posts, setPosts] = useState([]);
   const [form, setForm] = useState({ ...empty, author: authUser?.fullname || '' });
   const [editing, setEditing] = useState('');
