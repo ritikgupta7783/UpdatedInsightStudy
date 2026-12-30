@@ -3,7 +3,7 @@ import cloudinary from 'cloudinary';
 import { renderMarkdown, readingTime } from '../lib/blogMarkdown.js';
 
 const categories = ['Tech', 'Coding & Interviews', 'Careers & Internships', 'Study & Exam Tips'];
-const publicFilter = { status: 'published', publishedAt: { $lte: new Date() } };
+const publicFilter = () => ({ status: 'published', publishedAt: { $lte: new Date() } });
 const cleanSlug = (value) => String(value || '').toLowerCase().trim()
   .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 180);
@@ -20,6 +20,8 @@ const validate = (body) => {
   if (body.coverImageAlt !== undefined && (typeof body.coverImageAlt !== 'string' || body.coverImageAlt.length > 180)) return 'Invalid cover image alt text.';
   if (body.tags !== undefined && (!Array.isArray(body.tags) || body.tags.length > 20 || body.tags.some(tag => typeof tag !== 'string' || tag.length > 40))) return 'Invalid tags.';
   if (body.scheduledAt && Number.isNaN(Date.parse(body.scheduledAt))) return 'Invalid schedule date.';
+  if (body.seoTitle !== undefined && (typeof body.seoTitle !== 'string' || body.seoTitle.length > 180)) return 'Invalid SEO title.';
+  if (body.seoDescription !== undefined && (typeof body.seoDescription !== 'string' || body.seoDescription.length > 320)) return 'Invalid SEO description.';
   if (body.slug && (typeof body.slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(body.slug))) return 'Slug must contain lowercase letters, numbers and hyphens.';
   return null;
 };
@@ -56,9 +58,9 @@ export const getPost = async (req, res) => {
   try {
     const slug = String(req.params.slug || '');
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return res.status(404).json({ message: 'Post not found.' });
-    const post = await Blog.findOne({ ...publicFilter, slug });
+    const post = await Blog.findOne({ ...publicFilter(), slug });
     if (post) return res.json({ post: serialize(post) });
-    const moved = await Blog.findOne({ ...publicFilter, oldSlugs: slug }).select('slug');
+    const moved = await Blog.findOne({ ...publicFilter(), oldSlugs: slug }).select('slug');
     if (moved) return res.status(301).json({ redirect: `/blog/${moved.slug}` });
     return res.status(404).json({ message: 'Post not found.' });
   } catch { return res.status(500).json({ message: 'Unable to load post.' }); }
@@ -67,7 +69,7 @@ export const getPost = async (req, res) => {
 export const getCategories = async (_req, res) => {
   try {
     const counts = await Blog.aggregate([
-      { $match: publicFilter }, { $group: { _id: '$category', count: { $sum: 1 } } },
+      { $match: publicFilter() }, { $group: { _id: '$category', count: { $sum: 1 } } },
       { $sort: { _id: 1 } },
     ]);
     res.json({ categories: categories.map(name => ({ name, count: counts.find(item => item._id === name)?.count || 0 })) });
@@ -151,6 +153,9 @@ export const deletePost = async (req, res) => {
 
 export const uploadCover = async (req, res) => {
   if (!req.file) return res.status(400).json({ message: 'Choose a JPG, PNG or WebP image up to 2 MB.' });
+  const bytes = req.file.buffer;
+  const validSignature = (req.file.mimetype === 'image/jpeg' && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) || (req.file.mimetype === 'image/png' && bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) || (req.file.mimetype === 'image/webp' && bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP');
+  if (!validSignature) return res.status(400).json({ message: 'The uploaded file does not match a supported image format.' });
   if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) {
     return res.status(503).json({ message: 'Image storage is not configured.' });
   }
