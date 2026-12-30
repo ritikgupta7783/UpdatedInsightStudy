@@ -38,7 +38,20 @@ export default function AdminBlog() {
   }, []);
   useEffect(() => { if (authUser?.role === 'admin') load(); else if (!isCheckingAuth) setLoading(false); }, [authUser, isCheckingAuth, load]);
   const set = (key, value) => setForm(current => ({ ...current, [key]: value }));
-  const addCategory = async () => {\n    const name = newCategory.trim();\n    if (!name) return;\n    try { const { data } = await axiosInstance.post('/blog/admin/categories', { name }); setCategories(current => [...current, data.category]); set('category', data.category.name); setNewCategory(''); toast.success('Category added'); }\n    catch (error) { toast.error(error.response?.data?.message || 'Could not add category'); }\n  };\n  const edit = post => {
+  const addCategory = async () => {
+    const name = newCategory.trim();
+    if (!name) return;
+    try {
+      const { data } = await axiosInstance.post('/blog/admin/categories', { name });
+      setCategories(current => [...current, data.category]);
+      set('category', data.category.name);
+      setNewCategory('');
+      toast.success('Category added');
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Could not add category');
+    }
+  };
+  const edit = post => {
     setEditing(post._id);
     setForm({ ...empty, ...post, tags: (post.tags || []).join(', '), scheduledAt: post.scheduledAt ? toLocalDateTime(post.scheduledAt) : '' });
     setPreview(false);
