@@ -1,3 +1,5 @@
+import fs from 'node:fs/promises';
+
 const esc = (value = '') => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 
 export default async function handler(req, res) {
@@ -16,7 +18,10 @@ export default async function handler(req, res) {
     const url = `https://www.insightstudy.in/blog/${encodeURIComponent(post.slug)}`;
     const image = esc(post.coverImage || '');
     const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.seoDescription || post.excerpt, image: post.coverImage || undefined, datePublished: post.publishedAt, dateModified: post.updatedAt, author: { '@type': 'Person', name: post.author }, mainEntityOfPage: url, publisher: { '@type': 'Organization', name: 'Insight Study', url: 'https://www.insightstudy.in' } }).replace(/</g, '\\u003c');
-    const html = `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | Insight Study</title><meta name="description" content="${description}"><link rel="canonical" href="${url}"><meta property="og:type" content="article"><meta property="og:site_name" content="Insight Study"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${description}"><meta name="twitter:image" content="${image}"><script type="application/ld+json">${jsonLd}</script></head><body><div id="root"><main><article><h1>${esc(post.title)}</h1><p>${description}</p><p>By ${esc(post.author)}</p>${post.coverImage ? `<img src="${image}" alt="${esc(post.coverImageAlt || '')}">` : ''}<div>${post.html || ''}</div></article></main></div><script>location.replace(location.href)</script></body></html>`;
+    const head = `<title>${title} | Insight Study</title><meta name="description" content="${description}"><link rel="canonical" href="${url}"><meta property="og:type" content="article"><meta property="og:site_name" content="Insight Study"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${description}"><meta name="twitter:image" content="${image}"><script type="application/ld+json">${jsonLd}</script>`;
+    const body = `<main><article><h1>${esc(post.title)}</h1><p>${description}</p><p>By ${esc(post.author)}</p>${post.coverImage ? `<img src="${image}" alt="${esc(post.coverImageAlt || '')}">` : ''}<div>${post.html || ''}</div></article></main>`;
+    const template = await fs.readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
+    const html = template.replace('</head>', `${head}</head>`).replace('<div id="root"></div>', `<div id="root">${body}</div>`);
     res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
     return res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8').send(html);
   } catch {
