@@ -28,7 +28,7 @@ const Class10subject = () => {
       color: "bg-amber-100/80 text-amber-900"
     },
     {
-      name: "Social Science",
+      name: "Social Science", to: "/notes/class10",
       icon: "🌍",
       description: "History, Geography, Civics and Economics",
       color: "bg-indigo-100/80 text-indigo-900"

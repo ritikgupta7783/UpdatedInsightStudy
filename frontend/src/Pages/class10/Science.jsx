@@ -11,7 +11,7 @@ const ScienceChapters10 = () => {
       icon: "⚗️",
       resources: {
         videos: "/chemical-reactions-videos",
-        lectureNotes: "/chemical-reactions-notes",
+        lectureNotes: "/notes/class10/chemical-reactions-and-equations",
         summaryNotes: "/chemical-reactions-summary"
       }
     },
@@ -22,7 +22,7 @@ const ScienceChapters10 = () => {
       icon: "🧪",
       resources: {
         videos: "/acids-bases-videos",
-        lectureNotes: "/acids-bases-notes",
+        lectureNotes: "/notes/class10/acids,-bases-and-salts",
         summaryNotes: "/acids-bases-summary"
       }
     },
@@ -33,7 +33,7 @@ const ScienceChapters10 = () => {
       icon: "⛏️",
       resources: {
         videos: "/metals-videos",
-        lectureNotes: "/metals-notes",
+        lectureNotes: "/notes/class10/metals-and-non-metals",
         summaryNotes: "/metals-summary"
       }
     },
@@ -66,7 +66,7 @@ const ScienceChapters10 = () => {
       icon: "🧬",
       resources: {
         videos: "/life-processes-videos",
-        lectureNotes: "/life-processes-notes",
+        lectureNotes: "/notes/class10/life-processes",
         summaryNotes: "/life-processes-summary"
       }
     },
@@ -77,7 +77,7 @@ const ScienceChapters10 = () => {
       icon: "🧠",
       resources: {
         videos: "/control-coordination-videos",
-        lectureNotes: "/control-coordination-notes",
+        lectureNotes: "/notes/class10/control-and-coordination",
         summaryNotes: "/control-coordination-summary"
       }
     },
@@ -88,7 +88,7 @@ const ScienceChapters10 = () => {
       icon: "🌸",
       resources: {
         videos: "/reproduction-videos",
-        lectureNotes: "/reproduction-notes",
+        lectureNotes: "/notes/class10/how-do-organisms-reproduce",
         summaryNotes: "/reproduction-summary"
       }
     },
@@ -110,7 +110,7 @@ const ScienceChapters10 = () => {
       icon: "🔦",
       resources: {
         videos: "/light-videos",
-        lectureNotes: "/light-notes",
+        lectureNotes: "/notes/class10/light---reflection-and-refraction",
         summaryNotes: "/light-summary"
       }
     },
@@ -154,7 +154,7 @@ const ScienceChapters10 = () => {
       icon: "☀️",
       resources: {
         videos: "/energy-sources-videos",
-        lectureNotes: "/energy-sources-notes",
+        lectureNotes: "/notes/class10/sources-of-energy",
         summaryNotes: "/energy-sources-summary"
       }
     },

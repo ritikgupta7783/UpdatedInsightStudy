@@ -53,6 +53,7 @@ const MoamoriyaRebellion = lazy(() => import("./Pages/class9/Sebasolution/histor
 const PartitionOfBengal = lazy(() => import("./Pages/class10/Sebasolution/history/Ch1.jsx"))
 const AntiBritishRevoltsInAssam = lazy(() => import("./Pages/class10/Sebasolution/history/Ch3.jsx"))
 const FreedomMovementAssam = lazy(() => import("./Pages/class10/Sebasolution/history/Ch4.jsx"))
+const CulturalHeritage = lazy(() => import("./Pages/class10/Sebasolution/history/Ch5.jsx"))
 const TypesOfGovernment = lazy(() => import("./Pages/class9/Sebasolution/Poltical/Ch2.jsx"))
 const PoliticalPartiesInIndia = lazy(() => import("./Pages/class9/Sebasolution/Poltical/Ch1.jsx"))
 const InternationalOrganizations = lazy(() => import("./Pages/class10/Sebasolution/politics/Ch2.jsx"))
@@ -229,7 +230,8 @@ const inactivePaths = ["/notes/class9/burmese-invasion-of-assam", "/notes/class9
           <Route path="notes/class10/partition-of-bengal-and-swadeshi-movement" element={<PartitionOfBengal />} />
           {/* <Route path="notes/class10/rise-of-gandhi-and-the-freedom-movement-of-india" element={<GandhiFreedomMovement/>}/> */}
           <Route path="notes/class10/anti-british-rising-and-peasant-revolts-in-assam" element={<AntiBritishRevoltsInAssam />} />
-          <Route path="notes/class10/cultural-heritage-of-india-and-north-east-region" element={<FreedomMovementAssam />} />
+          <Route path="notes/class10/cultural-heritage-of-india-and-north-east-region" element={<CulturalHeritage />} />
+          <Route path="/notes/class10/indian-freedom-movement-and-national-awakening-in-assam" element={<FreedomMovementAssam />} />
           <Route path="notes/class9/types-or-classification-of-government" element={<TypesOfGovernment />} />
           <Route path="notes/class9/political-parties-in-india" element={<PoliticalPartiesInIndia/>}/>
           <Route path="notes/class10/international-organization-the-united-nations-organization-and-others" element={<InternationalOrganizations />} />
