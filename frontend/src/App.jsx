@@ -214,6 +214,7 @@ const inactivePaths = ["/notes/class9/burmese-invasion-of-assam", "/notes/class9
           <Route path="/leetcode/top-interview-150/container-with-most-water" element={<TopInterviewLesson />} />
           <Route path="/leetcode/top-interview-150/3sum" element={<TopInterviewLesson />} />
           <Route path="/leetcode/top-interview-150/longest-substring-without-repeating-characters" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/valid-sudoku" element={<TopInterviewLesson />} />
           <Route path="/leetcode/top-interview-150/:slug" element={<LeetCodeProblem />} />
           <Route path="/about" element={<About/>} />
           <Route path="/contact" element={<ContactUs />} />
