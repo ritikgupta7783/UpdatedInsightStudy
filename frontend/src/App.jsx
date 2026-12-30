@@ -191,7 +191,7 @@ const inactivePaths = ["/notes/class9/burmese-invasion-of-assam", "/notes/class9
           <Route path="/leetcode/top-interview-150/remove-element" element={<RemoveElementProblem />} />
           <Route path="/leetcode/top-interview-150/remove-duplicates-from-sorted-array" element={<RemoveDuplicatesProblem />} />
           <Route path="/leetcode/top-interview-150/remove-duplicates-from-sorted-array-ii" element={<RemoveDuplicatesIIProblem />} />
-          <Route path="/leetcode/top-interview-150/:slug" element={<LeetCodeProblem />} />
+          <Route path="/leetcode/top-interview-150/majority-element" element={<TopInterviewLesson />} />\n          <Route path="/leetcode/top-interview-150/rotate-array" element={<TopInterviewLesson />} />\n          <Route path="/leetcode/top-interview-150/best-time-to-buy-and-sell-stock" element={<TopInterviewLesson />} />\n          <Route path="/leetcode/top-interview-150/best-time-to-buy-and-sell-stock-ii" element={<TopInterviewLesson />} />\n          <Route path="/leetcode/top-interview-150/jump-game" element={<TopInterviewLesson />} />\n          <Route path="/leetcode/top-interview-150/jump-game-ii" element={<TopInterviewLesson />} />\n          <Route path="/leetcode/top-interview-150/:slug" element={<LeetCodeProblem />} />
           <Route path="/about" element={<About/>} />
           <Route path="/contact" element={<ContactUs />} />
           {/* todo */}
