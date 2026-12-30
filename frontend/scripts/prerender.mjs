@@ -97,6 +97,10 @@ function addHeadMetadata(html, route, metadata) {
   ].join("\n    ");
 
   let result = html.replace(/<title>.*?<\/title>/s, `<title>${title}</title>`);
+  result = result
+    .replace(/<meta\s+name=["'](?:description|robots|twitter:card|twitter:title|twitter:description)["'][^>]*>/gi, "")
+    .replace(/<meta\s+property=["'](?:og:type|og:site_name|og:title|og:description|og:url)["'][^>]*>/gi, "")
+    .replace(/<link\s+rel=["']canonical["'][^>]*>/gi, "");
   result = result.replace("</head>", `    ${tags}\n  </head>`);
   if (route === ARTICLE_PATH) {
     const data = {
