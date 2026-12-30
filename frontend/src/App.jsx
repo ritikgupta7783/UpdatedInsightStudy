@@ -140,7 +140,7 @@ const SourcesOfEnergy = lazy(() => import("./Pages/class10/Sebasolution/science/
 const LightReflectionRefraction = lazy(() => import("./Pages/class10/Sebasolution/science/Ch10.jsx"))
 const LeetCodeHome = lazy(() => import("./Pages/LeetCodeHome.jsx"))
 const TopInterview150 = lazy(() => import("./Pages/TopInterview150.jsx"))
-const LeetCodeProblem = lazy(() => import("./Pages/LeetCodeProblem.jsx"))
+const LeetCodeProblem = lazy(() => import("./Pages/LeetCodeProblem.jsx"))\nconst TopInterviewLesson = lazy(() => import("./Pages/TopInterviewLesson.jsx"))
 const RemoveElementProblem = lazy(() => import("./Pages/RemoveElementProblem.jsx"))
 const RemoveDuplicatesProblem = lazy(() => import("./Pages/RemoveDuplicatesProblem.jsx"))
 const RemoveDuplicatesIIProblem = lazy(() => import("./Pages/RemoveDuplicatesIIProblem.jsx"))
