@@ -9,7 +9,10 @@ const cleanSlug = value => String(value || '').toLowerCase().trim()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 180);
 const isPlain = value => value && typeof value === 'object' && !Array.isArray(value);
 const text = (value, max) => typeof value === 'string' && value.trim().length > 0 && value.length <= max;
-const validUrl = value => {\n  if (!value) return true;\n  try { const url = new URL(value); return url.protocol === 'https:' && url.hostname === 'res.cloudinary.com'; } catch { return false; }\n};
+const validUrl = value => {
+  if (!value) return true;
+  try { const url = new URL(value); return url.protocol === 'https:' && url.hostname === 'res.cloudinary.com'; } catch { return false; }
+};
 const validId = value => /^[a-f\d]{24}$/i.test(String(value || ''));
 
 const validate = body => {
