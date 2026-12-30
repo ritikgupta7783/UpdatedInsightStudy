@@ -4,7 +4,6 @@ import { ArrowLeft, ArrowRight, CalendarDays, Clock3, Copy, Search, Share2 } fro
 import axiosInstance from '../lib/axios.js';
 
 const dateLabel = (value) => value ? new Date(value).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : '';
-const categories = ['Tech', 'Coding & Interviews', 'Careers & Internships', 'Study & Exam Tips'];
 
 function Meta({ post }) {
   useEffect(() => {
