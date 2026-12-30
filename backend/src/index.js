@@ -7,6 +7,7 @@ import authroute from './route/auth.route.js';
 import chatbotRoutes from './route/chatbot.route.js';
 import blogRoutes from './route/blog.route.js';
 import { startBlogScheduler } from './workers/blogScheduler.js';
+import { seedBlogCategories } from './workers/seedBlogCategories.js';
 import errorHandler from './middleware/error.middleware.js';
 import { startUserDeletionWorker } from './workers/workers.js';
 
@@ -44,7 +45,8 @@ app.use((req, res) => res.status(404).json({ message: "Not found" }));
 app.use(errorHandler);
 
 connectDB()
-  .then(() => {
+  .then(async () => {
+    await seedBlogCategories();
     startUserDeletionWorker();
     startBlogScheduler();
     app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
