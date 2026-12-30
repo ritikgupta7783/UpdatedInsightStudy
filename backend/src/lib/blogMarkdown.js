@@ -41,7 +41,8 @@ export const renderMarkdown = (markdown = '') => {
     if (heading) {
       closeList();
       const level = heading[1].length;
-      output.push(`<h${level}>${inline(heading[2])}</h${level}>`);
+      const id = heading[2].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      output.push(`<h${level} id="${id}">${inline(heading[2])}</h${level}>`);
     } else if (item) {
       const nextList = /^\d/.test(item[1]) ? 'ol' : 'ul';
       if (list !== nextList) { closeList(); list = nextList; output.push(`<${list}>`); }
