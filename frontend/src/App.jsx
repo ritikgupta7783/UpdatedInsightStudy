@@ -211,6 +211,7 @@ const inactivePaths = ["/notes/class9/burmese-invasion-of-assam", "/notes/class9
           <Route path="/leetcode/top-interview-150/reverse-words-in-a-string" element={<TopInterviewLesson />} />
           <Route path="/leetcode/top-interview-150/zigzag-conversion" element={<TopInterviewLesson />} />
           <Route path="/leetcode/top-interview-150/find-the-index-of-the-first-occurrence-in-a-string" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/container-with-most-water" element={<TopInterviewLesson />} />
           <Route path="/leetcode/top-interview-150/:slug" element={<LeetCodeProblem />} />
           <Route path="/about" element={<About/>} />
           <Route path="/contact" element={<ContactUs />} />
