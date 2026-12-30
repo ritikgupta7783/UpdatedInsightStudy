@@ -28,24 +28,24 @@ export default function Footer() {
           <section>
             <h3 className="mb-4 text-xl font-semibold text-white">Quick Links</h3>
             <ul className="space-y-2 text-white/80">
-              <li><Link to="/" className="hover:text-white">Home</Link></li>
-              <li><Link to="/assamboard/english" className="hover:text-white">Assam Board</Link></li>
-              <li><Link to="/test" className="hover:text-white">Mock Tests</Link></li>
-              <li><Link to="/pyq-solutions" className="hover:text-white">PYQ Solutions</Link></li>
+              <li><Link to="/" className="text-inherit hover:text-white">Home</Link></li>
+              <li><Link to="/assamboard/english" className="text-inherit hover:text-white">Assam Board</Link></li>
+              <li><Link to="/test" className="text-inherit hover:text-white">Mock Tests</Link></li>
+              <li><Link to="/pyq-solutions" className="text-inherit hover:text-white">PYQ Solutions</Link></li>
             </ul>
           </section>
           <section>
             <h3 className="mb-4 text-xl font-semibold text-white">Resources</h3>
             <ul className="space-y-2 text-white/80">
-              <li><Link to="/privacy" className="hover:text-white">Privacy Policy</Link></li>
-              <li><Link to="/termsandcondition" className="hover:text-white">Terms &amp; Conditions</Link></li>
-              <li><Link to="/contact" className="hover:text-white">Contact Us</Link></li>
+              <li><Link to="/privacy" className="text-inherit hover:text-white">Privacy Policy</Link></li>
+              <li><Link to="/termsandcondition" className="text-inherit hover:text-white">Terms &amp; Conditions</Link></li>
+              <li><Link to="/contact" className="text-inherit hover:text-white">Contact Us</Link></li>
             </ul>
           </section>
           <section>
             <h3 className="mb-4 text-xl font-semibold text-white">Contact Us</h3>
             <ul className="space-y-3 text-white/80">
-              <li className="flex items-start gap-2"><MdEmail className="mt-1 shrink-0" aria-hidden="true" /><a href="mailto:insightstudy.in.info@gmail.com" className="break-all hover:text-white">insightstudy.in.info@gmail.com</a></li>
+              <li className="flex items-start gap-2"><MdEmail className="mt-1 shrink-0" aria-hidden="true" /><a href="mailto:insightstudy.in.info@gmail.com" className="break-all text-inherit hover:text-white">insightstudy.in.info@gmail.com</a></li>
               <li className="flex items-start gap-2"><MdPhone className="mt-1 shrink-0" aria-hidden="true" /><span>6002044101</span></li>
               <li className="flex items-start gap-2"><MdLocationOn className="mt-1 shrink-0" aria-hidden="true" /><span>Assam, India</span></li>
             </ul>

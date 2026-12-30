@@ -447,8 +447,8 @@ function NeettestModel() {
         <header className="bg-white rounded-lg shadow-md p-6 mb-6">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between">
             <div className="flex flex-col justify-center items-center logo mb-4 md:mb-0">
-              <h1 className="text-3xl font-bold"> <span className="text-black">Insight</span>
-                <span className="text-danger">Study</span></h1>
+              <h1 className="text-3xl font-bold"> <span className="text-text">Insight</span>
+                <span className="text-primary">Study</span></h1>
               <p className="text-muted italic">Excellence in Assessment</p>
             </div>
             <div className="exam-title text-center md:text-right">

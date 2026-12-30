@@ -42,8 +42,8 @@ const ContactUs = () => {
       <div className="max-w-7xl mx-auto">
         {/* Header Section */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-primary mb-4">Contact  <span className="text-black">Insight</span>
-          <span className="text-danger">Study</span></h1>
+          <h1 className="text-4xl font-bold text-primary mb-4">Contact  <span className="text-text">Insight</span>
+          <span className="text-primary">Study</span></h1>
           <p className="text-lg text-muted max-w-2xl mx-auto">
             Have questions or feedback? Reach out to our team and we'll get back to you as soon as possible.
           </p>

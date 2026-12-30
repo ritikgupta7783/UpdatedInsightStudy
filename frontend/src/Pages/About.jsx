@@ -85,11 +85,11 @@ const About = () => {
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="text-center">
           <h1 className="text-4xl md:text-4xl font-bold text-text mb-6">
-            {/* About  <span className="text-black">Insight</span>
-            <span className="text-danger">Study</span> */}
+            {/* About  <span className="text-text">Insight</span>
+            <span className="text-primary">Study</span> */}
             <h1 className="items-center justify-center text-3xl md:text-4xl font-bold">
-              <span className="text-black">Insight</span>
-              <span className="text-danger">Study</span>
+              <span className="text-text">Insight</span>
+              <span className="text-primary">Study</span>
             </h1>
           </h1>
           <p className="text-xl text-muted max-w-3xl mx-auto">
@@ -162,8 +162,8 @@ const About = () => {
             <div className="flex items-center justify-center">
               <div className="text-center">
                 <h1 className="items-center justify-center text-3xl md:text-4xl font-bold">
-                  <span className="text-black">Insight</span>
-                  <span className="text-danger">Study</span>
+                  <span className="text-text">Insight</span>
+                  <span className="text-primary">Study</span>
                 </h1>
                 <p className="mt-4 text-lg text-muted">
                   Empowering students through education

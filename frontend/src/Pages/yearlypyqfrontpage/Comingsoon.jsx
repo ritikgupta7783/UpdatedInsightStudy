@@ -52,8 +52,8 @@ const ComingSoonPage = () => {
         {/* Logo/Title */}
         <div className="flex items-center justify-center gap-3 mb-6">
           <GraduationCap className="w-10 h-10 text-primary" />
-          <h1 className="text-4xl font-bold text-text"> <span className="text-black">Insight</span>
-          <span className="text-danger">Study</span></h1>
+          <h1 className="text-4xl font-bold text-text"> <span className="text-text">Insight</span>
+          <span className="text-primary">Study</span></h1>
         </div>
 
         {/* Main Heading */}

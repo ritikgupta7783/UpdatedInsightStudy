@@ -10,7 +10,7 @@ export const BannerLogo = () => {
         animate="visible"
       >
         <motion.span 
-          className="text-black"
+          className="text-text"
           variants={{
             hidden: { opacity: 0 },
             visible: { 
@@ -23,7 +23,7 @@ export const BannerLogo = () => {
         </motion.span>
         
         <motion.span 
-          className="text-danger relative"
+          className="text-primary relative"
           variants={{
             hidden: { opacity: 0 },
             visible: { 
@@ -35,7 +35,7 @@ export const BannerLogo = () => {
           <div className="inline-block">
             <TypewriterEffect
               text="Study"
-              cursorColor="#dc2626" // red-600
+              cursorColor="#3446C4"
               typeSpeed={150}
               startDelay={1300} // matches your existing delay
               hideCursorAfterText
@@ -47,7 +47,7 @@ export const BannerLogo = () => {
             />
           </div>
           <motion.div
-            className="absolute bottom-0 left-0 w-0 h-1 bg-danger"
+            className="absolute bottom-0 left-0 w-0 h-1 bg-primary"
             initial={{ width: 0 }}
             animate={{ width: "100%" }}
             transition={{ delay: 2.1, duration: 0.8, ease: "easeOut" }}
