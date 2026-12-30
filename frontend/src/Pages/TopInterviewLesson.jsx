@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, Check, ChevronDown, ChevronUp, Copy, ExternalLink, Moon, Sun, Play, Pause, RotateCcw, ThumbsUp, ThumbsDown } from "lucide-react";
 import PageSEO from "../components/leetcode/PageSEO.jsx";
-import { allProblems, publishedProblemIds, slugify } from "../data/leetcode/topInterview150.js";
+import { allProblems } from "../data/leetcode/topInterview150.js";
 import { lessons } from "../data/leetcode/topInterview150Lessons.js";
 
 const languages = { cpp: "C++", python: "Python", java: "Java", javascript: "JavaScript" };
@@ -16,14 +16,14 @@ function CodePanel({ code, language, method }) {
   const tokens = code.split(/(\/\/[^\n]*|#[^\n]*|"[^"]*"|'[^']*'|\b(?:class|public|private|void|int|if|else|while|for|return|new|def|self|None|List|var|let|const|function|true|false|null|static|final|Arrays|Math|boolean|bool|vector|unordered_map|Map|HashMap)\b|\b\d+\b)/g);
   async function copy(){ try { await navigator.clipboard.writeText(code); setCopied(true); window.setTimeout(()=>setCopied(false),1400); } catch { setCopied(false); } }
   return <div className="mt-4 overflow-hidden rounded-2xl border border-[var(--lc-border)] bg-[var(--lc-code)] text-slate-100">
-    <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 text-xs"><span>{languages[language]} · {method === "brute" ? "Baseline approach" : "Optimized approach"}</span><button type="button" onClick={copy} className="flex items-center gap-2 rounded-lg px-2 py-1 hover:bg-white/10" aria-label="Copy code">{copied?<Check size={15}/>:<Copy size={15}/>} {copied?"Copied":"Copy code"}</button></div>
+    <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 text-xs"><span>{languages[language]} · {method === "brute" ? "Baseline approach" : "Optimized approach"}</span><button type="button" onClick={copy} className="flex items-center gap-2 rounded-lg px-2 py-1 hover:bg-white/10" aria-label="Copy code" aria-live="polite">{copied?<Check size={15}/>:<Copy size={15}/>} {copied?"Copied":"Copy code"}</button></div>
     <pre className="max-h-[34rem] overflow-auto p-4 text-[13px] leading-6 sm:text-sm"><code>{tokens.map((t,i)=><span key={i} className={t.startsWith("//")||t.startsWith("#")?"text-slate-400":t.startsWith('"')||t.startsWith("'")?"text-emerald-300":keywords.test(t)?"text-sky-300":/^\d+$/.test(t)?"text-amber-300":""}>{t}</span>)}</code></pre>
   </div>;
 }
 
 function Section({title,children}) { return <section className="scroll-mt-8 border-b border-[var(--lc-border)] py-8 sm:py-10"><h2 className="mb-4 text-2xl font-extrabold tracking-tight sm:text-[1.7rem]">{title}</h2>{children}</section>; }
 
-function LanguageSelector({language,setLanguage}) { return <div className="my-5 flex flex-wrap gap-2" aria-label="Choose solution language">{Object.entries(languages).map(([key,label])=><button key={key} type="button" onClick={()=>setLanguage(key)} aria-pressed={language===key} className={`lc-control ${language===key?"lc-feedback-active":""}`}>{label}</button>)}</div>; }
+function LanguageSelector({language,setLanguage}) { return <div className="my-5 flex flex-wrap gap-2" role="group" aria-label="Choose solution language">{Object.entries(languages).map(([key,label])=><button key={key} type="button" onClick={()=>setLanguage(key)} aria-pressed={language===key} className={`lc-control ${language===key?"lc-feedback-active":""}`}>{label}</button>)}</div>; }
 
 function HintStack({ hints }) {
   const [active,setActive] = useState(-1);
@@ -56,7 +56,6 @@ export default function TopInterviewLesson() {
   const {slug} = useParams();
   const item = allProblems.find(p=>p.slug===slug && lessons[p.id]);
   const problem = item ? lessons[item.id] : lessons[169];
-  const [method,setMethod] = useState("optimized");
   const [language,setLanguage] = useState(()=>{try{const saved=localStorage.getItem("insightstudy-lc-language");return languages[saved]?saved:"cpp";}catch{return "cpp";}});
   const [themeChoice,setThemeChoice] = useState(()=>{try{const saved=localStorage.getItem("insightstudy-lc-theme");return ["system","light","dark"].includes(saved)?saved:"system";}catch{return "system";}});
   const [systemDark,setSystemDark] = useState(false);
