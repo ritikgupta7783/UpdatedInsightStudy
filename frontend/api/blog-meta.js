@@ -1,3 +1,4 @@
+import { env } from 'node:process';
 import fs from 'node:fs/promises';
 
 const esc = (value = '') => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -5,7 +6,7 @@ const esc = (value = '') => String(value).replace(/[&<>"']/g, char => ({ '&': '&
 export default async function handler(req, res) {
   const slug = String(req.query.slug || '');
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return res.status(404).send('Not found');
-  const base = globalThis.process.env.BACKEND_API_URL;
+  const base = env.BACKEND_API_URL;
   if (!base) return res.status(503).send('Article rendering is not configured');
   try {
     const response = await fetch(`${base.replace(/\/$/, '')}/api/v1/blog/${encodeURIComponent(slug)}`);
