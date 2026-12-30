@@ -23,6 +23,6 @@ export const topics = [
 ["1D DP",[["Climbing Stairs",70,"Easy"],["House Robber",198,"Medium"],["Word Break",139,"Medium"],["Coin Change",322,"Medium"],["Longest Increasing Subsequence",300,"Medium"]]],
 ["Multidimensional DP",[["Triangle",120,"Medium"],["Minimum Path Sum",64,"Medium"],["Unique Paths II",63,"Medium"],["Longest Palindromic Substring",5,"Medium"],["Interleaving String",97,"Medium"],["Edit Distance",72,"Medium"],["Best Time to Buy and Sell Stock III",123,"Hard"],["Best Time to Buy and Sell Stock IV",188,"Hard"],["Maximal Square",221,"Medium"]]]
 ].map(([name,problems])=>({name,problems}));
-export const publishedProblemIds=new Set([88, 27, 26, 80, 169, 189, 121, 122, 55, 45, 274, 380]);
+export const publishedProblemIds=new Set([88, 27, 26, 80, 169, 189, 121, 122, 55, 45, 274, 380, 238]);
 export const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 export const allProblems=topics.flatMap(t=>t.problems.map(([title,id,difficulty])=>({title,id,difficulty,topic:t.name,slug:slugify(title),available:publishedProblemIds.has(id)})));
