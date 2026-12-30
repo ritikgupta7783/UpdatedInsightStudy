@@ -72,7 +72,6 @@ export default function Navbar() {
         <div className="hidden items-center gap-6 font-medium md:flex">
           <NavLink to="/" end className={navLinkClass}>Home</NavLink>
           <NavLink to="/pyq-solutions" className={navLinkClass}>PYQ Solutions</NavLink>
-                <NavLink to="/blog" className={navLinkClass}>Blog</NavLink>
           <NavLink to="/blog" className={navLinkClass}>Blog</NavLink>
           <div className="relative" ref={desktopMenuRef}>
             <button type="button" className={`${navLinkClass({isActive: sebaOpen})} gap-1`} aria-expanded={sebaOpen} aria-haspopup="true" onClick={() => setSebaOpen(value => !value)}>
@@ -97,6 +96,7 @@ export default function Navbar() {
               <div className="flex flex-col gap-2 text-base font-medium">
                 <NavLink to="/" end className={navLinkClass}>Home</NavLink>
                 <NavLink to="/pyq-solutions" className={navLinkClass}>PYQ Solutions</NavLink>
+                <NavLink to="/blog" className={navLinkClass}>Blog</NavLink>
                 <div>
                   <button type="button" className="flex min-h-11 w-full items-center justify-between text-left" aria-expanded={mobileSebaOpen} onClick={() => setMobileSebaOpen(value => !value)}>
                     SEBA Solution <ChevronDown size={18} className={mobileSebaOpen ? "rotate-180" : ""} />
