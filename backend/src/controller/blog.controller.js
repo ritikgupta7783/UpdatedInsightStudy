@@ -1,5 +1,5 @@
 import Blog from '../model/Blog.models.js';
-import cloudinary from 'cloudinary';
+import { v2 as cloudinary } from 'cloudinary';
 import { renderMarkdown, readingTime } from '../lib/blogMarkdown.js';
 import { publicBlogFilter } from '../lib/blogFilters.js';
 
@@ -201,13 +201,13 @@ export const uploadCover = async (req, res) => {
     return res.status(503).json({ message: 'Image storage is not configured.' });
   }
   try {
-    cloudinary.v2.config({
+    cloudinary.config({
       cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
       api_key: process.env.CLOUDINARY_API_KEY,
       api_secret: process.env.CLOUDINARY_API_SECRET,
     });
     const result = await new Promise((resolve, reject) => {
-      const stream = cloudinary.v2.uploader.upload_stream({ folder: 'insight-study/blog', resource_type: 'image' }, (err, uploaded) => err ? reject(err) : resolve(uploaded));
+      const stream = cloudinary.uploader.upload_stream({ folder: 'insight-study/blog', resource_type: 'image' }, (err, uploaded) => err ? reject(err) : resolve(uploaded));
       stream.end(req.file.buffer);
     });
     return res.status(201).json({ url: result.secure_url, publicId: result.public_id });
