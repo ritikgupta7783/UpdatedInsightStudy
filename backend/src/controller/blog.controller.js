@@ -86,7 +86,7 @@ export const getPost = async (req, res) => {
     const post = await Blog.findOne({ ...publicBlogFilter(), slug });
     if (post) return res.json({ post: serialize(post) });
     const moved = await Blog.findOne({ ...publicBlogFilter(), oldSlugs: slug }).select('slug');
-    if (moved) return res.status(301).json({ redirect: '/blog/' + moved.slug });
+    if (moved) return res.json({ redirect: '/blog/' + moved.slug });
     return res.status(404).json({ message: 'Post not found.' });
   } catch {
     return res.status(500).json({ message: 'Unable to load post.' });
