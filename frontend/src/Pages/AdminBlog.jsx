@@ -83,7 +83,7 @@ export default function AdminBlog() {
         </div>
         <label className="block text-sm font-semibold">Cover image<input className="ui-input mt-1" type="file" accept="image/jpeg,image/png,image/webp" onChange={upload} />{imageBusy && <span className="text-muted">Uploading…</span>}</label>
         <label className="block text-sm font-semibold">Cover image URL<input className="ui-input mt-1" value={form.coverImage} onChange={event => set('coverImage', event.target.value)} placeholder="https://..." /></label>
-        <label className="block text-sm font-semibold">Cover image alt text<input className="ui-input mt-1" maxLength="180" value={form.coverImageAlt} onChange={event => set('coverImageAlt', event.target.value)} /></label>
+        <label className="block text-sm font-semibold">Cover image alt text<input className="ui-input mt-1" maxLength="180" required={Boolean(form.coverImage)} value={form.coverImageAlt} onChange={event => set('coverImageAlt', event.target.value)} /></label>
         <label className="block text-sm font-semibold">SEO title<input className="ui-input mt-1" maxLength="180" value={form.seoTitle} onChange={event => set('seoTitle', event.target.value)} /></label>
         <label className="block text-sm font-semibold">SEO description<textarea className="ui-input mt-1" rows="2" maxLength="320" value={form.seoDescription} onChange={event => set('seoDescription', event.target.value)} /></label>
         <label className="block text-sm font-semibold">Schedule publish time (optional)<input className="ui-input mt-1" type="datetime-local" value={form.scheduledAt} onChange={event => set('scheduledAt', event.target.value)} /></label>
