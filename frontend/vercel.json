@@ -1,7 +1,25 @@
 {
-    "rewrites" : [
-        { "source": "/(.*)",
-    "destination" : "/index.html"
+  "functions": {
+    "api/*.js": {
+      "includeFiles": "dist/**"
     }
-    ]
+  },
+  "rewrites": [
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/blog-meta?slug=:slug"
+    },
+    {
+      "source": "/rss.xml",
+      "destination": "/api/rss"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
 }
