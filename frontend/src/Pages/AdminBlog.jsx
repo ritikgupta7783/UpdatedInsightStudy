@@ -34,7 +34,6 @@ export default function AdminBlog() {
   }, []);
   useEffect(() => { if (authUser?.role === 'admin') load(); else if (!isCheckingAuth) setLoading(false); }, [authUser, isCheckingAuth, load]);
   const set = (key, value) => setForm(current => ({ ...current, [key]: value }));
-  useEffect(() => { if (authUser?.fullname && !editing && !form.author) setForm(current => ({ ...current, author: authUser.fullname })); }, [authUser, editing, form.author]);
   const edit = post => {
     setEditing(post._id);
     setForm({ ...empty, ...post, tags: (post.tags || []).join(', '), scheduledAt: post.scheduledAt ? new Date(post.scheduledAt).toISOString().slice(0, 16) : '' });
@@ -43,7 +42,7 @@ export default function AdminBlog() {
   };
   const save = async event => {
     event.preventDefault(); setBusy(true);
-    const payload = { ...form, tags: form.tags.split(',').map(tag => tag.trim()).filter(Boolean), scheduledAt: form.scheduledAt || null };
+    const payload = { ...form, author: form.author.trim() || authUser?.fullname || '', tags: form.tags.split(',').map(tag => tag.trim()).filter(Boolean), scheduledAt: form.scheduledAt || null };
     try {
       const { data } = editing ? await axiosInstance.put(`/blog/admin/${editing}`, payload) : await axiosInstance.post('/blog/admin', payload);
       toast.success('Draft saved'); setEditing(data.post._id); await load();
@@ -72,7 +71,7 @@ export default function AdminBlog() {
     <form onSubmit={save} className="ui-card mb-8 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3"><h2>{editing ? 'Edit article' : 'New article'}</h2><div className="flex gap-2"><button type="button" className="ui-btn ui-btn-secondary" onClick={() => setPreview(value => !value)}>{preview ? 'Edit' : 'Preview'}</button><button className="ui-btn ui-btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save draft'}</button></div></div>
       {preview ? <MarkdownPreview value={form.markdown} /> : <>
-        <label className="block text-sm font-semibold">Author<input className="ui-input mt-1" required maxLength="100" value={form.author} onChange={event => set("author", event.target.value)} /></label>
+        <label className="block text-sm font-semibold">Author<input className="ui-input mt-1" required maxLength="100" value={form.author} placeholder={authUser?.fullname || "Author name"} onChange={event => set("author", event.target.value)} /></label>
         <label className="block text-sm font-semibold">Title<input className="ui-input mt-1" required maxLength="180" value={form.title} onChange={event => { set('title', event.target.value); if (!editing || form.slug === slugify(form.title)) set('slug', slugify(event.target.value)); }} /></label>
         <label className="block text-sm font-semibold">Slug<input className="ui-input mt-1" required value={form.slug} onChange={event => set('slug', slugify(event.target.value))} /></label>
         <label className="block text-sm font-semibold">Excerpt<textarea className="ui-input mt-1" rows="2" maxLength="320" required value={form.excerpt} onChange={event => set('excerpt', event.target.value)} /></label>
