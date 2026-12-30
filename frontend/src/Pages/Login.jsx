@@ -43,7 +43,7 @@ const Loginpage = () => {
                 <MessageSquare className="w-6 z-1 h-6 text-primary" />
               </div>
               <h1 className="text-3xl font-bold mt-2">Welcome Back</h1>
-              <p className="text-base-content/60">Sign in to your account</p>
+              <p className="text-muted">Sign in to your account</p>
             </div>
           </div>
 
@@ -55,11 +55,11 @@ const Loginpage = () => {
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Mail className="h-5 w-5 z-1 text-base-content/40" />
+                  <Mail className="h-5 w-5 z-1 text-muted" />
                 </div>
                 <input
                   type="email"
-                  className={`input input-bordered w-full pl-10`}
+                  className={`ui-input w-full pl-10`}
                   placeholder="you@example.com"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -73,11 +73,11 @@ const Loginpage = () => {
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Lock className="h-5 z-1 w-5 text-base-content/40" />
+                  <Lock className="h-5 z-1 w-5 text-muted" />
                 </div>
                 <input
                   type={showPassword ? "text" : "password"}
-                  className={`input input-bordered w-full pl-10`}
+                  className={`ui-input w-full pl-10`}
                   placeholder="••••••••"
                   value={formData.password}
                   onChange={(e) => setFormData({ ...formData, password: e.target.value })}
@@ -88,15 +88,15 @@ const Loginpage = () => {
                   onClick={() => setShowPassword(!showPassword)}
                 >
                   {showPassword ? (
-                    <EyeOff className="h-5 w-5 text-base-content/40" />
+                    <EyeOff className="h-5 w-5 text-muted" />
                   ) : (
-                    <Eye className="h-5 w-5 text-base-content/40" />
+                    <Eye className="h-5 w-5 text-muted" />
                   )}
                 </button>
               </div>
             </div>
 
-            <button type="submit" className="btn btn-primary w-full" disabled={isLoggingIn}>
+            <button type="submit" className="ui-btn ui-btn-primary w-full" disabled={isLoggingIn}>
               {isLoggingIn ? (
                 <>
                   <Loader2 className="h-5 w-5 animate-spin" />
@@ -109,9 +109,9 @@ const Loginpage = () => {
           </form>
 
           <div className="text-center">
-            <p className="text-base-content/60">
+            <p className="text-muted">
               Don't have an account?{" "}
-              <Link to="/signup" className="link link-primary">
+              <Link to="/signup" className="text-primary underline">
                 Create account
               </Link>
             </p>

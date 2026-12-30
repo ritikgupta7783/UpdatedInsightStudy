@@ -178,9 +178,9 @@ const SEBAClassSoln10Page = () => {
                                 .replace(/chapter \d+: /i, '')
                                 .replace(/\s+/g, '-')
                                 .replace(/[:.]/g, '')}`}
-                            className="flex items-center text-blue-600 hover:text-blue-800 hover:underline pl-4 py-2 rounded hover:bg-blue-50 transition-colors duration-200 group"
+                            className="flex items-center text-primary hover:text-primary hover:underline pl-4 py-2 rounded hover:bg-surface-soft transition-colors duration-200 group"
                         >
-                            <span className="mr-2 text-blue-400 group-hover:text-blue-600 transition-colors">•</span>
+                            <span className="mr-2 text-primary group-hover:text-primary transition-colors">•</span>
                             <span className="min-w-0 whitespace-normal break-words">{chapter}</span>
                         </Link>
                     </motion.li>
@@ -192,13 +192,13 @@ const SEBAClassSoln10Page = () => {
     const renderSubjectCard = (subject) => {
         return (
             <motion.div
-                className="bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 hover:shadow-lg transition-shadow duration-300 h-full flex flex-col"
+                className="bg-white rounded-lg shadow-md overflow-hidden border border-border hover:shadow-lg transition-shadow duration-300 h-full flex flex-col"
                 whileHover={{ y: -5 }}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4 }}
             >
-                <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-4 py-3 flex items-center">
+                <div className="bg-primary px-4 py-3 flex items-center">
                     <span className="text-xl mr-3">{subject.icon}</span>
                     <h3 className="text-lg font-semibold text-white">{subject.title}</h3>
                 </div>
@@ -214,7 +214,7 @@ const SEBAClassSoln10Page = () => {
                                     animate={{ opacity: 1 }}
                                     transition={{ delay: index * 0.1 }}
                                 >
-                                    <h4 className="font-medium text-gray-700 mb-2 border-b pb-1 flex items-center">
+                                    <h4 className="font-medium text-text mb-2 border-b pb-1 flex items-center">
                                         {part.icon && <span className="mr-2">{part.icon}</span>}
                                         {part.name}
                                     </h4>
@@ -231,12 +231,12 @@ const SEBAClassSoln10Page = () => {
     const renderSocialScienceCard = (socialScience) => {
         return (
             <motion.div
-                className="bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 hover:shadow-lg transition-shadow duration-300 h-full flex flex-col col-span-1 md:col-span-2 lg:col-span-3 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-blue-200 scrollbar-track-blue-50 hover:scrollbar-thumb-blue-300"
+                className="bg-white rounded-lg shadow-md overflow-hidden border border-border hover:shadow-lg transition-shadow duration-300 h-full flex flex-col col-span-1 md:col-span-2 lg:col-span-3 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-blue-200 scrollbar-track-blue-50 hover:scrollbar-thumb-blue-300"
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5 }}
             >
-                <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-4 py-3 flex items-center">
+                <div className="bg-primary px-4 py-3 flex items-center">
                     <span className="text-xl mr-3">📚</span>
                     <h3 className="text-lg font-semibold text-white">Social Science</h3>
                 </div>
@@ -244,12 +244,12 @@ const SEBAClassSoln10Page = () => {
                     {socialScience.parts.map((part, index) => (
                         <motion.div
                             key={index}
-                            className="bg-blue-50 rounded-lg p-4 border border-blue-100"
+                            className="bg-surface-soft rounded-lg p-4 border border-border"
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: index * 0.15 }}
                         >
-                            <h4 className="font-medium text-gray-700 mb-3 border-b pb-2 flex items-center">
+                            <h4 className="font-medium text-text mb-3 border-b pb-2 flex items-center">
                                 {part.icon && <span className="mr-2">{part.icon}</span>}
                                 {part.name}
                             </h4>
@@ -264,7 +264,7 @@ const SEBAClassSoln10Page = () => {
                                             animate={{ opacity: 1 }}
                                             transition={{ delay: subIndex * 0.1 }}
                                         >
-                                            <h5 className="font-medium text-gray-600 mb-2 text-sm">{subPart.name}</h5>
+                                            <h5 className="font-medium text-muted mb-2 text-sm">{subPart.name}</h5>
                                             {renderChapterList(subPart.chapters)}
                                         </motion.div>
                                     ))}
@@ -279,7 +279,7 @@ const SEBAClassSoln10Page = () => {
 
     return (
         <motion.div
-            className="min-h-screen bg-gradient-to-b from-blue-50 to-gray-100 py-8 px-4 sm:px-6 lg:px-8"
+            className="min-h-screen bg-bg py-8 px-4 sm:px-6 lg:px-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
@@ -294,7 +294,7 @@ const SEBAClassSoln10Page = () => {
                 >
                     <div className="inline-flex items-center justify-center mb-4">
                         <motion.h1
-                            className="text-3xl font-bold text-gray-800"
+                            className="text-3xl font-bold text-text"
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ delay: 0.2 }}
@@ -303,7 +303,7 @@ const SEBAClassSoln10Page = () => {
                         </motion.h1>
                     </div>
                     <motion.p
-                        className="text-lg text-gray-600 max-w-3xl mx-auto"
+                        className="text-lg text-muted max-w-3xl mx-auto"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.4 }}
@@ -329,12 +329,12 @@ const SEBAClassSoln10Page = () => {
                         >
                             <div className="flex items-center mb-6">
                                 <motion.h2
-                                    className="text-2xl font-bold text-gray-800"
+                                    className="text-2xl font-bold text-text"
                                     whileHover={{ scale: 1.02 }}
                                 >
                                     {category}
                                 </motion.h2>
-                                <div className="ml-4 flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent"></div>
+                                <div className="ml-4 flex-1 h-px bg-bg"></div>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -359,7 +359,7 @@ const SEBAClassSoln10Page = () => {
 
                 {/* Exam Preparation Section */}
                 <motion.div
-                    className="mt-12 bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl p-6 text-white"
+                    className="mt-12 bg-primary rounded-xl p-6 text-white"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.8 }}
@@ -377,7 +377,7 @@ const SEBAClassSoln10Page = () => {
                             transition={{ type: "spring", stiffness: 300 }}
                         >
                             <h4 className="font-semibold mb-2">Study Plan</h4>
-                            <ul className="space-y-1 text-sm text-blue-100">
+                            <ul className="space-y-1 text-sm text-surface-soft">
                                 <li>• 2 hours per subject daily</li>
                                 <li>• Weekly revision sessions</li>
                                 <li>• Focus on weak areas</li>
@@ -389,7 +389,7 @@ const SEBAClassSoln10Page = () => {
                             transition={{ type: "spring", stiffness: 300 }}
                         >
                             <h4 className="font-semibold mb-2">Important Topics</h4>
-                            <ul className="space-y-1 text-sm text-blue-100">
+                            <ul className="space-y-1 text-sm text-surface-soft">
                                 <li>• Assam History chapters</li>
                                 <li>• Fundamental concepts in Science</li>
                                 <li>• Problem-solving in Mathematics</li>
@@ -401,7 +401,7 @@ const SEBAClassSoln10Page = () => {
                             transition={{ type: "spring", stiffness: 300 }}
                         >
                             <h4 className="font-semibold mb-2">Resources</h4>
-                            <ul className="space-y-1 text-sm text-blue-100">
+                            <ul className="space-y-1 text-sm text-surface-soft">
                                 <li>• Previous year papers</li>
                                 <li>• Reference books for electives</li>
                             </ul>

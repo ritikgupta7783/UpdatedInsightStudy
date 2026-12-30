@@ -80,19 +80,19 @@ const About = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50">
+    <div className="min-h-screen bg-bg">
       {/* Hero Section */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+          <h1 className="text-4xl md:text-4xl font-bold text-text mb-6">
             {/* About  <span className="text-black">Insight</span>
-            <span className="text-red-600">Study</span> */}
-            <h1 className="items-center justify-center text-3xl md:text-7xl font-bold">
+            <span className="text-danger">Study</span> */}
+            <h1 className="items-center justify-center text-3xl md:text-4xl font-bold">
               <span className="text-black">Insight</span>
-              <span className="text-red-600">Study</span>
+              <span className="text-danger">Study</span>
             </h1>
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-xl text-muted max-w-3xl mx-auto">
             A platform built by students, for students - making quality
             education accessible to all
           </p>
@@ -101,20 +101,20 @@ const About = () => {
 
       {/* What We Offer */}
       <section className="relative bottom-3 py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
+        <h2 className="text-3xl font-bold text-center text-text mb-12">
           What We Offer
         </h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map((feature, index) => (
             <div
               key={index}
-              className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-gray-100"
+              className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-border"
             >
               <div className="text-4xl mb-4">{feature.icon}</div>
-              <h3 className="text-xl font-semibold text-gray-800 mb-2">
+              <h3 className="text-xl font-semibold text-text mb-2">
                 {feature.title}
               </h3>
-              <p className="text-gray-600">{feature.description}</p>
+              <p className="text-muted">{feature.description}</p>
             </div>
           ))}
         </div>
@@ -122,14 +122,14 @@ const About = () => {
 
       {/* Our Story - Now comes after What We Offer */}
       <section className=" py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12 border border-gray-100">
+        <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12 border border-border">
           <div className="flex items-center justify-center flex-wrap md:grid-cols-2 gap-12 ">
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-8">
+              <h2 className="text-3xl font-bold text-text mb-8">
                 Journey of Insight Study
               </h2>
               <div className="space-y-6">
-                <p className="text-lg text-gray-600">
+                <p className="text-lg text-muted">
                   I started <strong>Insight Study</strong> as a small YouTube
                   channel 3–4 years ago out of a passion for teaching concepts
                   in Math and Science. I recorded and uploaded a few lecture
@@ -140,14 +140,14 @@ const About = () => {
                   time, effort, and learning—but today, on the day of our
                   official launch, that dream finally becomes reality.
                 </p>
-                <p className="text-lg text-gray-600">
+                <p className="text-lg text-muted">
                   With renewed vision and energy, I restarted Insight Study—this
                   time not alone, but with a dedicated team of my friends.
                   Together with <strong>Bisal</strong> and{" "}
                   <strong>Chinmoy</strong>, we've transformed Insight Study into
                   a comprehensive, student-friendly learning platform.
                 </p>
-                <p className="text-lg text-gray-600">
+                <p className="text-lg text-muted">
                   <span className="font-semibold">
                     🔁 A Fresh Start, A Stronger Mission
                   </span>
@@ -161,11 +161,11 @@ const About = () => {
             </div>
             <div className="flex items-center justify-center">
               <div className="text-center">
-                <h1 className="items-center justify-center text-3xl md:text-7xl font-bold">
+                <h1 className="items-center justify-center text-3xl md:text-4xl font-bold">
                   <span className="text-black">Insight</span>
-                  <span className="text-red-600">Study</span>
+                  <span className="text-danger">Study</span>
                 </h1>
-                <p className="mt-4 text-lg text-gray-600">
+                <p className="mt-4 text-lg text-muted">
                   Empowering students through education
                 </p>
               </div>
@@ -176,16 +176,16 @@ const About = () => {
 
       {/* Meet The Team */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
+        <h2 className="text-3xl font-bold text-center text-text mb-12">
           Meet The Team
         </h2>
         <div className="grid md:grid-cols-3 gap-8">
           {teamMembers.map((member, index) => (
             <div
               key={index}
-              className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 border border-gray-100"
+              className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 border border-border"
             >
-              <div className="h-60 bg-gray-100 flex items-center justify-center">
+              <div className="h-60 bg-surface-soft flex items-center justify-center">
                 {member.image ? (
                   <img
                     src={member.image}
@@ -193,7 +193,7 @@ const About = () => {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <div className="text-4xl font-bold text-gray-400">
+                  <div className="text-4xl font-bold text-muted">
                     {member.name
                       .split(" ")
                       .map((n) => n[0])
@@ -202,18 +202,18 @@ const About = () => {
                 )}
               </div>
               <div className="p-6">
-                <h3 className="text-xl font-bold text-gray-900">
+                <h3 className="text-xl font-bold text-text">
                   {member.name}
                 </h3>
-                <p className="text-blue-600 mb-3">{member.role}</p>
-                <p className="text-gray-600 mb-4">{member.description}</p>
+                <p className="text-primary mb-3">{member.role}</p>
+                <p className="text-muted mb-4">{member.description}</p>
                 <div className="flex space-x-4">
                   {member.social.twitter && (
                     <a
                       href={member.social.twitter}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-blue-400 hover:text-blue-600 transition-colors"
+                      className="text-primary hover:text-primary transition-colors"
                     >
                       <svg
                         className="w-5 h-5"
@@ -229,7 +229,7 @@ const About = () => {
                       href={member.social.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-blue-600 hover:text-blue-800 transition-colors"
+                      className="text-primary hover:text-primary transition-colors"
                     >
                       <svg
                         className="w-5 h-5"
@@ -249,7 +249,7 @@ const About = () => {
 
       {/* Founder's Message */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl p-8 md:p-12 text-white shadow-xl">
+        <div className="bg-primary rounded-2xl p-8 md:p-12 text-white shadow-xl">
           <h2 className="text-2xl font-bold mb-6">Founder's Message</h2>
           <blockquote className="text-lg italic mb-6">
             "As the founder of Insight Study, I extend my heartfelt gratitude to
@@ -260,12 +260,12 @@ const About = () => {
             Your support means everything."
           </blockquote>
           <div className="flex items-center">
-            <div className="h-12 w-12 rounded-full bg-blue-500 flex items-center justify-center mr-4">
+            <div className="h-12 w-12 rounded-full bg-primary flex items-center justify-center mr-4">
               <span className="font-bold">RG</span>
             </div>
             <div>
               <p className="font-semibold">Ritik Kr Gupta</p>
-              <p className="text-blue-200">Founder, Insight Study</p>
+              <p className="text-surface-soft">Founder, Insight Study</p>
             </div>
           </div>
         </div>
@@ -273,15 +273,15 @@ const About = () => {
 
       {/* Call to Action */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
-        <div className="bg-white rounded-2xl p-8 md:p-12 shadow-lg border border-gray-100">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">
+        <div className="bg-white rounded-2xl p-8 md:p-12 shadow-lg border border-border">
+          <h2 className="text-3xl font-bold text-text mb-6">
             Ready to Elevate Your Learning?
           </h2>
-          <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+          <p className="text-xl text-muted mb-8 max-w-3xl mx-auto">
             Join thousands of students who are already using Insight Study to
             boost their academic performance
           </p>
-          <button className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg shadow-md transition duration-300 transform hover:scale-105">
+          <button className="bg-primary hover:bg-primary-hover text-white font-bold py-3 px-8 rounded-lg shadow-md transition duration-300 transform hover:scale-105">
             Explore Our Resources
           </button>
         </div>

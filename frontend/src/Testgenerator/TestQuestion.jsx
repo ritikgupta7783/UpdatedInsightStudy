@@ -6,7 +6,7 @@ const TestQuestion = ({ question, index }) => {
   const selectedAnswer = userAnswers[index];
 
   return (
-    <div className="p-4 border border-gray-100 rounded-lg hover:shadow-md transition-shadow">
+    <div className="p-4 border border-border rounded-lg hover:shadow-md transition-shadow">
       <div className="font-medium text-lg mb-3">
         {index + 1}. {question.question}
       </div>
@@ -17,8 +17,8 @@ const TestQuestion = ({ question, index }) => {
             key={oIndex}
             className={`p-3 border rounded-lg cursor-pointer transition-all ${
               selectedAnswer === oIndex 
-                ? 'border-indigo-500 bg-indigo-50 font-medium' 
-                : 'border-gray-200 hover:border-indigo-300 hover:bg-gray-50'
+                ? 'border-primary bg-surface-soft font-medium' 
+                : 'border-border hover:border-primary hover:bg-bg'
             }`}
             onClick={() => setUserAnswer(index, oIndex)}
           >
@@ -36,8 +36,8 @@ const TestQuestion = ({ question, index }) => {
             >
               <div className={`w-5 h-5 rounded-full border flex items-center justify-center ${
                 selectedAnswer === oIndex 
-                  ? 'border-indigo-500 bg-indigo-500 text-white' 
-                  : 'border-gray-400'
+                  ? 'border-primary bg-primary text-white' 
+                  : 'border-border-strong'
               }`}>
                 {selectedAnswer === oIndex && <i className="fas fa-check text-xs"></i>}
               </div>

@@ -12,7 +12,7 @@ function Meta() { return <PageSEO title="LeetCode 26 Remove Duplicates from Sort
 function HighlightedCode({ value }) {
   const tokens = value.split(/(\/\/[^\n]*|#[^\n]*|"[^"]*"|'[^']*'|\b(?:class|public|private|void|int|if|else|while|for|return|new|def|self|None|List|var|let|const|function|true|false|null|static|final|range|len)\b|\b\d+\b)/g);
   return <code>{tokens.map((token, index) => {
-    const color = token.startsWith("//") || token.startsWith("#") ? "text-slate-400" : token.startsWith('"') || token.startsWith("'") ? "text-emerald-300" : keywords.test(token) ? "text-sky-300" : /^\d+$/.test(token) ? "text-amber-300" : "";
+    const color = token.startsWith("//") || token.startsWith("#") ? "text-muted" : token.startsWith('"') || token.startsWith("'") ? "text-success" : keywords.test(token) ? "text-primary" : /^\d+$/.test(token) ? "text-warning" : "";
     return <span key={index} className={color}>{token}</span>;
   })}</code>;
 }
@@ -23,7 +23,7 @@ function CodePanel({ method, language }) {
     try { await navigator.clipboard.writeText(code); setCopied(true); window.setTimeout(() => setCopied(false), 1500); }
     catch { setCopied(false); }
   }
-  return <div className="mt-4 overflow-hidden rounded-2xl border border-[var(--lc-border)] bg-[var(--lc-code)] text-slate-100">
+  return <div className="mt-4 overflow-hidden rounded-2xl border border-[var(--lc-border)] bg-[var(--lc-code)] text-border">
     <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 text-xs"><span>{languages[language]} · {method === "brute" ? "Brute force" : "Optimized"}</span><button type="button" onClick={copyCode} className="flex items-center gap-2 rounded-lg px-2 py-1 hover:bg-white/10" aria-label="Copy code">{copied ? <Check size={15}/> : <Copy size={15}/>} {copied ? "Copied" : "Copy code"}</button></div>
     <pre className="max-h-[34rem] overflow-auto p-4 text-[13px] leading-6 sm:text-sm"><HighlightedCode value={code}/></pre>
   </div>;
@@ -78,13 +78,13 @@ export default function RemoveDuplicatesProblem() {
   useEffect(() => { try { window.localStorage.setItem("insightstudy-lc-theme", themeChoice); } catch { /* storage may be unavailable */ } }, [themeChoice]);
   useEffect(() => { try { window.localStorage.setItem("insightstudy-lc-language", language); } catch { /* storage may be unavailable */ } }, [language]);
 
-  return <main data-theme={theme} className="lc-page min-h-screen px-4 py-6 text-[17px] leading-7 sm:px-6 sm:py-10" style={{ "--lc-bg": theme === "dark" ? "#0F172A" : "#FFFFFF", "--lc-panel": theme === "dark" ? "#111E33" : "#FFFFFF", "--lc-code": theme === "dark" ? "#020617" : "#1F2937", "--lc-text": theme === "dark" ? "#E5E7EB" : "#1F2937", "--lc-muted": theme === "dark" ? "#A7B2C4" : "#64748B", "--lc-accent": theme === "dark" ? "#FB923C" : "#C2410C", "--lc-border": theme === "dark" ? "#334155" : "#E5E7EB", "--lc-soft": theme === "dark" ? "#17263D" : "#F8FAFC", "--lc-compare": theme === "dark" ? "#1E3A5F" : "#DBEAFE", "--lc-compare-text": theme === "dark" ? "#DBEAFE" : "#172554", "--lc-write": theme === "dark" ? "#7C2D12" : "#FFEDD5", "--lc-write-text": theme === "dark" ? "#FFF7ED" : "#7C2D12" }}>
+  return <main data-theme={theme} className="lc-page min-h-screen px-4 py-6 text-[17px] leading-7 sm:px-6 sm:py-10" style={{ "--lc-bg": "var(--color-bg)", "--lc-panel": "var(--color-surface)", "--lc-code": theme === "dark" ? "#020617" : "#1F2937", "--lc-text": "var(--color-text)", "--lc-muted": "var(--color-muted)", "--lc-accent": "var(--color-primary)", "--lc-border": "var(--color-border)", "--lc-soft": "var(--color-surface-soft)", "--lc-compare": theme === "dark" ? "#1E3A5F" : "#DBEAFE", "--lc-compare-text": theme === "dark" ? "#DBEAFE" : "#172554", "--lc-write": theme === "dark" ? "#7C2D12" : "#FFEDD5", "--lc-write-text": theme === "dark" ? "#FFF7ED" : "#7C2D12" }}>
     <Meta/>
     <article className="mx-auto max-w-[700px]">
       <div className="mb-7 flex flex-wrap items-center justify-between gap-3"><Link to="/leetcode/top-interview-150" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--lc-muted)] hover:text-[var(--lc-accent)]"><ArrowLeft size={16}/> Top Interview 150</Link><ThemeControl choice={themeChoice} setChoice={setThemeChoice}/></div>
       <header className="border-b border-[var(--lc-border)] pb-8">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-bold"><span className="rounded-full bg-emerald-100 px-3 py-1 text-emerald-900">Easy</span><span className="rounded-full border border-[var(--lc-border)] px-3 py-1">Problem #26</span><span className="rounded-full border border-[var(--lc-border)] px-3 py-1">Array · Two Pointers</span></div>
-        <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-5xl">{problem.title}</h1>
+        <div className="flex flex-wrap items-center gap-2 text-xs font-bold"><span className="rounded-full bg-success-soft px-3 py-1 text-success">Easy</span><span className="rounded-full border border-[var(--lc-border)] px-3 py-1">Problem #26</span><span className="rounded-full border border-[var(--lc-border)] px-3 py-1">Array · Two Pointers</span></div>
+        <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-4xl">{problem.title}</h1>
         <a href={problem.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--lc-accent)] underline-offset-4 hover:underline">Open original LeetCode problem <ExternalLink size={15}/></a>
         <div className="mt-4 flex flex-wrap gap-2">{problem.topics.map(topic => <span key={topic} className="rounded-full border border-[var(--lc-border)] px-3 py-1 text-xs">{topic}</span>)}</div>
         <p className="mt-4 text-xs text-[var(--lc-muted)]">Pattern: <b className="text-[var(--lc-accent)]">Two Pointers</b> · In-place array modification · Free to read, no sign-up required</p>
@@ -133,7 +133,7 @@ export default function RemoveDuplicatesProblem() {
         <h3 className="mt-5 font-bold">Steps</h3><ol className="mt-2 list-decimal space-y-2 pl-6 text-sm">{problem.optimizedSteps.map(step => <li key={step}>{step}</li>)}</ol>
         <RemoveDuplicatesVisualizer mode="optimized" title="Read/write pointer animation"/>
         <h3 className="mt-5 font-bold">Dry run with the reason</h3><div className="mt-2 overflow-x-auto rounded-xl border border-[var(--lc-border)]"><table className="w-full min-w-[680px] text-left text-sm"><thead className="bg-[var(--lc-soft)]"><tr>{["read","write","Value","Last kept","Action","Array after step","Why?"].map(x => <th key={x} className="p-3">{x}</th>)}</tr></thead><tbody>{problem.optimizedRun.map((row, index) => <tr key={index} className="border-t border-[var(--lc-border)]"><td className="p-3">{row.read}</td><td className="p-3">{row.write}</td><td className="p-3">{row.value}</td><td className="p-3">{row.lastKept}</td><td className="p-3">{row.action}</td><td className="p-3 font-mono">{row.array}</td><td className="p-3">{row.why}</td></tr>)}</tbody></table></div>
-        <div className="mt-5 rounded-xl border-l-4 border-emerald-600 bg-[var(--lc-soft)] p-4 text-sm"><b>Why is it correct?</b><p className="mt-1">At the start of each read step, the prefix before write contains every distinct value seen so far, in sorted order. Because the input is sorted, a value is new exactly when it differs from the last kept value at write - 1. Skipping a duplicate leaves the prefix unchanged. Writing a new value adds it once. Therefore, when the scan ends, the first write positions contain all distinct values in order, and write is their count.</p></div>
+        <div className="mt-5 rounded-xl border-l-4 border-success bg-[var(--lc-soft)] p-4 text-sm"><b>Why is it correct?</b><p className="mt-1">At the start of each read step, the prefix before write contains every distinct value seen so far, in sorted order. Because the input is sorted, a value is new exactly when it differs from the last kept value at write - 1. Skipping a duplicate leaves the prefix unchanged. Writing a new value adds it once. Therefore, when the scan ends, the first write positions contain all distinct values in order, and write is their count.</p></div>
       </Section>
 
       <Section title="Code solutions">

@@ -124,11 +124,11 @@ const OtpVerification = () => {
   }, [timer, isTimerRunning]);
   
   return (
-    <div className={`flex flex-col items-center justify-center  min-h-screen bg-gray-100 p-4`}>
+    <div className={`flex flex-col items-center justify-center  min-h-screen bg-surface-soft p-4`}>
       <div className="w-full max-w-md p-8 bg-white rounded-lg shadow-lg">
         <div className="text-center mb-6">
-          <h2 className="text-2xl font-bold text-gray-800">Verification Code</h2>
-          <p className="text-gray-600 mt-2">
+          <h2 className="text-2xl font-bold text-text">Verification Code</h2>
+          <p className="text-muted mt-2">
             We have sent a verification code to your email
           </p>
         </div>
@@ -145,14 +145,14 @@ const OtpVerification = () => {
               onChange={e => handleChange(e.target, index)}
               onKeyDown={e => handleKeyDown(e, index)}
               onPaste={handlePaste}
-              className="w-12 h-12 text-center text-xl font-bold border-2 rounded-lg focus:border-blue-500 focus:outline-none transition"
+              className="w-12 h-12 text-center text-xl font-bold border-2 rounded-lg focus:border-primary focus:outline-none transition"
             />
           ))}
         </div>
         
         {/* Error Message */}
         {error && (
-          <div className="text-red-500 text-center mb-4">
+          <div className="text-danger text-center mb-4">
             {error}
           </div>
         )}
@@ -160,24 +160,24 @@ const OtpVerification = () => {
         {/* Verify Button */}
         <button
           onClick={verifyOtp}
-          className="w-full py-3 bg-blue-600 hover:bg-blue-700 cursor-pointer text-white rounded-lg font-medium transition mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full py-3 bg-primary hover:bg-primary-hover cursor-pointer text-white rounded-lg font-medium transition mb-4 focus:outline-none focus:ring-2 focus:ring-primary"
         >
           Verify OTP
         </button>
         
         {/* Resend OTP */}
         <div className="text-center">
-          <p className="text-gray-600 mb-2">
+          <p className="text-muted mb-2">
             Didn't receive the code?
           </p>
           {timer > 0 ? (
-            <p className="text-gray-500">
+            <p className="text-muted">
               Resend in <span className="font-medium">{timer}</span> seconds
             </p>
           ) : (
             <button
               onClick={resendOtp}
-              className="text-blue-600 hover:text-blue-800 font-medium focus:outline-none cursor-pointer"
+              className="text-primary hover:text-primary font-medium focus:outline-none cursor-pointer"
             >
               Resend OTP
             </button>

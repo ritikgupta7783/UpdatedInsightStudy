@@ -1,0 +1,49 @@
+/* Shared look for PYQ solution and note pages. Everything is scoped to .study. */
+.study { width: 100%; max-width: var(--container-prose); margin-inline: auto; padding: 2rem 1rem 4rem; overflow-wrap: break-word; }
+.study .container { width: 100%; max-width: none; margin: 0; padding: 0; }
+.study header { margin-bottom: 1.5rem; }
+.study h1 { margin-bottom: 1rem; }
+.study h2 { margin: 2.5rem 0 1rem; }
+.study h2::first-letter { text-transform: uppercase; }
+.study h3 { margin: 2rem 0 .75rem; }
+.study h4 { margin: 1rem 0 .5rem; }
+.study p, .study ul, .study ol { margin-block: .5rem; }
+.study ul { list-style: disc; padding-left: 1.5rem; }
+.study ol { list-style: decimal; padding-left: 1.5rem; }
+.study a { text-decoration: underline; }
+.study .subtitle { color: var(--color-muted); }
+.study img { border-radius: var(--radius-md); }
+.study table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin-block: 1rem; }
+.study th, .study td { border: 1px solid var(--color-border); padding: .5rem .75rem; text-align: left; vertical-align: top; }
+.study th { background: var(--color-surface-soft); }
+.study pre { overflow-x: auto; white-space: pre-wrap; }
+
+/* notes */
+.study .question { font-weight: 600; margin-top: 1.5rem; }
+.study .sub-question { font-weight: 600; margin-top: .75rem; }
+.study .answer, .study .sub-answer { margin-top: .5rem; padding: .75rem 1rem; background: var(--color-surface); border: 1px solid var(--color-border); border-left: 3px solid var(--color-primary); border-radius: var(--radius-md); font-weight: 400; overflow-x: auto; }
+.study .equation { margin: .5rem 0; padding: .5rem .75rem; background: var(--color-surface-soft); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: var(--text-sm); overflow-x: auto; }
+.study .final-answer { font-weight: 700; }
+.study .options { padding-left: 1rem; font-weight: 400; }
+.study .key-points, .study .summary { padding: .75rem 1rem; background: var(--color-surface-soft); border-radius: var(--radius-md); }
+.study .timeline-item { padding: .25rem 0 .25rem 1rem; border-left: 2px solid var(--color-border-strong); }
+.study .timeline-year { font-weight: 700; }
+
+/* PYQ solutions */
+.study .controls { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
+.study .search-box { display: flex; flex: 1 1 16rem; gap: .5rem; }
+.study .search-box input { flex: 1; min-width: 0; min-height: 2.75rem; padding: .5rem .875rem; background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); }
+.study .expand-buttons, .study .section-tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
+.study .section-tabs { margin-block: 1rem; }
+.study .controls button, .study .section-tabs button, .study .toggle-btn { min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-primary); font-weight: 600; font-size: var(--text-sm); }
+.study .section-tabs button.active, .study .toggle-btn:not(.expanded) { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+.study .question-card { margin-bottom: 1rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+.study .question-header { padding: 1rem; }
+.study .question-header p { font-weight: 600; }
+.study .passage { margin-bottom: .75rem; padding: .75rem; background: var(--color-bg); border-radius: var(--radius-md); font-style: italic; }
+.study .marks-badge { display: inline-block; padding: .125rem .625rem; border-radius: 999px; background: var(--color-surface-soft); color: var(--color-primary); font-size: var(--text-xs); font-weight: 600; }
+.study .question-footer { display: flex; justify-content: flex-end; padding: 0 1rem 1rem; }
+.study .answer-container { padding: 1rem; border-top: 1px solid var(--color-border); }
+.study .solution { overflow-x: auto; }
+.study .solution h4 { margin-top: 0; color: var(--color-primary); }
+.study .no-results { padding: 2rem; text-align: center; color: var(--color-muted); }

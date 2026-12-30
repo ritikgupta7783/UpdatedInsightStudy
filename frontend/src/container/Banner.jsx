@@ -30,7 +30,7 @@ const AutoScrollBanner = () => {
           <img src="./Banner1.jpg" alt="banner" className="w-full h-96 object-cover " />
         </div>
       </Slider> */}
-      <div class="bg-blue-50 w-full h-36 md:h-60 flex items-center justify-center relative overflow-hidden">
+      <div class="bg-surface-soft w-full h-36 md:h-60 flex items-center justify-center relative overflow-hidden">
             <BannerLogo />
       </div>
 {/* 

@@ -5,7 +5,7 @@ export const BannerLogo = () => {
   return (
     <div className="flex justify-center">
       <motion.h1 
-        className="text-4xl md:text-8xl font-bold tracking-tight relative flex items-center"
+        className="text-4xl md:text-4xl font-bold tracking-tight relative flex items-center"
         initial="hidden"
         animate="visible"
       >
@@ -23,7 +23,7 @@ export const BannerLogo = () => {
         </motion.span>
         
         <motion.span 
-          className="text-red-600 relative"
+          className="text-danger relative"
           variants={{
             hidden: { opacity: 0 },
             visible: { 
@@ -47,7 +47,7 @@ export const BannerLogo = () => {
             />
           </div>
           <motion.div
-            className="absolute bottom-0 left-0 w-0 h-1 bg-red-600"
+            className="absolute bottom-0 left-0 w-0 h-1 bg-danger"
             initial={{ width: 0 }}
             animate={{ width: "100%" }}
             transition={{ delay: 2.1, duration: 0.8, ease: "easeOut" }}

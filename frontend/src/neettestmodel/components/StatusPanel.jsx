@@ -20,10 +20,10 @@ const StatusPanel = ({
     return (
       <div className="bg-white p-6 rounded-lg shadow-sm sticky top-6">
         {/* Time Remaining */}
-        <div className="bg-indigo-600 text-white p-4 rounded-lg mb-6 text-center">
+        <div className="bg-primary text-white p-4 rounded-lg mb-6 text-center">
           <h3 className="text-sm font-medium mb-2">Time Remaining</h3>
           <div className={`text-2xl font-semibold ${
-            timeLeft.split(':')[0] === '00' && timeLeft.split(':')[1] <= '05' ? 'text-red-300' : ''
+            timeLeft.split(':')[0] === '00' && timeLeft.split(':')[1] <= '05' ? 'text-danger' : ''
           }`}>
             {timeLeft}
           </div>
@@ -66,16 +66,16 @@ const StatusPanel = ({
         </div>
   
         {/* Numerical Counter */}
-        <div className="mt-6 p-4 bg-white rounded-lg border border-gray-200">
+        <div className="mt-6 p-4 bg-white rounded-lg border border-border">
           <h4 className="text-sm font-medium mb-2 flex justify-between">
             <span>Numericals Attempted:</span>
             <span className={`font-semibold ${
-              numericalAttempted >= 5 ? 'text-red-500' : 'text-green-600'
+              numericalAttempted >= 5 ? 'text-danger' : 'text-success'
             }`}>
               {numericalAttempted}/5 (Max)
             </span>
           </h4>
-          <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
+          <div className="h-2 bg-border rounded-full overflow-hidden">
             <div
               className="h-full rounded-full transition-all duration-300"
               style={{
@@ -94,7 +94,7 @@ const StatusPanel = ({
       <div>
         <h4 className="text-sm font-medium mb-2 flex justify-between">
           <span>{title}</span>
-          <span className="bg-gray-100 text-gray-800 px-2 py-0.5 rounded-full text-xs">
+          <span className="bg-surface-soft text-text px-2 py-0.5 rounded-full text-xs">
             {count}
           </span>
         </h4>
@@ -107,13 +107,13 @@ const StatusPanel = ({
                 key={index}
                 className={`w-8 h-8 flex items-center justify-center rounded text-sm font-medium transition-all ${
                   index === currentQuestionIndex
-                    ? 'border-2 border-indigo-500'
-                    : 'border border-gray-300 hover:shadow-md'
+                    ? 'border-2 border-primary'
+                    : 'border border-border-strong hover:shadow-md'
                 } ${
                   status === 'not-visited' ? 'bg-white' :
-                  status === 'not-answered' ? 'bg-red-50 border-red-200' :
-                  status === 'answered' ? 'bg-green-50 border-green-200' :
-                  'bg-yellow-50 border-yellow-200'
+                  status === 'not-answered' ? 'bg-danger-soft border-border' :
+                  status === 'answered' ? 'bg-success-soft border-border' :
+                  'bg-warning-soft border-border'
                 }`}
                 onClick={() => onQuestionSelect(index)}
               >

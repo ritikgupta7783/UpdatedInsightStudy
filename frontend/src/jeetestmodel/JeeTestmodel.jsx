@@ -441,19 +441,19 @@ function JeetestModel() {
   }, [initializeExam]);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-bg">
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <header className="bg-white rounded-lg shadow-md p-6 mb-6">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between">
             <div className="flex flex-col justify-center items-center logo mb-4 md:mb-0">
               <h1 className="text-3xl font-bold"> <span className="text-black">Insight</span>
-                <span className="text-red-600">Study</span></h1>
-              <p className="text-gray-500 italic">Excellence in Assessment</p>
+                <span className="text-danger">Study</span></h1>
+              <p className="text-muted italic">Excellence in Assessment</p>
             </div>
             <div className="exam-title text-center md:text-right">
-              <h2 className="text-2xl font-bold text-pink-500">JEE MAIN Mock Test</h2>
-              <div className="exam-info text-gray-500 text-sm">
+              <h2 className="text-2xl font-bold text-primary">JEE MAIN Mock Test</h2>
+              <div className="exam-info text-muted text-sm">
                 <p>Total Questions: 90 (30 Physics, 30 Chemistry, 30 Maths)</p>
                 <p>MCQs: 20 per subject | Numericals: 10 per subject (Max 5 attempts)</p>
               </div>

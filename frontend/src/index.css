@@ -71,9 +71,5 @@
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 
-/* Note pages: keep wide tables and multi-part questions inside small screens. */
-@media (max-width: 640px) {
-  main .answer, main .solution { overflow-x: auto; }
-  main .question { flex-wrap: wrap; }
-  main .sub-question { flex: 1 0 100%; min-width: 0; }
-}
+/* LeetCode dark mode overrides the same tokens. */
+.lc-page[data-theme="dark"] { --color-bg: #0F172A; --color-surface: #111E33; --color-surface-soft: #17263D; --color-text: #E5E7EB; --color-muted: #A7B2C4; --color-primary: #93A4FF; --color-on-primary: #0F172A; --color-border: #334155; color-scheme: dark; }

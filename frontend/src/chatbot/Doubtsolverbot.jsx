@@ -91,13 +91,13 @@ const DoubtSolverChatbot = () => {
           {/* Welcome Screen */}
           {messages.length === 0 ? (
             <div className="flex-1 flex flex-col">
-              <div className="p-4 flex flex-col items-center justify-center text-center bg-gray-50 flex-1">
-                <BookOpen className="w-10 h-10 text-blue-500 mb-3" />
+              <div className="p-4 flex flex-col items-center justify-center text-center bg-bg flex-1">
+                <BookOpen className="w-10 h-10 text-primary mb-3" />
                 <h4 className="font-medium text-lg mb-1">How can I help you today?</h4>
-                <p className="text-sm text-gray-600 mb-4">Ask questions about Math, Science or NCERT syllabus</p>
+                <p className="text-sm text-muted mb-4">Ask questions about Math, Science or NCERT syllabus</p>
 
                 <div className="w-full">
-                  <h5 className="text-xs font-semibold text-gray-500 mb-2">TRY ASKING</h5>
+                  <h5 className="text-xs font-semibold text-muted mb-2">TRY ASKING</h5>
                   <div className="space-y-2">
                     {sampleQuestions.map((q) => (
                       <button
@@ -106,7 +106,7 @@ const DoubtSolverChatbot = () => {
                           setInput(q);
                           document.getElementById("chat-input")?.focus();
                         }}
-                        className="w-full text-sm p-2 bg-blue-50 hover:bg-blue-100 rounded text-left"
+                        className="w-full text-sm p-2 bg-surface-soft hover:bg-surface-soft rounded text-left"
                       >
                         {q}
                       </button>
@@ -128,7 +128,7 @@ const DoubtSolverChatbot = () => {
                         />
                         <button
                           onClick={() => removeImage(index)}
-                          className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full p-0.5"
+                          className="absolute -top-1 -right-1 bg-danger text-white rounded-full p-0.5"
                         >
                           <Trash2 className="w-3 h-3" />
                         </button>
@@ -140,7 +140,7 @@ const DoubtSolverChatbot = () => {
                 <div className="flex gap-2">
                   <button
                     onClick={() => fileInputRef.current.click()}
-                    className="p-2 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg"
+                    className="p-2 text-muted hover:text-primary hover:bg-surface-soft rounded-lg"
                     title="Attach image"
                   >
                     <Image className="w-5 h-5" />
@@ -159,12 +159,12 @@ const DoubtSolverChatbot = () => {
                     onChange={(e) => setInput(e.target.value)}
                     onKeyPress={(e) => e.key === "Enter" && handleSend()}
                     placeholder="Type your doubt..."
-                    className="flex-1 p-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    className="flex-1 p-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-primary"
                   />
                   <button
                     onClick={handleSend}
                     disabled={(!input.trim() && selectedImages.length === 0) || isresponseload}
-                    className="p-2 bg-blue-600 text-white rounded-lg disabled:opacity-50"
+                    className="p-2 bg-primary text-white rounded-lg disabled:opacity-50"
                   >
                     <Send className="w-5 h-5" />
                   </button>
@@ -183,8 +183,8 @@ const DoubtSolverChatbot = () => {
                     <div
                       className={`max-w-[80%] p-3 rounded-lg ${
                         msg.sender === "user"
-                          ? "bg-blue-600 text-white rounded-br-none"
-                          : "bg-gray-100 text-gray-800 rounded-bl-none"
+                          ? "bg-primary text-white rounded-br-none"
+                          : "bg-surface-soft text-text rounded-bl-none"
                       }`}
                     >
                       {msg.text}
@@ -205,7 +205,7 @@ const DoubtSolverChatbot = () => {
                 ))}
                 {isresponseload && (
                   <div className="flex justify-start">
-                    <div className="bg-gray-100 text-gray-800 p-3 rounded-lg rounded-bl-none max-w-[80%]">
+                    <div className="bg-surface-soft text-text p-3 rounded-lg rounded-bl-none max-w-[80%]">
                       <Loader2 className="w-5 h-5 animate-spin" />
                     </div>
                   </div>
@@ -226,7 +226,7 @@ const DoubtSolverChatbot = () => {
                         />
                         <button
                           onClick={() => removeImage(index)}
-                          className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full p-0.5"
+                          className="absolute -top-1 -right-1 bg-danger text-white rounded-full p-0.5"
                         >
                           <Trash2 className="w-3 h-3" />
                         </button>
@@ -238,7 +238,7 @@ const DoubtSolverChatbot = () => {
                 <div className="flex gap-2">
                   <button
                     onClick={() => fileInputRef.current.click()}
-                    className="p-2 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg"
+                    className="p-2 text-muted hover:text-primary hover:bg-surface-soft rounded-lg"
                     title="Attach image"
                   >
                     <Image className="w-5 h-5" />
@@ -256,12 +256,12 @@ const DoubtSolverChatbot = () => {
                     onChange={(e) => setInput(e.target.value)}
                     onKeyPress={(e) => e.key === "Enter" && handleSend()}
                     placeholder="Type your doubt..."
-                    className="flex-1 p-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    className="flex-1 p-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-primary"
                   />
                   <button
                     onClick={handleSend}
                     disabled={(!input.trim() && selectedImages.length === 0) || isresponseload}
-                    className="p-2 bg-blue-600 text-white rounded-lg disabled:opacity-50"
+                    className="p-2 bg-primary text-white rounded-lg disabled:opacity-50"
                   >
                     <Send className="w-5 h-5" />
                   </button>

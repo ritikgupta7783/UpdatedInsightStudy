@@ -44,10 +44,10 @@ const EngClassSelection = () => {
       >
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-2xl md:text-3xl font-bold text-gray-800 mb-2">
+          <h1 className="text-2xl md:text-3xl font-bold text-text mb-2">
             Please select your class
           </h1>
-          <p className="text-gray-600">Choose your academic path</p>
+          <p className="text-muted">Choose your academic path</p>
         </div>
 
         {/* Class 8-10 Section */}
@@ -81,7 +81,7 @@ const EngClassSelection = () => {
 const Section = ({ title, items, activeHover, setActiveHover }) => {
   return (
     <div className="mb-6">
-      <h2 className="text-lg font-semibold text-gray-700 mb-3 border-b pb-2">
+      <h2 className="text-lg font-semibold text-text mb-3 border-b pb-2">
         {title}
       </h2>
       <ul className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -92,12 +92,12 @@ const Section = ({ title, items, activeHover, setActiveHover }) => {
             onHoverStart={() => setActiveHover(item.id)}
             onHoverEnd={() => setActiveHover(null)}
           >
-            {item.comingSoon ? <span className="block py-2 px-4 rounded-lg text-center font-medium bg-gray-100 text-gray-500 cursor-not-allowed" aria-disabled="true">{item.name} <span className="block text-xs">Coming soon</span></span> : <Link
+            {item.comingSoon ? <span className="block py-2 px-4 rounded-lg text-center font-medium bg-surface-soft text-muted cursor-not-allowed" aria-disabled="true">{item.name} <span className="block text-xs">Coming soon</span></span> : <Link
               to={item.path}
               className={`block py-2 px-4 rounded-lg text-center transition-all duration-200 font-medium
                 ${activeHover === item.id ? 
-                  'bg-green-600 text-white shadow-md' : 
-                  'bg-green-100 text-green-800 hover:bg-green-200'}`}
+                  'bg-primary text-white shadow-md' : 
+                  'bg-surface-soft text-primary hover:bg-surface-soft'}`}
             >
               {item.name}
             </Link>}

@@ -6,24 +6,24 @@ const WarningModal = ({ isOpen, message, onProceed, onCancel }) => {
         <div className="bg-white rounded-lg shadow-xl w-full max-w-md">
           {/* Modal Header */}
           <div className="flex justify-between items-center p-4 border-b">
-            <h2 className="text-xl font-bold text-indigo-600">Warning</h2>
+            <h2 className="text-xl font-bold text-primary">Warning</h2>
           </div>
   
           {/* Modal Content */}
           <div className="p-6">
-            <p className="text-gray-700">{message}</p>
+            <p className="text-text">{message}</p>
           </div>
   
           {/* Modal Actions */}
           <div className="flex justify-end gap-3 p-4 border-t">
             <button
-              className="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700 transition-colors"
+              className="px-4 py-2 bg-primary text-white rounded hover:bg-primary-hover transition-colors"
               onClick={onProceed}
             >
               Proceed Anyway
             </button>
             <button
-              className="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600 transition-colors"
+              className="px-4 py-2 bg-danger text-white rounded hover:bg-danger transition-colors"
               onClick={onCancel}
             >
               Cancel

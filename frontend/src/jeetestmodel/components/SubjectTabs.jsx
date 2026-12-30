@@ -6,14 +6,14 @@ const SubjectTabs = ({ currentSubject, onChangeSubject }) => {
     ];
   
     return (
-      <div className="flex overflow-x-auto pb-2 mb-6 border-b border-gray-200">
+      <div className="flex overflow-x-auto pb-2 mb-6 border-b border-border">
         {subjects.map((subject) => (
           <button
             key={subject.name}
-            className={`px-6 py-3 mr-2 rounded-t-lg font-medium transition-colors ${
+            className={`shrink-0 px-4 py-3 mr-2 rounded-t-lg font-medium transition-colors ${
               currentSubject === subject.name
-                ? 'bg-indigo-600 text-white'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                ? 'bg-primary text-white'
+                : 'bg-surface-soft text-text hover:bg-border'
             }`}
             onClick={() => onChangeSubject(subject.name)}
           >

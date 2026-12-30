@@ -53,12 +53,12 @@ const TestConfig = ({ questionsData, onStartTest }) => {
       <div className="space-y-4 max-w-md mx-auto">
         {/* Class Selection */}
         <div className="text-left">
-          <label htmlFor="class" className="block font-medium text-gray-700 mb-1 flex items-center gap-2">
+          <label htmlFor="class" className="block font-medium text-text mb-1 flex items-center gap-2">
             <i className="fas fa-users-class"></i> Class:
           </label>
           <select
             id="class"
-            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            className="w-full p-3 border border-border-strong rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
             value={selectedClass}
             onChange={(e) => setConfig({ class: e.target.value, subject: '', chapter: '' })}
           >
@@ -70,12 +70,12 @@ const TestConfig = ({ questionsData, onStartTest }) => {
         
         {/* Subject Selection */}
         <div className="text-left">
-          <label htmlFor="subject" className="block font-medium text-gray-700 mb-1 flex items-center gap-2">
+          <label htmlFor="subject" className="block font-medium text-text mb-1 flex items-center gap-2">
             <i className="fas fa-book"></i> Subject:
           </label>
           <select
             id="subject"
-            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            className="w-full p-3 border border-border-strong rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
             value={subject}
             onChange={(e) => setConfig({ subject: e.target.value, chapter: '' })}
             disabled={!selectedClass}
@@ -89,14 +89,14 @@ const TestConfig = ({ questionsData, onStartTest }) => {
         
         {/* Test Type Selection */}
         <div className="text-left">
-          <label className="block font-medium text-gray-700 mb-1 flex items-center gap-2">
+          <label className="block font-medium text-text mb-1 flex items-center gap-2">
             <i className="fas fa-tasks"></i> Test Type:
           </label>
           <div className="flex gap-4">
             <label className="flex items-center">
               <input
                 type="radio"
-                className="form-radio h-4 w-4 text-indigo-600"
+                className="form-radio h-4 w-4 text-primary"
                 checked={testType === 'full'}
                 onChange={() => setConfig({ testType: 'full', chapter: '' })}
                 disabled={!subject}
@@ -106,7 +106,7 @@ const TestConfig = ({ questionsData, onStartTest }) => {
             <label className="flex items-center">
               <input
                 type="radio"
-                className="form-radio h-4 w-4 text-indigo-600"
+                className="form-radio h-4 w-4 text-primary"
                 checked={testType === 'chapter'}
                 onChange={() => setConfig({ testType: 'chapter' })}
                 disabled={!subject}
@@ -119,12 +119,12 @@ const TestConfig = ({ questionsData, onStartTest }) => {
         {/* Chapter Selection (only for chapter-wise test) */}
         {testType === 'chapter' && (
           <div className="text-left">
-            <label htmlFor="chapter" className="block font-medium text-gray-700 mb-1 flex items-center gap-2">
+            <label htmlFor="chapter" className="block font-medium text-text mb-1 flex items-center gap-2">
               <i className="fas fa-layer-group"></i> Chapter:
             </label>
             <select
               id="chapter"
-              className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+              className="w-full p-3 border border-border-strong rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
               value={chapter}
               onChange={(e) => setConfig({ chapter: e.target.value })}
               disabled={!subject}
@@ -139,12 +139,12 @@ const TestConfig = ({ questionsData, onStartTest }) => {
         
         {/* Question Count */}
         <div className="text-left">
-          <label htmlFor="question-count" className="block font-medium text-gray-700 mb-1 flex items-center gap-2">
+          <label htmlFor="question-count" className="block font-medium text-text mb-1 flex items-center gap-2">
             <i className="fas fa-question-circle"></i> Number of Questions:
           </label>
           <select
             id="question-count"
-            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            className="w-full p-3 border border-border-strong rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
             value={questionCount}
             onChange={(e) => setConfig({ questionCount: parseInt(e.target.value) })}
             disabled={!availableQuestions}
@@ -160,19 +160,19 @@ const TestConfig = ({ questionsData, onStartTest }) => {
               </option>
             ))}
           </select>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-sm text-muted mt-1">
             Available: {availableQuestions} questions
           </p>
         </div>
         
         {/* Time Limit */}
         <div className="text-left">
-          <label htmlFor="time-limit" className="block font-medium text-gray-700 mb-1 flex items-center gap-2">
+          <label htmlFor="time-limit" className="block font-medium text-text mb-1 flex items-center gap-2">
             <i className="fas fa-clock"></i> Time Limit:
           </label>
           <select
             id="time-limit"
-            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            className="w-full p-3 border border-border-strong rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
             value={timeLimit}
             onChange={(e) => setConfig({ timeLimit: parseInt(e.target.value) })}
           >
@@ -190,8 +190,8 @@ const TestConfig = ({ questionsData, onStartTest }) => {
           disabled={!availableQuestions}
           className={`mt-6 py-3 px-6 rounded-lg transition-all duration-300 transform hover:-translate-y-1 shadow-md hover:shadow-lg flex items-center justify-center gap-2 mx-auto ${
             !availableQuestions
-              ? 'bg-gray-400 cursor-not-allowed'
-              : 'bg-indigo-600 hover:bg-indigo-700 text-white font-medium'
+              ? 'bg-muted cursor-not-allowed'
+              : 'bg-primary hover:bg-primary-hover text-white font-medium'
           }`}
         >
           <i className="fas fa-play"></i> Start Test

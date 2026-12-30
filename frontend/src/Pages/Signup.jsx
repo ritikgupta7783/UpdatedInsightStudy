@@ -67,7 +67,7 @@ const Signuppage = () => {
                                 <MessageSquare className="size-6 text-primary" />
                             </div>
                             <h1 className="text-3xl font-bold mt-2">Create Account</h1>
-                            <p className="text-base-content/60">Get started with your free account</p>
+                            <p className="text-muted">Get started with your free account</p>
                         </div>
                     </div>
 
@@ -79,11 +79,11 @@ const Signuppage = () => {
                             </label>
                             <div className="relative">
                                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                    <User className="size-5 z-1 text-base-content/40 " />
+                                    <User className="size-5 z-1 text-muted " />
                                 </div>
                                 <input
                                     type="text"
-                                    className={`input input-bordered w-full pl-10`}
+                                    className={`ui-input w-full pl-10`}
                                     placeholder="John Doe"
                                     value={formData.fullname}
                                     onChange={(e) => setFormData({ ...formData, fullname: e.target.value })}
@@ -97,11 +97,11 @@ const Signuppage = () => {
                             </label>
                             <div className="relative">
                                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                    <Mail className="size-5 z-1 text-base-content/40" />
+                                    <Mail className="size-5 z-1 text-muted" />
                                 </div>
                                 <input
                                     type="email"
-                                    className={`input input-bordered w-full pl-10`}
+                                    className={`ui-input w-full pl-10`}
                                     placeholder="you@example.com"
                                     value={formData.email}
                                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -115,11 +115,11 @@ const Signuppage = () => {
                             </label>
                             <div className="relative">
                                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                    <Lock className=" z-1 size-5 text-base-content/40" />
+                                    <Lock className=" z-1 size-5 text-muted" />
                                 </div>
                                 <input
                                     type={showPassword ? "text" : "password"}
-                                    className={`input input-bordered w-full pl-10`}
+                                    className={`ui-input w-full pl-10`}
                                     placeholder="••••••••"
                                     value={formData.password}
                                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
@@ -130,14 +130,14 @@ const Signuppage = () => {
                                     onClick={() => setShowPassword(!showPassword)}
                                 >
                                     {showPassword ? (
-                                        <EyeOff className="size-5 text-base-content/40" />
+                                        <EyeOff className="size-5 text-muted" />
                                     ) : (
-                                        <Eye className="size-5 text-base-content/40" />
+                                        <Eye className="size-5 text-muted" />
                                     )}
                                 </button>
                             </div>
                         </div>
-                        <button  type="submit"  className="btn btn-primary text-lg w-full" disabled={isSigningUp} >
+                        <button  type="submit"  className="ui-btn ui-btn-primary text-lg w-full" disabled={isSigningUp} >
                             {isSigningUp ? (
                                 <>
                                     <Loader2 className="size-5 animate-spin" />
@@ -155,9 +155,9 @@ const Signuppage = () => {
                 {/* going to login */}
 
                 <div className="text-center">
-                    <p className="text-base-content/60">
+                    <p className="text-muted">
                         Already have an account?{" "}
-                        <Link to="/login" className="link link-primary">
+                        <Link to="/login" className="text-primary underline">
                             Sign in
                         </Link>
                     </p>

@@ -93,11 +93,11 @@ const TestEvaluator = () => {
   return (
     <div className="max-w-4xl mx-auto p-4 md:p-6">
       <header className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-indigo-700 flex items-center justify-center gap-2">
+        <h1 className="text-3xl font-bold text-primary flex items-center justify-center gap-2">
           <i className="fas fa-graduation-cap"></i>
           Test Evaluator
         </h1>
-        <p className="text-gray-600 mt-2">Test your knowledge and get instant feedback</p>
+        <p className="text-muted mt-2">Test your knowledge and get instant feedback</p>
       </header>
 
       {!testStarted ? (
@@ -119,9 +119,9 @@ const TestEvaluator = () => {
             <TestTimer />
           </div>
           
-          <div className="w-full bg-gray-200 rounded-full h-2.5 mb-6">
+          <div className="w-full bg-border rounded-full h-2.5 mb-6">
             <div 
-              className="bg-indigo-600 h-2.5 rounded-full" 
+              className="bg-primary h-2.5 rounded-full" 
               style={{ 
                 width: `${(Object.keys(userAnswers).length / selectedQuestions.length) * 100}%` 
               }}
@@ -142,7 +142,7 @@ const TestEvaluator = () => {
             <div className="mt-8 text-center">
               <button
                 type="submit"
-                className="bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 transform hover:-translate-y-1 shadow-md hover:shadow-lg flex items-center justify-center gap-2 mx-auto"
+                className="bg-success hover:bg-success text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 transform hover:-translate-y-1 shadow-md hover:shadow-lg flex items-center justify-center gap-2 mx-auto"
               >
                 <i className="fas fa-paper-plane"></i> Submit Test
               </button>

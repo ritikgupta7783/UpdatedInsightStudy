@@ -4,22 +4,22 @@ import { useConfigStore, useTestStore } from './store';
 const TestTimer = () => {
   const { timeLimit } = useConfigStore();
   const { timeLeft, decrementTime } = useTestStore();
-  const [timerColor, setTimerColor] = useState('bg-gray-100 text-gray-800');
+  const [timerColor, setTimerColor] = useState('bg-surface-soft text-text');
 
   useEffect(() => {
     if (timeLimit === 0) {
-      setTimerColor('bg-gray-100 text-gray-800');
+      setTimerColor('bg-surface-soft text-text');
       return;
     }
     
     const percentageLeft = (timeLeft / (timeLimit * 60)) * 100;
     
     if (percentageLeft < 20) {
-      setTimerColor('bg-red-100 text-red-800 animate-pulse');
+      setTimerColor('bg-danger-soft text-danger animate-pulse');
     } else if (percentageLeft < 50) {
-      setTimerColor('bg-yellow-100 text-yellow-800');
+      setTimerColor('bg-warning-soft text-warning');
     } else {
-      setTimerColor('bg-gray-100 text-gray-800');
+      setTimerColor('bg-surface-soft text-text');
     }
   }, [timeLeft, timeLimit]);
 
