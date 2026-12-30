@@ -126,7 +126,9 @@ async function main() {
   const template = await fs.readFile(path.join(DIST, "index.html"), "utf8");
   const vite = await createServer({
     configFile: path.join(ROOT, "vite.config.js"),
-    server: { middlewareMode: true },
+    server: { middlewareMode: true, hmr: false },
+    // Without "module-sync", Vite picks React Router's CommonJS build and named imports fail.
+    ssr: { resolve: { externalConditions: ["node", "module-sync"] } },
     appType: "custom",
   });
   const { default: App } = await vite.ssrLoadModule("/src/App.jsx");
@@ -163,7 +165,11 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exitCode = 1;
-});
+// Exit explicitly: an open dev-server handle would otherwise hang the deployment.
+main().then(
+  () => process.exit(0),
+  (error) => {
+    console.error(error);
+    process.exit(1);
+  },
+);
