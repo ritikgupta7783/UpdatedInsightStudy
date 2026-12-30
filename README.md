@@ -11,7 +11,7 @@ The blog is database-driven: publish and update posts from the website without e
 - Article pages: `/blog/:slug`
 - Admin workspace: `/admin/blog`
 
-The four initial categories are Tech, Coding & Interviews, Careers & Internships, and Study & Exam Tips. Categories are stored on each post and can be extended in the blog controller's category list.
+The four initial categories are Tech, Coding & Interviews, Careers & Internships, and Study & Exam Tips. Categories live in MongoDB; administrators can add more from the category control in the blog editor without changing code.
 
 ## Local setup
 
