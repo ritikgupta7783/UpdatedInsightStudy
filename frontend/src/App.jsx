@@ -141,6 +141,7 @@ const LightReflectionRefraction = lazy(() => import("./Pages/class10/Sebasolutio
 const LeetCodeHome = lazy(() => import("./Pages/LeetCodeHome.jsx"))
 const TopInterview150 = lazy(() => import("./Pages/TopInterview150.jsx"))
 const LeetCodeProblem = lazy(() => import("./Pages/LeetCodeProblem.jsx"))
+const TopInterviewLesson = lazy(() => import("./Pages/TopInterviewLesson.jsx"))
 const RemoveElementProblem = lazy(() => import("./Pages/RemoveElementProblem.jsx"))
 const RemoveDuplicatesProblem = lazy(() => import("./Pages/RemoveDuplicatesProblem.jsx"))
 const RemoveDuplicatesIIProblem = lazy(() => import("./Pages/RemoveDuplicatesIIProblem.jsx"))
@@ -191,6 +192,37 @@ const inactivePaths = ["/notes/class9/burmese-invasion-of-assam", "/notes/class9
           <Route path="/leetcode/top-interview-150/remove-element" element={<RemoveElementProblem />} />
           <Route path="/leetcode/top-interview-150/remove-duplicates-from-sorted-array" element={<RemoveDuplicatesProblem />} />
           <Route path="/leetcode/top-interview-150/remove-duplicates-from-sorted-array-ii" element={<RemoveDuplicatesIIProblem />} />
+          <Route path="/leetcode/top-interview-150/majority-element" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/rotate-array" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/best-time-to-buy-and-sell-stock" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/best-time-to-buy-and-sell-stock-ii" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/jump-game" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/jump-game-ii" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/h-index" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/insert-delete-getrandom-o1" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/product-of-array-except-self" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/gas-station" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/candy" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/trapping-rain-water" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/roman-to-integer" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/integer-to-roman" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/length-of-last-word" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/longest-common-prefix" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/reverse-words-in-a-string" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/zigzag-conversion" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/find-the-index-of-the-first-occurrence-in-a-string" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/container-with-most-water" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/3sum" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/longest-substring-without-repeating-characters" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/valid-sudoku" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/longest-consecutive-sequence" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/happy-number" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/contains-duplicate-ii" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/summary-ranges" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/merge-intervals" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/insert-interval" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/minimum-number-of-arrows-to-burst-balloons" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/valid-parentheses" element={<TopInterviewLesson />} />
           <Route path="/leetcode/top-interview-150/:slug" element={<LeetCodeProblem />} />
           <Route path="/about" element={<About/>} />
           <Route path="/contact" element={<ContactUs />} />
