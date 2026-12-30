@@ -6,6 +6,7 @@ import axiosInstance from '../lib/axios.js';
 
 const empty = { title: '', slug: '', excerpt: '', category: 'Tech', tags: '', coverImage: '', coverImageAlt: '', seoTitle: '', seoDescription: '', markdown: '', scheduledAt: '', author: '' };
 const slugify = value => value.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const toLocalDateTime = value => { const date = new Date(value); return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
 
 function MarkdownPreview({ value }) {
   const html = value.split('\n').map(line => {
@@ -36,13 +37,13 @@ export default function AdminBlog() {
   const set = (key, value) => setForm(current => ({ ...current, [key]: value }));
   const edit = post => {
     setEditing(post._id);
-    setForm({ ...empty, ...post, tags: (post.tags || []).join(', '), scheduledAt: post.scheduledAt ? new Date(post.scheduledAt).toISOString().slice(0, 16) : '' });
+    setForm({ ...empty, ...post, tags: (post.tags || []).join(', '), scheduledAt: post.scheduledAt ? toLocalDateTime(post.scheduledAt) : '' });
     setPreview(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   const save = async event => {
     event.preventDefault(); setBusy(true);
-    const payload = { ...form, author: form.author.trim() || authUser?.fullname || '', tags: form.tags.split(',').map(tag => tag.trim()).filter(Boolean), scheduledAt: form.scheduledAt || null };
+    const payload = { ...form, author: form.author.trim() || authUser?.fullname || '', tags: form.tags.split(',').map(tag => tag.trim()).filter(Boolean), scheduledAt: form.scheduledAt ? new Date(form.scheduledAt).toISOString() : null };
     try {
       const { data } = editing ? await axiosInstance.put(`/blog/admin/${editing}`, payload) : await axiosInstance.post('/blog/admin', payload);
       toast.success('Draft saved'); setEditing(data.post._id); await load();
