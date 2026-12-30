@@ -3,7 +3,7 @@ import multer from 'multer';
 import { protectroute } from '../middleware/auth.middleware.js';
 import { requireAdmin } from '../middleware/admin.middleware.js';
 import { rateLimit } from '../middleware/rateLimit.middleware.js';
-import { createPost, deletePost, getCategories, getPost, listAdminPosts, listPosts, publishPost, unpublishPost, updatePost, uploadCover } from '../controller/blog.controller.js';
+import { createCategory, createPost, deletePost, getCategories, getPost, listAdminPosts, listPosts, publishPost, unpublishPost, updatePost, uploadCover } from '../controller/blog.controller.js';
 
 const router = express.Router();
 const limit = (max) => rateLimit({ windowMs: 15 * 60 * 1000, max });
@@ -17,6 +17,7 @@ const upload = multer({
 router.get('/', limit(120), listPosts);
 router.get('/categories', limit(120), getCategories);
 router.get('/admin', protectroute, requireAdmin, limit(60), listAdminPosts);
+router.post('/admin/categories', protectroute, requireAdmin, limit(20), createCategory);
 router.post('/admin', protectroute, requireAdmin, limit(30), createPost);
 router.put('/admin/:id', protectroute, requireAdmin, limit(60), updatePost);
 router.post('/admin/:id/publish', protectroute, requireAdmin, limit(30), publishPost);
