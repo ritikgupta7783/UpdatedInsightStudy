@@ -140,7 +140,8 @@ const SourcesOfEnergy = lazy(() => import("./Pages/class10/Sebasolution/science/
 const LightReflectionRefraction = lazy(() => import("./Pages/class10/Sebasolution/science/Ch10.jsx"))
 const LeetCodeHome = lazy(() => import("./Pages/LeetCodeHome.jsx"))
 const TopInterview150 = lazy(() => import("./Pages/TopInterview150.jsx"))
-const LeetCodeProblem = lazy(() => import("./Pages/LeetCodeProblem.jsx"))\nconst TopInterviewLesson = lazy(() => import("./Pages/TopInterviewLesson.jsx"))
+const LeetCodeProblem = lazy(() => import("./Pages/LeetCodeProblem.jsx"))
+const TopInterviewLesson = lazy(() => import("./Pages/TopInterviewLesson.jsx"))
 const RemoveElementProblem = lazy(() => import("./Pages/RemoveElementProblem.jsx"))
 const RemoveDuplicatesProblem = lazy(() => import("./Pages/RemoveDuplicatesProblem.jsx"))
 const RemoveDuplicatesIIProblem = lazy(() => import("./Pages/RemoveDuplicatesIIProblem.jsx"))
@@ -191,7 +192,13 @@ const inactivePaths = ["/notes/class9/burmese-invasion-of-assam", "/notes/class9
           <Route path="/leetcode/top-interview-150/remove-element" element={<RemoveElementProblem />} />
           <Route path="/leetcode/top-interview-150/remove-duplicates-from-sorted-array" element={<RemoveDuplicatesProblem />} />
           <Route path="/leetcode/top-interview-150/remove-duplicates-from-sorted-array-ii" element={<RemoveDuplicatesIIProblem />} />
-          <Route path="/leetcode/top-interview-150/majority-element" element={<TopInterviewLesson />} />\n          <Route path="/leetcode/top-interview-150/rotate-array" element={<TopInterviewLesson />} />\n          <Route path="/leetcode/top-interview-150/best-time-to-buy-and-sell-stock" element={<TopInterviewLesson />} />\n          <Route path="/leetcode/top-interview-150/best-time-to-buy-and-sell-stock-ii" element={<TopInterviewLesson />} />\n          <Route path="/leetcode/top-interview-150/jump-game" element={<TopInterviewLesson />} />\n          <Route path="/leetcode/top-interview-150/jump-game-ii" element={<TopInterviewLesson />} />\n          <Route path="/leetcode/top-interview-150/:slug" element={<LeetCodeProblem />} />
+          <Route path="/leetcode/top-interview-150/majority-element" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/rotate-array" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/best-time-to-buy-and-sell-stock" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/best-time-to-buy-and-sell-stock-ii" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/jump-game" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/jump-game-ii" element={<TopInterviewLesson />} />
+          <Route path="/leetcode/top-interview-150/:slug" element={<LeetCodeProblem />} />
           <Route path="/about" element={<About/>} />
           <Route path="/contact" element={<ContactUs />} />
           {/* todo */}
