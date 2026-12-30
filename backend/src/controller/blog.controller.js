@@ -39,7 +39,7 @@ export const listPosts = async (req, res) => {
   try {
     const page = Math.max(1, Math.min(10000, Number.parseInt(req.query.page, 10) || 1));
     const limit = 10;
-    const filter = { ...publicFilter };
+    const filter = { ...publicFilter() };
     if (typeof req.query.category === 'string' && req.query.category.length <= 80) filter.category = req.query.category;
     if (typeof req.query.tag === 'string' && req.query.tag.length <= 40) filter.tags = req.query.tag;
     if (typeof req.query.search === 'string' && req.query.search.trim()) {
