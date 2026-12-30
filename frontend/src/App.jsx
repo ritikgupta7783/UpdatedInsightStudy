@@ -13,6 +13,8 @@ const TestEvaluator = lazy(() => import("./Testgenerator/Landpage.jsx"))
 const JeetestModel = lazy(() => import("./jeetestmodel/JeeTestmodel.jsx"))
 const NeettestModel = lazy(() => import("./neettestmodel/NeetTestmodel.jsx"))
 import NotFound from "./Pages/NotFound.jsx";
+const Blog = lazy(() => import("./Pages/Blog.jsx"));
+const AdminBlog = lazy(() => import("./Pages/AdminBlog.jsx"));
 
 
 const Loginpage = lazy(() => import("./Pages/Login.jsx"))
@@ -182,6 +184,10 @@ const inactivePaths = ["/notes/class9/burmese-invasion-of-assam", "/notes/class9
         <Suspense fallback={pageLoader}>
         <Routes>
           <Route path="/" element={<Homepage />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/category/:category" element={<Blog />} />
+          <Route path="/blog/:slug" element={<Blog />} />
+          <Route path="/admin/blog" element={<AdminBlog />} />
           <Route path="/leetcode" element={<LeetCodeHome />} />
           <Route path="/leetcode/top-interview-150" element={<TopInterview150 />} />
           <Route path="/leetcode/top-interview-150/remove-element" element={<RemoveElementProblem />} />
