@@ -67,9 +67,9 @@ export default function TopInterviewLesson() {
   const previous=allProblems.find(p=>p.id===sequence[orderIndex-1]);
   const next=allProblems.find(p=>p.id===sequence[orderIndex+1]);
   useEffect(()=>{const m=window.matchMedia("(prefers-color-scheme: dark)");const u=()=>setSystemDark(m.matches);u();m.addEventListener?.("change",u);return()=>m.removeEventListener?.("change",u);},[]);
-  useEffect(()=>{try{localStorage.setItem("insightstudy-lc-theme",themeChoice);}catch{}},[themeChoice]);
-  useEffect(()=>{try{localStorage.setItem("insightstudy-lc-language",language);}catch{}},[language]);
-  function chooseFeedback(value){setFeedback(value);try{localStorage.setItem(`insightstudy-feedback-${item?.id}`,value);}catch{}}
+  useEffect(()=>{try{localStorage.setItem("insightstudy-lc-theme",themeChoice);}catch{/* storage may be unavailable */}},[themeChoice]);
+  useEffect(()=>{try{localStorage.setItem("insightstudy-lc-language",language);}catch{/* storage may be unavailable */}},[language]);
+  function chooseFeedback(value){setFeedback(value);try{localStorage.setItem(`insightstudy-feedback-${item?.id}`,value);}catch{/* storage may be unavailable */}}
   if(!item) return <Navigate to="/leetcode/top-interview-150" replace/>;
   return <main data-theme={theme} className="lc-page min-h-screen px-4 py-6 text-[17px] leading-7 sm:px-6 sm:py-10" style={{"--lc-bg":"var(--color-bg)","--lc-panel":"var(--color-surface)","--lc-code":theme==="dark"?"#020617":"#1F2937","--lc-text":"var(--color-text)","--lc-muted":"var(--color-muted)","--lc-accent":"var(--color-primary)","--lc-border":"var(--color-border)","--lc-soft":"var(--color-surface-soft)"}}>
     <PageSEO title={`LeetCode ${item.id} ${problem.title} | Explanation & Solutions`} description={`Learn LeetCode ${item.id} ${problem.title}: intuition, hints, brute-force and optimized approaches, visual dry run, complexity, and four language solutions.`} path={`/leetcode/top-interview-150/${slug}`} keywords={[`LeetCode ${item.id} solution`,problem.title,"Top Interview 150",...problem.topics]}/>
