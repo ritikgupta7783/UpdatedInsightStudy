@@ -44,10 +44,10 @@ function StepVisualizer({ steps, title }) {
     <pre className="mt-4 overflow-x-auto whitespace-pre-wrap break-words rounded-xl border border-[var(--lc-border)] bg-[var(--lc-soft)] p-4 text-sm font-mono leading-6" aria-label="Current algorithm state">{frame.state}</pre>
     <p className="mt-4 min-h-14 rounded-xl bg-[var(--lc-soft)] p-3 text-sm leading-6" aria-live="polite">{frame.message}</p>
     <div className="mt-4 flex flex-wrap items-center gap-2">
-      <button type="button" className="lc-control" onClick={()=>setStep(0)}><RotateCcw size={15}/> Reset</button>
-      <button type="button" className="lc-control" onClick={()=>setStep(s=>Math.max(0,s-1))} disabled={step===0}>Previous</button>
-      <button type="button" className="lc-control" onClick={()=>setStep(s=>Math.min(steps.length-1,s+1))} disabled={step===steps.length-1}>Next</button>
-      <button type="button" className="lc-control" onClick={()=>setPlaying(p=>!p)}>{playing?<Pause size={15}/>:<Play size={15}/>} {playing?"Pause":"Play"}</button>
+      <button type="button" className="lc-control" onClick={()=>{setPlaying(false);setStep(0);}}><RotateCcw size={15}/> Reset</button>
+      <button type="button" className="lc-control" onClick={()=>{setPlaying(false);setStep(s=>Math.max(0,s-1));}} disabled={step===0}>Previous</button>
+      <button type="button" className="lc-control" onClick={()=>{setPlaying(false);setStep(s=>Math.min(steps.length-1,s+1));}} disabled={step===steps.length-1}>Next</button>
+      <button type="button" className="lc-control" onClick={()=>{if(!playing&&step===steps.length-1)setStep(0);setPlaying(p=>!p);}}>{playing?<Pause size={15}/>:<Play size={15}/>} {playing?"Pause":"Play"}</button>
     </div>
   </div>;
 }
@@ -57,8 +57,8 @@ export default function TopInterviewLesson() {
   const item = allProblems.find(p=>p.slug===slug && lessons[p.id]);
   const problem = item ? lessons[item.id] : lessons[169];
   const [method,setMethod] = useState("optimized");
-  const [language,setLanguage] = useState(()=>{try{return localStorage.getItem("insightstudy-lc-language")||"cpp";}catch{return "cpp";}});
-  const [themeChoice,setThemeChoice] = useState(()=>{try{return localStorage.getItem("insightstudy-lc-theme")||"system";}catch{return "system";}});
+  const [language,setLanguage] = useState(()=>{try{const saved=localStorage.getItem("insightstudy-lc-language");return languages[saved]?saved:"cpp";}catch{return "cpp";}});
+  const [themeChoice,setThemeChoice] = useState(()=>{try{const saved=localStorage.getItem("insightstudy-lc-theme");return ["system","light","dark"].includes(saved)?saved:"system";}catch{return "system";}});
   const [systemDark,setSystemDark] = useState(false);
   const [feedback,setFeedback] = useState(()=>{try{return localStorage.getItem(`insightstudy-feedback-${item.id}`)||"";}catch{return "";}});
   const [solutionOpen,setSolutionOpen] = useState(false);
