@@ -9,7 +9,7 @@ const cleanSlug = value => String(value || '').toLowerCase().trim()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 180);
 const isPlain = value => value && typeof value === 'object' && !Array.isArray(value);
 const text = (value, max) => typeof value === 'string' && value.trim().length > 0 && value.length <= max;
-const validUrl = value => !value || (typeof value === 'string' && /^https:\/\//i.test(value));
+const validUrl = value => {\n  if (!value) return true;\n  try { const url = new URL(value); return url.protocol === 'https:' && url.hostname === 'res.cloudinary.com'; } catch { return false; }\n};
 const validId = value => /^[a-f\d]{24}$/i.test(String(value || ''));
 
 const validate = body => {
@@ -18,7 +18,7 @@ const validate = body => {
     if (!text(body[key], max)) return 'Invalid ' + key + '.';
   }
   if (!categories.includes(body.category)) return 'Choose a valid category.';
-  if (!validUrl(body.coverImage)) return 'Cover image must be an HTTPS URL.';
+  if (!validUrl(body.coverImage)) return 'Cover image must be uploaded to Cloudinary through the editor.';
   if (body.coverImageAlt !== undefined && (typeof body.coverImageAlt !== 'string' || body.coverImageAlt.length > 180)) return 'Invalid cover image alt text.';
   if (body.tags !== undefined && (!Array.isArray(body.tags) || body.tags.length > 20 || body.tags.some(tag => typeof tag !== 'string' || tag.length > 40))) return 'Invalid tags.';
   if (body.scheduledAt && Number.isNaN(Date.parse(body.scheduledAt))) return 'Invalid schedule date.';
