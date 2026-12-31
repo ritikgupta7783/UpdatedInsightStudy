@@ -73,3 +73,4 @@
 
 /* LeetCode dark mode overrides the same tokens. */
 .lc-page[data-theme="dark"] { --color-bg: #171415; --color-surface: #201C1E; --color-surface-soft: #2C2629; --color-text: #EDE9EA; --color-muted: #B9AFB3; --color-primary: #E9A8C8; --color-on-primary: #171415; --color-border: #463E42; color-scheme: dark; }
+.lc-page { background: var(--color-bg); color: var(--color-text); }

@@ -3,6 +3,8 @@ import { Link, Navigate, useLocation } from "react-router-dom";
 import { ArrowLeft, Check, ChevronDown, ChevronUp, Copy, ExternalLink, Moon, Sun, Play, Pause, RotateCcw, ThumbsUp, ThumbsDown } from "lucide-react";
 import PageSEO from "../components/leetcode/PageSEO.jsx";
 import { allProblems } from "../data/leetcode/topInterview150.js";
+import RichLesson from "../components/leetcode/RichLesson.jsx";
+import { richLessons } from "../data/leetcode/lessons/index.js";
 import { lessons } from "../data/leetcode/topInterview150Lessons.js";
 
 const languages = { cpp: "C++", python: "Python", java: "Java", javascript: "JavaScript" };
@@ -53,6 +55,13 @@ function StepVisualizer({ steps, title }) {
 }
 
 export default function TopInterviewLesson() {
+  const slug = useLocation().pathname.replace(/\/+$/,"").split("/").pop();
+  const match = allProblems.find(p=>p.slug===slug);
+  const rich = match && richLessons[match.id];
+  return rich ? <RichLesson key={match.id} lesson={rich} slug={slug}/> : <BasicLesson/>;
+}
+
+function BasicLesson() {
   const slug = useLocation().pathname.replace(/\/+$/,"").split("/").pop();
   const item = allProblems.find(p=>p.slug===slug && lessons[p.id]);
   const problem = item ? lessons[item.id] : lessons[169];
