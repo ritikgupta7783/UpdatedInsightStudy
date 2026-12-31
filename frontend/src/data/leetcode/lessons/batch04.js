@@ -2,7 +2,6 @@ import { row, recorder } from "./frames.js";
 
 const R = String.raw;
 const many = (rand, n, low, high) => Array.from({ length: n }, () => rand(low, high));
-const range = (from, to) => Array.from({ length: Math.max(0, to - from) }, (_, k) => from + k);
 const grid = text => text.split("/").map(line => [...line]);
 
 export default [
