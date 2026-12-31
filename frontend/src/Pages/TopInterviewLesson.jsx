@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import { ArrowLeft, Check, ChevronDown, ChevronUp, Copy, ExternalLink, Moon, Sun, Play, Pause, RotateCcw, ThumbsUp, ThumbsDown } from "lucide-react";
 import PageSEO from "../components/leetcode/PageSEO.jsx";
 import { allProblems } from "../data/leetcode/topInterview150.js";
@@ -53,7 +53,7 @@ function StepVisualizer({ steps, title }) {
 }
 
 export default function TopInterviewLesson() {
-  const {slug} = useParams();
+  const slug = useLocation().pathname.replace(/\/+$/,"").split("/").pop();
   const item = allProblems.find(p=>p.slug===slug && lessons[p.id]);
   const problem = item ? lessons[item.id] : lessons[169];
   const [language,setLanguage] = useState(()=>{try{const saved=localStorage.getItem("insightstudy-lc-language");return languages[saved]?saved:"cpp";}catch{return "cpp";}});
