@@ -10,7 +10,7 @@ export default [
   name: "majorityElement", params: [["nums", "int[]"]], returns: "int",
   problem: "You get a list of numbers. One number appears more than half of the time. Find that number. It is called the majority element.",
   examples: [
-    { args: [[2, 2, 1, 1, 1, 2, 2]], expected: 2, note: "There are 7 values. 2 appears 4 times, which is more than 7 / 2." },
+    { args: [[1, 1, 2, 2, 2]], expected: 2, note: "There are 5 values. 2 appears 3 times, which is more than 5 / 2." },
     { args: [[3, 2, 3]], expected: 3, note: "3 appears 2 times out of 3." },
   ],
   constraints: ["1 to 50,000 numbers: checking every pair could take 2.5 billion steps, so aim for one pass.", "A majority element always exists, so you never need to handle “no answer”.", "Values may be negative. Do not use them as array indexes."],
