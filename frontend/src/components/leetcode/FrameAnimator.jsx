@@ -21,8 +21,16 @@ export default function FrameAnimator({ frames, title }) {
 
   const go = next => { setPlaying(false); setStep(next); };
 
+  const onKeyDown = event => {
+    if (event.target.tagName === "SELECT") return;
+    const move = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!move) return;
+    event.preventDefault();
+    go(Math.min(last, Math.max(0, step + move)));
+  };
+
   return (
-    <section className="my-5 rounded-2xl border border-[var(--lc-border)] bg-[var(--lc-panel)] p-4" aria-label={title}>
+    <section tabIndex={0} onKeyDown={onKeyDown} className="my-5 rounded-2xl border border-[var(--lc-border)] bg-[var(--lc-panel)] p-4" aria-label={title}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm font-bold">{title} · step {step + 1} of {frames.length}</p>
         <label className="flex items-center gap-2 text-sm">Speed
@@ -64,6 +72,7 @@ export default function FrameAnimator({ frames, title }) {
         </button>
         <button type="button" className="ui-btn ui-btn-secondary" onClick={() => go(Math.min(last, step + 1))} disabled={step === last}>Next <ArrowRight size={15} /></button>
       </div>
+      <p className="mt-2 text-xs text-[var(--lc-muted)]">Tip: use the ← and → keys to step through.</p>
     </section>
   );
 }

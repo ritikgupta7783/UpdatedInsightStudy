@@ -9,11 +9,12 @@ import { richLessons } from "../src/data/leetcode/lessons/index.js";
 
 let seed = 7;
 const rand = (low, high) => { seed = (seed * 48271) % 2147483647; return low + (seed % (high - low + 1)); };
-const javaType = { int: "int", bool: "boolean", string: "String", "int[]": "int[]", "string[]": "String[]" };
-const cppType = { int: "int", bool: "bool", string: "string", "int[]": "vector<int>", "string[]": "vector<string>" };
+const javaType = { int: "int", bool: "boolean", string: "String", "int[]": "int[]", "string[]": "String[]", "int[][]": "int[][]", "char[][]": "char[][]" };
+const cppType = { int: "int", bool: "bool", string: "string", "int[]": "vector<int>", "string[]": "vector<string>", "int[][]": "vector<vector<int>>", "char[][]": "vector<vector<char>>" };
+const braces = (value, char) => Array.isArray(value) ? `{${value.map(item => braces(item, char)).join(",")}}` : char ? `'${value}'` : JSON.stringify(value);
 const literal = (type, value, java) => {
   if (!type.endsWith("[]")) return JSON.stringify(value);
-  const body = `{${value.map(item => JSON.stringify(item)).join(",")}}`;
+  const body = braces(value, type === "char[][]");
   return java ? `new ${javaType[type]}${body}` : body;
 };
 const run = (command, args, cwd) => execFileSync(command, args, { cwd, encoding: "utf8", maxBuffer: 1 << 26, timeout: 120000 });
@@ -39,7 +40,13 @@ function execute(lesson, code, language, cases, dir) {
   const calls = cases.map((_, index) => `c${index}();`).join("");
   if (java) {
     writeFileSync(join(dir, "Main.java"), `import java.util.*;\n${code}\npublic class Main {
-static String q(Object v) { if (v instanceof String) return "\\"" + v + "\\""; if (v instanceof int[]) return Arrays.toString((int[]) v); return String.valueOf(v); }
+static String q(Object v) {
+  if (v instanceof String) return "\\"" + v + "\\"";
+  if (v instanceof int[]) return Arrays.toString((int[]) v);
+  if (v instanceof int[][]) return Arrays.deepToString((int[][]) v);
+  if (v instanceof List) { List<String> parts = new ArrayList<>(); for (Object item : (List<?>) v) parts.add(q(item)); return "[" + String.join(",", parts) + "]"; }
+  return String.valueOf(v);
+}
 static void emit(Object v) { System.out.println(q(v)); }
 ${blocks.join("\n")}
 public static void main(String[] args) { ${calls} } }`);
@@ -50,7 +57,7 @@ public static void main(String[] args) { ${calls} } }`);
 void show(int v) { cout << v; }
 void show(bool v) { cout << (v ? "true" : "false"); }
 void show(const string& v) { cout << '"' << v << '"'; }
-void show(const vector<int>& v) { cout << '['; for (size_t i = 0; i < v.size(); i++) { if (i) cout << ','; cout << v[i]; } cout << ']'; }
+template <class T> void show(const vector<T>& v) { cout << '['; for (size_t i = 0; i < v.size(); i++) { if (i) cout << ','; show(v[i]); } cout << ']'; }
 template <class T> void emit(const T& v) { show(v); cout << '\\n'; }
 ${blocks.join("\n")}
 int main() { ${calls} }`);
