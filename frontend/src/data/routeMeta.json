@@ -638,5 +638,9 @@
   "/leetcode/top-interview-150/isomorphic-strings": [
     "LeetCode 205 Isomorphic Strings Solution",
     "Isomorphic Strings (LeetCode 205, Easy): why two maps are needed, with animation, counterexample and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/word-pattern": [
+    "LeetCode 290 Word Pattern Solution",
+    "Word Pattern (LeetCode 290, Easy): two-way mapping between letters and words, language traps and code in C++, Java, Python and JavaScript."
   ]
 }
