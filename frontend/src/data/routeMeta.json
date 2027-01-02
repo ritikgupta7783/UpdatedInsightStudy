@@ -610,5 +610,9 @@
   "/leetcode/top-interview-150/substring-with-concatenation-of-all-words": [
     "LeetCode 30 Substring with Concatenation of All Words Solution",
     "LeetCode 30 (Hard) explained: a word-sized sliding window for each offset, with animation, dry run, tricky inputs and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/minimum-window-substring": [
+    "LeetCode 76 Minimum Window Substring Solution",
+    "Minimum Window Substring (LeetCode 76, Hard): the missing-count sliding window with animation, dry run and code in C++, Java, Python and JavaScript."
   ]
 }
