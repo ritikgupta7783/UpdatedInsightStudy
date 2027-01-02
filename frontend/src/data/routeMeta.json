@@ -622,5 +622,9 @@
   "/leetcode/top-interview-150/rotate-image": [
     "LeetCode 48 Rotate Image Solution",
     "Rotate Image (LeetCode 48, Medium): why transpose plus row reversal rotates in place, with animation and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/set-matrix-zeroes": [
+    "LeetCode 73 Set Matrix Zeroes Solution",
+    "Set Matrix Zeroes (LeetCode 73, Medium): from a full copy to constant space, with animation, order-of-operation traps and code in C++, Java, Python and JavaScript."
   ]
 }
