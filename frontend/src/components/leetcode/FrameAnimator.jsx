@@ -42,7 +42,7 @@ export default function FrameAnimator({ frames, title }) {
       {frame.rows.map(line => (
         <div key={line.label} className="mt-3">
           <p className="text-xs font-semibold text-[var(--lc-muted)]">{line.label}</p>
-          <div className="mt-1 flex gap-1 overflow-x-auto pb-1">
+          <div className="mt-1 flex flex-wrap gap-1 pb-1">
             {line.values.map((value, index) => {
               const marked = line.hl.includes(index);
               const names = Object.keys(line.pointers).filter(name => line.pointers[name] === index);

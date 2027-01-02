@@ -590,5 +590,9 @@
   "/leetcode/top-interview-150/valid-parentheses": [
     "LeetCode 20 Valid Parentheses Solution",
     "Valid Parentheses (LeetCode 20, Easy) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/valid-palindrome": [
+    "LeetCode 125 Valid Palindrome Solution",
+    "Valid Palindrome (LeetCode 125, Easy) explained with two pointers: animation, dry run, common mistakes and code in C++, Java, Python and JavaScript."
   ]
 }
