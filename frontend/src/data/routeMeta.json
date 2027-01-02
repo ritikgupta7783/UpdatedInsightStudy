@@ -634,5 +634,9 @@
   "/leetcode/top-interview-150/ransom-note": [
     "LeetCode 383 Ransom Note Solution",
     "Ransom Note (LeetCode 383, Easy): counting supply and demand, with animation, dry run and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/isomorphic-strings": [
+    "LeetCode 205 Isomorphic Strings Solution",
+    "Isomorphic Strings (LeetCode 205, Easy): why two maps are needed, with animation, counterexample and code in C++, Java, Python and JavaScript."
   ]
 }
