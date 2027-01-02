@@ -614,5 +614,9 @@
   "/leetcode/top-interview-150/minimum-window-substring": [
     "LeetCode 76 Minimum Window Substring Solution",
     "Minimum Window Substring (LeetCode 76, Hard): the missing-count sliding window with animation, dry run and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/spiral-matrix": [
+    "LeetCode 54 Spiral Matrix Solution",
+    "Spiral Matrix (LeetCode 54, Medium): four shrinking boundaries with animation, dry run, single-row traps and code in C++, Java, Python and JavaScript."
   ]
 }
