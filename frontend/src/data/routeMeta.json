@@ -642,5 +642,9 @@
   "/leetcode/top-interview-150/word-pattern": [
     "LeetCode 290 Word Pattern Solution",
     "Word Pattern (LeetCode 290, Easy): two-way mapping between letters and words, language traps and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/valid-anagram": [
+    "LeetCode 242 Valid Anagram Solution",
+    "Valid Anagram (LeetCode 242, Easy): from sorting to counting, the Unicode follow-up and code in C++, Java, Python and JavaScript."
   ]
 }
