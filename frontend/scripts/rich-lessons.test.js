@@ -66,7 +66,10 @@ int main() { ${calls} }`);
 }
 
 let total = 0;
-for (const lesson of Object.values(richLessons)) {
+// ONLY=392,167 node scripts/rich-lessons.test.js checks just those lessons.
+const only = process.env.ONLY?.split(",").map(Number);
+const selected = Object.values(richLessons).filter(lesson => !only || only.includes(lesson.id));
+for (const lesson of selected) {
   const cases = [...lesson.examples.map(example => example.args), ...lesson.edgeArgs, ...Array.from({ length: 150 }, () => lesson.random(rand))];
   const expected = execute(lesson, lesson.brute.code.javascript, "javascript", cases);
   lesson.examples.forEach((example, index) => assert.deepEqual(expected[index], example.expected, `#${lesson.id} example ${index + 1}`));
@@ -82,4 +85,4 @@ for (const lesson of Object.values(richLessons)) {
   }
   console.log(`#${lesson.id} passed (${cases.length} inputs)`);
 }
-console.log(`All good: ${Object.keys(richLessons).length} lessons, ${total} code runs.`);
+console.log(`All good: ${selected.length} lessons, ${total} code runs.`);

@@ -594,5 +594,9 @@
   "/leetcode/top-interview-150/valid-palindrome": [
     "LeetCode 125 Valid Palindrome Solution",
     "Valid Palindrome (LeetCode 125, Easy) explained with two pointers: animation, dry run, common mistakes and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/is-subsequence": [
+    "LeetCode 392 Is Subsequence Solution",
+    "Is Subsequence (LeetCode 392, Easy) explained with two pointers: animation, dry run, follow-up and code in C++, Java, Python and JavaScript."
   ]
 }

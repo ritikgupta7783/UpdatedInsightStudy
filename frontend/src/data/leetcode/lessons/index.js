@@ -5,5 +5,6 @@ import batch04 from "./batch04.js";
 import batch05 from "./batch05.js";
 import p0068 from "./p0068.js";
 import p0125 from "./p0125.js";
+import p0392 from "./p0392.js";
 
-export const richLessons = Object.fromEntries([...batch01, ...batch02, ...batch03, ...batch04, ...batch05, ...p0068, ...p0125].map(lesson => [lesson.id, lesson]));
+export const richLessons = Object.fromEntries([...batch01, ...batch02, ...batch03, ...batch04, ...batch05, ...p0068, ...p0125, ...p0392].map(lesson => [lesson.id, lesson]));
