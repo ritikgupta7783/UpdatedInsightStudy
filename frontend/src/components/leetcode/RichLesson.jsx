@@ -13,7 +13,9 @@ const tokenClass = token => token.startsWith("//") || token.startsWith("#") ? "t
 const read = (key, fallback) => { try { return localStorage.getItem(key) || fallback; } catch { return fallback; } };
 const save = (key, value) => { try { localStorage.setItem(key, value); } catch { /* storage may be unavailable */ } };
 
-const Section = ({ title, children }) => <section className="border-b border-[var(--lc-border)] py-8"><h2 className="mb-4 text-2xl font-bold">{title}</h2>{children}</section>;
+const anchor = title => title.toLowerCase().replace(/[^a-z]+/g, "-").replace(/-$/, "");
+const jumps = ["Examples", "Try it yourself", "How to think", "Brute force", "Optimized approach", "Revision card"];
+const Section = ({ title, children }) => <section id={anchor(title)} className="scroll-mt-24 border-b border-[var(--lc-border)] py-8"><h2 className="mb-4 text-2xl font-bold">{title}</h2>{children}</section>;
 const List = ({ items, ordered }) => {
   const Tag = ordered ? "ol" : "ul";
   return <Tag className={`${ordered ? "list-decimal" : "list-disc"} space-y-2 pl-6`}>{items.map(item => <li key={item}>{item}</li>)}</Tag>;
@@ -104,6 +106,9 @@ export default function RichLesson({ lesson, slug }) {
           <h1 className="mt-2">{meta.title}</h1>
           <a href={`https://leetcode.com/problems/${slug}/`} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold">Original problem on LeetCode <ExternalLink size={15} /></a>
         </header>
+        <nav aria-label="On this page" className="flex flex-wrap gap-2 border-b border-[var(--lc-border)] py-3">
+          {jumps.map(title => <a key={title} href={`#${anchor(title)}`} className="ui-btn ui-btn-secondary">{title}</a>)}
+        </nav>
         <Section title="The problem in simple words"><p>{lesson.problem}</p></Section>
         <Section title="Examples">
           {lesson.examples.map((example, index) => (
