@@ -72,10 +72,11 @@ const only = process.env.ONLY?.split(",").map(Number);
 const selected = Object.values(richLessons).filter(lesson => !only || only.includes(lesson.id));
 for (const lesson of selected) {
   const cases = [...lesson.examples.map(example => example.args), ...lesson.edgeArgs, ...Array.from({ length: 150 }, () => lesson.random(rand))];
-  // Some problems accept the answer list in any order.
-  const norm = results => lesson.anyOrder ? results.map(list => [...list].sort((a, b) => a - b)) : results;
-  const expected = execute(lesson, lesson.brute.code.javascript, "javascript", cases);
-  lesson.examples.forEach((example, index) => assert.deepEqual(expected[index], example.expected, `#${lesson.id} example ${index + 1}`));
+  // Some problems accept the answer in any order, including inside each group.
+  const canon = value => Array.isArray(value) ? value.map(canon).sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))) : value;
+  const norm = results => lesson.anyOrder ? results.map(canon) : results;
+  const expected = norm(execute(lesson, lesson.brute.code.javascript, "javascript", cases));
+  lesson.examples.forEach((example, index) => assert.deepEqual(expected[index], norm([example.expected])[0], `#${lesson.id} example ${index + 1}`));
   for (const method of ["brute", "optimized"]) {
     cases.forEach((args, index) => assert.deepEqual(norm([lesson[method].trace(...structuredClone(args)).result])[0], expected[index], `#${lesson.id} ${method} animation on ${JSON.stringify(args)}`));
     for (const language of ["javascript", "python", "cpp", "java"]) {

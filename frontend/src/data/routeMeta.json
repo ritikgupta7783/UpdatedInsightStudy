@@ -646,5 +646,9 @@
   "/leetcode/top-interview-150/valid-anagram": [
     "LeetCode 242 Valid Anagram Solution",
     "Valid Anagram (LeetCode 242, Easy): from sorting to counting, the Unicode follow-up and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/group-anagrams": [
+    "LeetCode 49 Group Anagrams Solution",
+    "Group Anagrams (LeetCode 49, Medium): designing a collision-free key, with animation and code in C++, Java, Python and JavaScript."
   ]
 }
