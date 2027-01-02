@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { lessons } from "../src/data/leetcode/topInterview150Lessons.js";
 import { allProblems, publishedProblemIds } from "../src/data/leetcode/topInterview150.js";
+import { richLessons } from "../src/data/leetcode/lessons/index.js";
 
 const languages = ["cpp", "python", "java", "javascript"];
 const legacyLessonIds = new Set([88, 27, 26, 80]);
@@ -13,10 +14,11 @@ const published = allProblems.filter(problem => problem.available).map(problem =
 assert.equal(new Set(published).size, publishedProblemIds.size, "Published problem IDs should be unique.");
 for (const id of publishedProblemIds) {
   assert.ok(allProblems.some(problem => problem.id === id), `Published problem #${id} is missing from the 150-problem catalogue.`);
-  assert.ok(lessons[id] || legacyLessonIds.has(id), `Published problem #${id} has no lesson implementation or legacy page.`);
+  assert.ok(lessons[id] || richLessons[id] || legacyLessonIds.has(id), `Published problem #${id} has no lesson implementation or legacy page.`);
 }
 
-assert.equal(Object.keys(lessons).length, publishedProblemIds.size - legacyLessonIds.size, "Every non-legacy published problem should have lesson data.");
+const richOnly = Object.keys(richLessons).filter(id => !lessons[id]).length;
+assert.equal(Object.keys(lessons).length, publishedProblemIds.size - legacyLessonIds.size - richOnly, "Every non-legacy published problem should have lesson data.");
 
 let checkedSnippets = 0;
 for (const [idText, lesson] of Object.entries(lessons)) {
@@ -54,5 +56,13 @@ for (const [idText, lesson] of Object.entries(lessons)) {
       checkedSnippets++;
     }
   }
+}
+// Every published page needs static metadata (for prerendering) and a sitemap entry.
+const routeMeta = JSON.parse(readFileSync(new URL("../src/data/routeMeta.json", import.meta.url), "utf8"));
+const sitemap = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+for (const problem of allProblems.filter(item => item.available)) {
+  const path = `/leetcode/top-interview-150/${problem.slug}`;
+  assert.ok(routeMeta[path], `${path} has no entry in routeMeta.json.`);
+  assert.ok(sitemap.includes(`<loc>https://www.insightstudy.in${path}</loc>`), `${path} is missing from sitemap.xml.`);
 }
 console.log(`Validated ${Object.keys(lessons).length} lesson records and ${checkedSnippets} code snippets across C++, Python, Java, and JavaScript.`);

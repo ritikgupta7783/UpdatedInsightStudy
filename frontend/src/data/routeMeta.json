@@ -446,5 +446,149 @@
   "/": [
     "Insight Study | LeetCode Solutions, DSA & Exam Preparation",
     "Learn data structures and algorithms with LeetCode solutions and interview practice. Explore Assam Board notes, solved previous-year questions and exam resources on Insight Study."
+  ],
+  "/leetcode/top-interview-150/merge-sorted-array": [
+    "LeetCode 88 Merge Sorted Array Solution",
+    "Merge Sorted Array (LeetCode 88, Easy) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/remove-element": [
+    "LeetCode 27 Remove Element Solution",
+    "Remove Element (LeetCode 27, Easy) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/remove-duplicates-from-sorted-array": [
+    "LeetCode 26 Remove Duplicates from Sorted Array Solution",
+    "Remove Duplicates from Sorted Array (LeetCode 26, Easy) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/remove-duplicates-from-sorted-array-ii": [
+    "LeetCode 80 Remove Duplicates from Sorted Array II Solution",
+    "Remove Duplicates from Sorted Array II (LeetCode 80, Medium) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/majority-element": [
+    "LeetCode 169 Majority Element Solution",
+    "Majority Element (LeetCode 169, Easy) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/rotate-array": [
+    "LeetCode 189 Rotate Array Solution",
+    "Rotate Array (LeetCode 189, Medium) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/best-time-to-buy-and-sell-stock": [
+    "LeetCode 121 Best Time to Buy and Sell Stock Solution",
+    "Best Time to Buy and Sell Stock (LeetCode 121, Easy) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/best-time-to-buy-and-sell-stock-ii": [
+    "LeetCode 122 Best Time to Buy and Sell Stock II Solution",
+    "Best Time to Buy and Sell Stock II (LeetCode 122, Medium) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/jump-game": [
+    "LeetCode 55 Jump Game Solution",
+    "Jump Game (LeetCode 55, Medium) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/jump-game-ii": [
+    "LeetCode 45 Jump Game II Solution",
+    "Jump Game II (LeetCode 45, Medium) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/h-index": [
+    "LeetCode 274 H-Index Solution",
+    "H-Index (LeetCode 274, Medium) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/insert-delete-getrandom-o1": [
+    "LeetCode 380 Insert Delete GetRandom O(1) Solution",
+    "Insert Delete GetRandom O(1) (LeetCode 380, Medium) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/product-of-array-except-self": [
+    "LeetCode 238 Product of Array Except Self Solution",
+    "Product of Array Except Self (LeetCode 238, Medium) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/gas-station": [
+    "LeetCode 134 Gas Station Solution",
+    "Gas Station (LeetCode 134, Medium) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/candy": [
+    "LeetCode 135 Candy Solution",
+    "Candy (LeetCode 135, Hard) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/trapping-rain-water": [
+    "LeetCode 42 Trapping Rain Water Solution",
+    "Trapping Rain Water (LeetCode 42, Hard) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/roman-to-integer": [
+    "LeetCode 13 Roman to Integer Solution",
+    "Roman to Integer (LeetCode 13, Easy) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/integer-to-roman": [
+    "LeetCode 12 Integer to Roman Solution",
+    "Integer to Roman (LeetCode 12, Medium) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/length-of-last-word": [
+    "LeetCode 58 Length of Last Word Solution",
+    "Length of Last Word (LeetCode 58, Easy) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/longest-common-prefix": [
+    "LeetCode 14 Longest Common Prefix Solution",
+    "Longest Common Prefix (LeetCode 14, Easy) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/reverse-words-in-a-string": [
+    "LeetCode 151 Reverse Words in a String Solution",
+    "Reverse Words in a String (LeetCode 151, Medium) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/zigzag-conversion": [
+    "LeetCode 6 Zigzag Conversion Solution",
+    "Zigzag Conversion (LeetCode 6, Medium) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/find-the-index-of-the-first-occurrence-in-a-string": [
+    "LeetCode 28 Find the Index of the First Occurrence in a String Solution",
+    "Find the Index of the First Occurrence in a String (LeetCode 28, Easy) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/text-justification": [
+    "LeetCode 68 Text Justification Solution",
+    "Text Justification (LeetCode 68, Hard) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/container-with-most-water": [
+    "LeetCode 11 Container With Most Water Solution",
+    "Container With Most Water (LeetCode 11, Medium) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/3sum": [
+    "LeetCode 15 3Sum Solution",
+    "3Sum (LeetCode 15, Medium) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/longest-substring-without-repeating-characters": [
+    "LeetCode 3 Longest Substring Without Repeating Characters Solution",
+    "Longest Substring Without Repeating Characters (LeetCode 3, Medium) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/valid-sudoku": [
+    "LeetCode 36 Valid Sudoku Solution",
+    "Valid Sudoku (LeetCode 36, Medium) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/happy-number": [
+    "LeetCode 202 Happy Number Solution",
+    "Happy Number (LeetCode 202, Easy) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/contains-duplicate-ii": [
+    "LeetCode 219 Contains Duplicate II Solution",
+    "Contains Duplicate II (LeetCode 219, Easy) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/longest-consecutive-sequence": [
+    "LeetCode 128 Longest Consecutive Sequence Solution",
+    "Longest Consecutive Sequence (LeetCode 128, Medium) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/summary-ranges": [
+    "LeetCode 228 Summary Ranges Solution",
+    "Summary Ranges (LeetCode 228, Easy) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/merge-intervals": [
+    "LeetCode 56 Merge Intervals Solution",
+    "Merge Intervals (LeetCode 56, Medium) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/insert-interval": [
+    "LeetCode 57 Insert Interval Solution",
+    "Insert Interval (LeetCode 57, Medium) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/minimum-number-of-arrows-to-burst-balloons": [
+    "LeetCode 452 Minimum Number of Arrows to Burst Balloons Solution",
+    "Minimum Number of Arrows to Burst Balloons (LeetCode 452, Medium) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/valid-parentheses": [
+    "LeetCode 20 Valid Parentheses Solution",
+    "Valid Parentheses (LeetCode 20, Easy) explained for beginners, with a dry run, complexity and code in C++, Java, Python and JavaScript."
   ]
 }
