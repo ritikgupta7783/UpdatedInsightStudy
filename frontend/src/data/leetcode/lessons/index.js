@@ -13,5 +13,6 @@ import p0209 from "./p0209.js";
 import p0003 from "./p0003.js";
 import p0030 from "./p0030.js";
 import p0076 from "./p0076.js";
+import p0036 from "./p0036.js";
 
-export const richLessons = Object.fromEntries([...batch01, ...batch02, ...batch03, ...batch04, ...batch05, ...p0068, ...p0125, ...p0392, ...p0167, ...p0011, ...p0015, ...p0209, ...p0003, ...p0030, ...p0076].map(lesson => [lesson.id, lesson]));
+export const richLessons = Object.fromEntries([...batch01, ...batch02, ...batch03, ...batch04, ...batch05, ...p0068, ...p0125, ...p0392, ...p0167, ...p0011, ...p0015, ...p0209, ...p0003, ...p0030, ...p0076, ...p0036].map(lesson => [lesson.id, lesson]));
