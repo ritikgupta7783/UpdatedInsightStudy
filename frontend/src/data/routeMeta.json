@@ -606,5 +606,9 @@
   "/leetcode/top-interview-150/minimum-size-subarray-sum": [
     "LeetCode 209 Minimum Size Subarray Sum Solution",
     "Minimum Size Subarray Sum (LeetCode 209, Medium): sliding window with animation, dry run, O(n log n) follow-up and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/substring-with-concatenation-of-all-words": [
+    "LeetCode 30 Substring with Concatenation of All Words Solution",
+    "LeetCode 30 (Hard) explained: a word-sized sliding window for each offset, with animation, dry run, tricky inputs and code in C++, Java, Python and JavaScript."
   ]
 }

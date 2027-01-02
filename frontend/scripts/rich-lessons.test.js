@@ -72,14 +72,16 @@ const only = process.env.ONLY?.split(",").map(Number);
 const selected = Object.values(richLessons).filter(lesson => !only || only.includes(lesson.id));
 for (const lesson of selected) {
   const cases = [...lesson.examples.map(example => example.args), ...lesson.edgeArgs, ...Array.from({ length: 150 }, () => lesson.random(rand))];
+  // Some problems accept the answer list in any order.
+  const norm = results => lesson.anyOrder ? results.map(list => [...list].sort((a, b) => a - b)) : results;
   const expected = execute(lesson, lesson.brute.code.javascript, "javascript", cases);
   lesson.examples.forEach((example, index) => assert.deepEqual(expected[index], example.expected, `#${lesson.id} example ${index + 1}`));
   for (const method of ["brute", "optimized"]) {
-    cases.forEach((args, index) => assert.deepEqual(lesson[method].trace(...structuredClone(args)).result, expected[index], `#${lesson.id} ${method} animation on ${JSON.stringify(args)}`));
+    cases.forEach((args, index) => assert.deepEqual(norm([lesson[method].trace(...structuredClone(args)).result])[0], expected[index], `#${lesson.id} ${method} animation on ${JSON.stringify(args)}`));
     for (const language of ["javascript", "python", "cpp", "java"]) {
       const dir = mkdtempSync(join(tmpdir(), "lesson-"));
       try {
-        assert.deepEqual(execute(lesson, lesson[method].code[language], language, cases, dir), expected, `#${lesson.id} ${method} ${language}`);
+        assert.deepEqual(norm(execute(lesson, lesson[method].code[language], language, cases, dir)), expected, `#${lesson.id} ${method} ${language}`);
       } finally { rmSync(dir, { recursive: true, force: true }); }
       total += cases.length;
     }
