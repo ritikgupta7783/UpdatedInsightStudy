@@ -598,5 +598,9 @@
   "/leetcode/top-interview-150/is-subsequence": [
     "LeetCode 392 Is Subsequence Solution",
     "Is Subsequence (LeetCode 392, Easy) explained with two pointers: animation, dry run, follow-up and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/two-sum-ii-input-array-is-sorted": [
+    "LeetCode 167 Two Sum II Solution",
+    "Two Sum II - Input Array Is Sorted (LeetCode 167, Medium): two pointers with animation, proof, dry run and code in C++, Java, Python and JavaScript."
   ]
 }

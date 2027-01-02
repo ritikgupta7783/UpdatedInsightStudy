@@ -1,3 +1,4 @@
+/* global process */
 // Runs every brute and optimized solution in all four languages on the examples and
 // random inputs, and checks that the animation traces reach the same answers.
 import assert from "node:assert/strict";
