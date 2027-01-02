@@ -626,5 +626,9 @@
   "/leetcode/top-interview-150/set-matrix-zeroes": [
     "LeetCode 73 Set Matrix Zeroes Solution",
     "Set Matrix Zeroes (LeetCode 73, Medium): from a full copy to constant space, with animation, order-of-operation traps and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/game-of-life": [
+    "LeetCode 289 Game of Life Solution",
+    "Game of Life (LeetCode 289, Medium): update in place using a second bit, with animation, dry run and code in C++, Java, Python and JavaScript."
   ]
 }
