@@ -618,5 +618,9 @@
   "/leetcode/top-interview-150/spiral-matrix": [
     "LeetCode 54 Spiral Matrix Solution",
     "Spiral Matrix (LeetCode 54, Medium): four shrinking boundaries with animation, dry run, single-row traps and code in C++, Java, Python and JavaScript."
+  ],
+  "/leetcode/top-interview-150/rotate-image": [
+    "LeetCode 48 Rotate Image Solution",
+    "Rotate Image (LeetCode 48, Medium): why transpose plus row reversal rotates in place, with animation and code in C++, Java, Python and JavaScript."
   ]
 }
